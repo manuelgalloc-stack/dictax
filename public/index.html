@@ -736,7 +736,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 nov · area cliente per mandare materiale</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 nov · area cliente per mandare materiale (link corto)</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2814,7 +2814,7 @@ setInterval(()=>{if(user&&Date.now()-inbLast>180000)inboxRefresh()},60000);addEv
 const inboxOf=cl=>(INBOX||[]).filter(x=>x.client===cl);
 function newOf(cl){return inboxOf(cl).filter(x=>!x.seen).length}
 const portalOf=cl=>(PORTALS||[]).find(p=>p.client===cl&&p.active);
-const portalUrl=p=>location.origin+"/area.html?k="+p.token;
+const portalUrl=p=>location.origin+"/area?k="+p.token;
 function newTok(){const A="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint8Array(24);crypto.getRandomValues(a);return[...a].map(x=>A[x%A.length]).join("")}
 async function inboxRename(a,b){if(!user||!PORTALS)return;try{await sb.from("portals").update({client:b}).eq("client",a);await sb.from("inbox").update({client:b}).eq("client",a);PORTALS.forEach(p=>{if(p.client===a)p.client=b});(INBOX||[]).forEach(x=>{if(x.client===a)x.client=b})}catch(e){console.warn(e)}}
 const inbDate=t=>{const d=new Date(t);return d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" alle "+d.toTimeString().slice(0,5)};
