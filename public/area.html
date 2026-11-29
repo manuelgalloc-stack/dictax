@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Area materiali</title>
+<title>La tua area</title>
 <link rel="icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -36,6 +36,22 @@ textarea{min-height:120px;resize:vertical}
 .ok .big{font-size:48px}
 .rec{color:var(--red)}
 .foot{color:var(--muted);font-size:13px;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:5px}
+.tabs button{appearance:none;border:0;border-radius:12px;padding:12px 6px;font:inherit;font-weight:800;font-size:15px;background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--fg);box-shadow:0 1px 4px #0001}
+.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rv.done{opacity:.75}
+.rvH{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rvH b{font-size:18px;flex-basis:100%}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.ok{background:#e3f4ea;color:var(--accent)}.tag.ch{background:#fde8dc;color:#b3541e}
+.rvB{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:12px;font-size:16px;max-height:260px;overflow:hidden;position:relative}
+.rvB.open{max-height:none}
+.more{all:unset;cursor:pointer;color:var(--accent);font-weight:700;font-size:15px}
+.rvA{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.warn{background:#fff;color:#b3541e;border:1.5px solid #b3541e}.rvA .btn{padding:14px 8px;font-size:16px;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:24px 8px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -43,8 +59,11 @@ textarea{min-height:120px;resize:vertical}
 <main>
   <div id="bad" hidden class="card"><h1>Link non valido</h1><p class="lead">Questo link non funziona più. Chiedi un link nuovo a chi segue i tuoi social.</p></div>
   <div id="load"><p class="lead">Un attimo…</p></div>
-  <div id="form" hidden style="display:flex;flex-direction:column;gap:16px">
-    <div><h1>Mandaci il materiale</h1><p class="lead" id="who"></p></div>
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
+  <div><h1 id="hTitle">La tua area</h1><p class="lead" id="who"></p></div>
+  <div class="tabs" id="tabs"><button type="button" data-t="appr" aria-pressed="false">✅ Da approvare<span class="n" id="nAppr" hidden></span></button><button type="button" data-t="send" aria-pressed="true">📤 Manda materiale</button></div>
+  <div id="appr" hidden style="display:flex;flex-direction:column;gap:12px"></div>
+  <div id="form" style="display:flex;flex-direction:column;gap:16px">
     <div class="card">
       <label for="msg">Cosa vuoi dirci?</label>
       <textarea id="msg" placeholder="Es. sabato abbiamo l'evento in negozio, vorrei una promo sui pacchetti regalo. Ecco le foto del nuovo prodotto."></textarea>
@@ -57,6 +76,7 @@ textarea{min-height:120px;resize:vertical}
     <p class="status" id="st" aria-live="polite"></p>
     <button class="btn" id="go" type="button">Invia</button>
     <p class="foot">Ogni file può pesare al massimo 50 MB. Per video più lunghi, mandane un pezzo o accorcialo.</p>
+  </div>
   </div>
   <div id="done" hidden class="card ok"><div class="big">✅</div><h1>Ricevuto, grazie!</h1><p class="lead">Il materiale è arrivato. Se vuoi puoi mandare altro.</p><button class="btn ghost" id="again" type="button">Manda altro</button></div>
 </main>
@@ -74,7 +94,30 @@ function render(){const F=$("files");F.innerHTML="";files.forEach((f,i)=>{const 
   const x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Togli");x.textContent="✕";x.onclick=()=>{files.splice(i,1);render()};r.append(x);F.append(r)})}
 async function start(){if(!tok||tok.length<20)return bad();
   try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const{data,error}=await sb.rpc("portal_info",{t:tok});if(error||!data)return bad();
-    $("who").textContent="Per "+data.client+": scrivi un messaggio, aggiungi foto, video o un vocale e premi Invia. Arriva direttamente a chi cura i tuoi social.";document.title="Materiali · "+data.client;$("load").hidden=true;$("form").hidden=false}catch(e){$("load").textContent="Non riesco a collegarmi. Controlla la connessione e ricarica la pagina."}}
+    CLI=data.client;document.title="La tua area · "+data.client;$("hTitle").textContent="Ciao "+data.client;$("load").hidden=true;$("app").hidden=false;await loadAppr();setTab(RV.some(r=>r.status==="pending")?"appr":"send")}catch(e){$("load").textContent="Non riesco a collegarmi. Controlla la connessione e ricarica la pagina."}}
+let CLI="",RV=[],TAB="send";
+function setTab(t){TAB=t;$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("appr").hidden=t!=="appr";$("form").hidden=t!=="send";$("done").hidden=true;
+  $("who").textContent=t==="appr"?"Qui trovi i contenuti preparati per te. Leggili e tocca Approvo, oppure scrivi cosa cambiare.":"Scrivi un messaggio, aggiungi foto, video o un vocale e premi Invia. Arriva direttamente a chi cura i tuoi social."}
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+const dd=s=>{if(!s)return"";const d=new Date(s.length<=10?s+"T12:00":s);return d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})};
+async function loadAppr(){try{const{data,error}=await sb.rpc("portal_reviews",{t:tok});if(error)throw error;RV=Array.isArray(data)?data:[]}catch(e){RV=[]}renderAppr()}
+function renderAppr(){const A=$("appr"),pe=RV.filter(r=>r.status==="pending");$("nAppr").hidden=!pe.length;$("nAppr").textContent=pe.length;A.innerHTML="";
+  if(!RV.length){A.innerHTML='<div class="empty">🎉 Niente da approvare per ora.<br>Quando ti mandiamo un contenuto lo trovi qui.</div>';return}
+  if(!pe.length){const e=document.createElement("div");e.className="empty";e.textContent="✓ Hai risposto a tutto, grazie!";A.append(e)}
+  RV.forEach(r=>{const c=document.createElement("div");c.className="rv"+(r.status==="pending"?"":" done");
+    c.innerHTML='<div class="rvH"><b></b><span class="tag f"></span><span class="tag d"></span><span class="tag s"></span></div><div class="rvB"></div><button type="button" class="more" hidden>Leggi tutto ▾</button><div class="rvA"></div>';
+    c.querySelector("b").textContent=r.title||"Contenuto";c.querySelector(".f").textContent=r.fmt||"Contenuto";const d=c.querySelector(".d");d.textContent=r.pub?"Esce "+dd(r.pub):"";d.hidden=!r.pub;
+    const s=c.querySelector(".s");s.hidden=r.status==="pending";s.textContent=r.status==="ok"?"✅ Approvato":"✏️ Hai chiesto modifiche";s.className="tag s "+(r.status==="ok"?"ok":"ch");
+    const B=c.querySelector(".rvB"),m=c.querySelector(".more");B.textContent=r.body||"";setTimeout(()=>{if(B.scrollHeight>B.clientHeight+4){m.hidden=false;m.onclick=()=>{B.classList.toggle("open");m.textContent=B.classList.contains("open")?"Chiudi ▴":"Leggi tutto ▾"}}});
+    const A2=c.querySelector(".rvA");
+    if(r.status==="pending"){const ok=document.createElement("button");ok.type="button";ok.className="btn";ok.textContent="✅ Approvo";const ch=document.createElement("button");ch.type="button";ch.className="btn warn";ch.textContent="✏️ Cambia qualcosa";A2.append(ok,ch);
+      ok.onclick=()=>decide(r,true,"",ok);ch.onclick=()=>askChange(c,r)}
+    else{const re=document.createElement("button");re.type="button";re.className="more";re.style.gridColumn="1/-1";re.textContent=r.status==="ok"?"Ho cambiato idea: chiedo una modifica":"Va bene così: approvo";re.onclick=()=>r.status==="ok"?askChange(c,r):decide(r,true,"",re);A2.append(re);
+      if(r.reply){const p=document.createElement("p");p.style.margin="0";p.className="lead";p.textContent="Tu: “"+r.reply+"”";c.insertBefore(p,A2)}}
+    A.append(c)})}
+function askChange(c,r){if(c.querySelector("textarea"))return;const w=document.createElement("div");w.style.cssText="display:flex;flex-direction:column;gap:8px";w.innerHTML='<label>Cosa vuoi cambiare?</label><textarea placeholder="Es. togli la frase sul prezzo, metti la foto del negozio, più breve"></textarea><button type="button" class="btn warn">Invia la richiesta</button>';
+  c.append(w);const ta=w.querySelector("textarea");ta.focus();w.querySelector("button").onclick=e=>{const t=ta.value.trim();if(!t){ta.focus();return}decide(r,false,t,e.currentTarget)}}
+async function decide(r,ok,msg,b){b.disabled=true;try{const{data,error}=await sb.rpc("portal_decide",{t:tok,rid:r.id,ok,msg:msg||null});if(error||!data)throw error||new Error("x");r.status=ok?"ok":"changes";r.reply=msg||null;renderAppr();scrollTo({top:0,behavior:"smooth"})}catch(e){b.disabled=false;alert("Non è andato a buon fine. Controlla la connessione e riprova.")}}
 function bad(){$("load").hidden=true;$("bad").hidden=false}
 $("pick").onclick=()=>{$("fin").value="";$("fin").click()};
 $("fin").onchange=()=>{files.push(...[...$("fin").files]);if(files.length>20){files=files.slice(0,20);say("Al massimo 20 file per invio.")}render()};
@@ -97,7 +140,7 @@ $("go").onclick=async()=>{const m=$("msg").value.trim();if(mr&&mr.state==="recor
     say("Invio…");const{error}=await sb.rpc("portal_submit",{t:tok,m:m||null,f:out,s:$("snd").value.trim()||null});if(error)throw error;
     files=[];$("msg").value="";render();say("");$("form").hidden=true;$("done").hidden=false;scrollTo(0,0)}
   catch(e){say("Non è andato a buon fine. Controlla la connessione e riprova.",1)}finally{b.disabled=false}};
-$("again").onclick=()=>{$("done").hidden=true;$("form").hidden=false};
+$("again").onclick=()=>setTab("send");
 try{const s=localStorage.getItem("dxArea_snd");if(s)$("snd").value=s}catch{}
 $("snd").onchange=()=>{try{localStorage.setItem("dxArea_snd",$("snd").value.trim())}catch{}};
 start();

@@ -400,6 +400,9 @@ body.noClients .cliOpt{display:none!important}
 #cliEdit.isNew .notNew,#cliEdit:not(.isNew) .newOnly{display:none!important}.back.danger{color:var(--danger,#d33)}
 .cComp{display:flex;flex-direction:column;gap:8px}.compRow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.compRow .cu{grid-column:1/2}.compRow .cn{grid-column:1/4}.compRow a,.compRow button{font-size:14px;font-weight:700;color:var(--accent);background:none;border:0;padding:6px;text-decoration:none;cursor:pointer}.compRow button{color:var(--muted)}
 .cLinks{display:flex;flex-direction:column;gap:8px}.cLink{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.cLinkT{all:unset;cursor:pointer;font-weight:700;color:var(--t-link);overflow-wrap:anywhere}.cLinkN{margin:0}.cLinkA{display:flex;gap:8px;justify-content:flex-end}
+.apprBox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}.apprSt{margin:0;font-size:15px}.apprSt.rv-ok{color:#1e9a55;font-weight:700}.apprSt.rv-changes{color:#b3541e;font-weight:700}.apprBtns{display:flex;flex-direction:column;gap:8px}.apprWa{background:#25d366!important;border-color:#25d366!important}.apprWa.pulse{animation:pulse 1s ease 2}@keyframes pulse{50%{transform:scale(1.04)}}
+.pill.revPill{cursor:pointer;background:#fff4d6;color:#7a5600}.pill.revPill.rv-ok{background:#e3f4ea;color:#1e9a55}.pill.revPill.rv-changes{background:#fde8dc;color:#b3541e}
+.inbRev{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.revChg{display:flex;flex-direction:column;gap:6px}.revRow{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#b3541e;overflow-wrap:anywhere}.revAll{background:var(--t-contenuto)!important;border-color:var(--t-contenuto)!important}
 .inboxBox{margin:0 0 12px}.inbD{border:1.5px solid var(--accent);border-radius:16px;background:#f3faf5;padding:12px 14px}.inbD>summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;list-style:none}.inbD>summary::-webkit-details-marker{display:none}.inbT{flex:1}.inbC{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}.inbC:empty{display:none}.inbC.on{background:var(--accent);color:#fff}.inbD>summary::after{content:"▸";color:var(--muted)}.inbD[open]>summary::after{content:"▾"}
 .inbIn{display:flex;flex-direction:column;gap:12px;margin-top:12px}.inbLink{display:flex;flex-direction:column;gap:8px}.inbBtns{display:flex;flex-wrap:wrap;gap:8px}.inbWa{background:#25d366!important;border-color:#25d366!important}.inbOff{all:unset;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:underline;align-self:flex-start}
 .inbList{display:flex;flex-direction:column;gap:10px}.inbItem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.inbItem.isNew{border-color:var(--accent);box-shadow:0 0 0 2px #1e9a5522}.inbH{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.inbH .help{margin:0;font-size:13px}.inbM{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -569,6 +572,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <span class="lbl">Stato del contenuto</span>
       <div class="stBtns"><button data-s="idea" hidden>🗓 Da scrivere</button><button data-s="lavoro">✎ In lavorazione</button><button data-s="fatto">✓ Pronto</button><button data-s="pubblicato">📣 Pubblicato</button></div><p class="stHelp">✎ In lavorazione = da scrivere, girare o rifinire · ✓ Pronto = da pubblicare · 📣 Pubblicato = è online</p>
       <div class="row tight"><label class="lbl" for="dPub" style="flex:none">Data di pubblicazione</label><input type="date" id="dPub" style="flex:1;min-width:0"></div>
+      <div id="apprBox" class="apprBox" hidden></div>
       <div id="dRes" hidden><span class="lbl">Com'è andato?</span><div class="resBtns"><button data-r="lead">🤝 Mi hanno scritto</button><button data-r="top">🔥 Bene</button><button data-r="meh">😐 Così così</button></div><p class="help" style="margin:6px 0 0">Conta di più chi ti scrive o compra che le visualizzazioni.</p></div>
       <div class="cTools"><button id="gobboBtn">🎬 Gobbo</button><button id="checkBtn">↻ Ricontrolla</button></div>
       <div id="fixSlot"></div>
@@ -736,7 +740,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 nov · area cliente per mandare materiale (link corto)</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 nov · approvazioni del cliente</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2257,7 +2261,7 @@ function renderHead(){noteCard(cur,$("dHead"));$("dHead").querySelector("p").rem
     b.onpointerdown=()=>{held=false;t2=setTimeout(()=>b.classList.add("hold"),250);tm=setTimeout(()=>{held=true;b.classList.remove("hold");if(confirm("Togliere il tag #"+t+" da questa nota?")){cur.tags=cur.tags.filter(x=>x!==t);saveNote(cur);renderHead()}},700)};
     b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
     b.onclick=e=>{if(held){e.preventDefault();held=false;return}stop();setTag(t);show("home");$("tagChip").scrollIntoView({block:"center"})};P.append(b)});
-  {const n=cur,k=typeOf(n)==="contenuto"&&mainKey(n);if(k&&n.check&&n.check.k===k){const v=n.check.voto|0,pl=document.createElement("span");pl.className="pill votePill"+(v>=8?" ok":"");pl.textContent="⭐ Voto "+v+"/10";pl.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(pl)}}
+  {const n=cur,k=typeOf(n)==="contenuto"&&mainKey(n);if(k&&n.check&&n.check.k===k){const v=n.check.voto|0,pl=document.createElement("span");pl.className="pill votePill"+(v>=8?" ok":"");pl.textContent="⭐ Voto "+v+"/10";pl.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(pl)}if(n.rev&&REV_P[n.rev.status]){const rp=document.createElement("span");rp.className="pill revPill rv-"+n.rev.status;rp.textContent=REV_P[n.rev.status];rp.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(rp)}}
   const T=$("dType");T.innerHTML="";Object.entries(TYPES).forEach(([k,t])=>{if(k==="contenuto"&&mode!=="creator"&&typeOf(cur)!=="contenuto")return;if((k==="link")!==(typeOf(cur)==="link"))return;const o=document.createElement("option");o.value=k;o.textContent=t.n;T.append(o)});T.value=typeOf(cur);const TC=$("dTypeChips");TC.innerHTML="";[...T.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip typeChip";b.textContent=o.textContent;b.style.setProperty("--c",TYPES[o.value].color);b.setAttribute("aria-pressed",o.value===T.value);b.onclick=()=>{if(T.value===o.value)return;T.value=o.value;T.dispatchEvent(new Event("change"))};TC.append(b)});$("dTypeRow").hidden=T.options.length<2;
   $("archBtnD").textContent=cur.arch?"✓ Fatta · riapri":"◯ Segna come fatta";$("archBtnD").hidden=typeOf(cur)==="contenuto"&&!cur.arch;$("dClient").value=cur.client||"";cliChips($("dClient"),c=>{cur.client=c;saveNote(cur);renderHead()});const isC=typeOf(cur)==="contenuto";$("dStBox").hidden=!isC;if(isC){document.querySelectorAll(".stBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===(cur.st||"idea")));$("dPub").value=cur.pub||""}renderMore();if(isC)renderCTools()}
 document.querySelectorAll(".stBtns button").forEach(b=>b.onclick=()=>{cur.st=b.dataset.s;if(isFatto(cur)&&!cur.pub)cur.pub=today();saveNote(cur);renderHead()});
@@ -2708,7 +2712,7 @@ function readyBox(id,cl,where,fold){let B=$(id);const L=mode==="creator"&&(id!==
     G.forEach(n=>{const r=document.createElement("button");r.type="button";r.className="rbRow";r.innerHTML='<span><b></b><small></small></span><i>›</i>';r.querySelector("b").textContent=n.title;
       const late=n.pub&&n.pub<td;r.querySelector("small").textContent=[n.client,n.pub?(late?"⚠️ doveva uscire ":"esce ")+shortDate(n.pub):"senza giorno"].filter(Boolean).join(" · ");if(late)r.classList.add("late");r.onclick=()=>openNote(n);B.append(r)})});if(fold)foldify(B,B.querySelector(".rbT"))}
 let undoSt=null;const setSt=(s,undo)=>{if(!undo)undoSt={id:cur.id,st:cur.st||"idea"};else undoSt=null;cur.st=s;if(isFatto(cur)&&!cur.pub)cur.pub=today();saveNote(cur);renderHead()};
-function renderNext(){const n=cur,B=$("nextStep"),btn=$("nextBtn");if(!n||!B)return;{const W=$("dWhy"),pp=typeOf(n)==="contenuto"?cliProfiles()[isSolo()?"__me":n.client]:null;W.hidden=!pp?.perche;W.textContent=pp?.perche?"🎯 "+pp.perche:""}applyCTabs(n);const isC=typeOf(n)==="contenuto";renderCom(n,isC);(isC?$("moreSlot2"):$("moreSlot")).append($("moreFmt"));
+function renderNext(){const n=cur,B=$("nextStep"),btn=$("nextBtn");if(!n||!B)return;{const W=$("dWhy"),pp=typeOf(n)==="contenuto"?cliProfiles()[isSolo()?"__me":n.client]:null;W.hidden=!pp?.perche;W.textContent=pp?.perche?"🎯 "+pp.perche:""}applyCTabs(n);const isC=typeOf(n)==="contenuto";renderCom(n,isC);try{renderAppr(n)}catch(e){console.warn(e)}(isC?$("moreSlot2"):$("moreSlot")).append($("moreFmt"));
   if(isC&&n.memo){const g=guessFromTr((n.title||"")+" "+(n.out?.pulito||n.tr||"")),f=g.f==="post"?"instagram":(g.f||"reel"),alt=f==="reel"?"carosello":"reel",nm=x=>x==="instagram"?"Post":fmtLabel(x);
     btn.hidden=false;btn.disabled=false;btn.textContent="✨ Scrivilo come "+nm(f);btn.onclick=()=>memoToContent(n,f,btn);const U=$("nextUndo");U.hidden=false;U.textContent="oppure come "+nm(alt);U.onclick=()=>memoToContent(n,alt,btn);B.hidden=false;return}
   if(!isC||!mainKey(n)||n.stw||n.memo){B.hidden=true;return}const st=n.st||"idea",k=mainKey(n),ok=n.check&&n.check.k===k&&(n.check.voto|0)>=8;let t="",fn=null;
@@ -2808,8 +2812,8 @@ $("lSave").onclick=()=>{const url=fixUrl($("lUrl").value);if(!url){$("lStatus").
 
 /* 📥 Area cliente: il cliente manda messaggi, foto, video e vocali da un link (public/area.html) */
 let INBOX=null,PORTALS=null,inbLast=0,inbOpen=false;
-async function loadInbox(){if(!user)return false;await loadSb();const[a,b]=await Promise.all([sb.from("inbox").select("*").order("created_at",{ascending:false}).limit(300),sb.from("portals").select("*")]);if(a.error||b.error)return false;INBOX=a.data||[];PORTALS=b.data||[];inbLast=Date.now();return true}
-async function inboxRefresh(){try{const before=(INBOX||[]).filter(x=>!x.seen).length;if(!await loadInbox())return;renderClients();if(!$("cliEdit").hidden&&cliCur)renderInbox();const now=INBOX.filter(x=>!x.seen).length;if(now>before&&document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification("📥 Nuovo materiale da un cliente",{body:"Aprilo in Dictax, nella pagina del cliente."})}catch(e){console.warn(e)}}
+async function loadInbox(){if(!user)return false;await loadSb();const[a,b,c]=await Promise.all([sb.from("inbox").select("*").order("created_at",{ascending:false}).limit(300),sb.from("portals").select("*"),sb.from("reviews").select("id,note_id,status,reply,decided_at").order("created_at",{ascending:false}).limit(500)]);if(a.error||b.error)return false;INBOX=a.data||[];PORTALS=b.data||[];if(!c.error){REVIEWS=c.data||[];applyReviews()}inbLast=Date.now();return true}
+async function inboxRefresh(){try{const before=(INBOX||[]).filter(x=>!x.seen).length;revNew=0;if(!await loadInbox())return;if(revNew&&document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification("✅ Un cliente ha risposto",{body:"Apri Dictax per vedere se ha approvato o chiesto modifiche."});renderClients();if(!$("cliEdit").hidden&&cliCur)renderInbox();const now=INBOX.filter(x=>!x.seen).length;if(now>before&&document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification("📥 Nuovo materiale da un cliente",{body:"Aprilo in Dictax, nella pagina del cliente."})}catch(e){console.warn(e)}}
 setInterval(()=>{if(user&&Date.now()-inbLast>180000)inboxRefresh()},60000);addEventListener("focus",()=>{if(user&&Date.now()-inbLast>60000)inboxRefresh()});
 const inboxOf=cl=>(INBOX||[]).filter(x=>x.client===cl);
 function newOf(cl){return inboxOf(cl).filter(x=>!x.seen).length}
@@ -2822,7 +2826,7 @@ async function renderInbox(){const B=$("cInbox"),cl=cliCur;if(!B)return;if(isSol
   if(!user){B.innerHTML='<p class="help" style="margin:0">📥 Entra con la tua email per ricevere il materiale dai clienti.</p>';return}
   if(!INBOX){B.innerHTML='<p class="help" style="margin:0">📥 Carico il materiale del cliente…</p>';if(!await loadInbox()){B.innerHTML='<p class="help" style="margin:0">📥 Non riesco a caricare il materiale del cliente. Riprova più tardi.</p>';return}if(cliCur!==cl)return}
   const items=inboxOf(cl),nw=items.filter(x=>!x.seen).length,P=portalOf(cl);
-  B.innerHTML='<details class="inbD"><summary><span class="inbT">📥 Materiale dal cliente</span><span class="inbC"></span></summary><div class="inbIn"><div class="inbLink"></div><div class="inbList"></div></div></details>';
+  B.innerHTML='<details class="inbD"><summary><span class="inbT">📥 Area cliente</span><span class="inbC"></span></summary><div class="inbIn"><div class="inbLink"></div><div class="inbRev"></div><span class="lbl inbML">📥 Materiale ricevuto</span><div class="inbList"></div></div></details>';
   const D=B.querySelector("details");D.open=inbOpen||nw>0;B.querySelector(".inbC").textContent=nw?nw+(nw>1?" nuovi":" nuovo"):items.length?String(items.length):"";B.querySelector(".inbC").classList.toggle("on",nw>0);
   D.ontoggle=()=>{inbOpen=D.open;if(D.open)markSeen(cl)};
   const L=B.querySelector(".inbLink");
@@ -2834,6 +2838,12 @@ async function renderInbox(){const B=$("cInbox"),cl=cliCur;if(!B)return;if(isSol
     const cp=L.querySelector(".inbCp");cp.onclick=()=>copyText(u,cp);
     const sh=L.querySelector(".inbSh");sh.hidden=!navigator.share;sh.onclick=()=>navigator.share({text:txt}).catch(()=>{});
     L.querySelector(".inbOff").onclick=async()=>{if(!confirm("Il link vecchio smetterà di funzionare e il cliente dovrà usare quello nuovo. Continuo?"))return;await sb.from("portals").update({active:false}).eq("token",P.token);P.active=false;const t=newTok();const{data}=await sb.from("portals").insert({token:t,owner:user.id,client:cl}).select().single();if(data)PORTALS.push(data);renderInbox()}}
+  {const R=B.querySelector(".inbRev"),cs=contents().filter(n=>n.client===cl&&n.rev&&!isPub(n)),q=revQueue(cl),pe=cs.filter(n=>n.rev.status==="pending").length,okk=cs.filter(n=>n.rev.status==="ok").length,chg=cs.filter(n=>n.rev.status==="changes");
+    R.innerHTML='<span class="lbl">✅ Da approvare</span><p class="help revSum" style="margin:0"></p><div class="revChg"></div>';R.querySelector(".revSum").textContent=(pe||okk||chg.length)?[pe&&pe+" in attesa",okk&&okk+" approvati",chg.length&&chg.length+" con modifiche"].filter(Boolean).join(" · "):"Manda i contenuti pronti al cliente: li approva o chiede modifiche dalla sua area.";
+    chg.forEach(n=>{const a=document.createElement("button");a.type="button";a.className="revRow";a.textContent="✏️ "+n.title+(n.rev.reply?" — “"+n.rev.reply.slice(0,80)+"”":"");a.onclick=()=>openNote(n);R.querySelector(".revChg").append(a)});
+    if(q.length){const b=document.createElement("button");b.type="button";b.className="btn revAll";b.textContent="📨 Manda da approvare ("+q.length+")";b.onclick=async()=>{if(!confirm("Mando al cliente "+q.length+(q.length>1?" contenuti":" contenuto")+" da approvare?"))return;b.disabled=true;let k=0;try{for(const n of q){b.textContent="Mando "+(k+1)+" di "+q.length+"…";await sendReview(n);k++}const P=portalOf(cl);renderInbox();if(P&&confirm("Fatto. Vuoi avvisare il cliente su WhatsApp?"))open("https://wa.me/?text="+encodeURIComponent(revWa(P,k)),"_blank")}catch(e){alert("Ne ho mandati "+k+". Gli altri non sono partiti: riprova.");renderInbox()}};R.append(b)}
+    if(!P)R.hidden=!q.length&&!cs.length}
+  B.querySelector(".inbML").hidden=!items.length;
   const IL=B.querySelector(".inbList");if(!items.length){if(P)IL.innerHTML='<p class="help" style="margin:0">Ancora niente: quando il cliente manda qualcosa lo trovi qui.</p>';return}
   const show=items.slice(0,B.dataset.all?300:8);const paths=show.flatMap(x=>(x.files||[]).map(f=>f.path));let urls={};
   if(paths.length){try{const{data}=await sb.storage.from("inbox").createSignedUrls(paths,3600);(data||[]).forEach(r=>{if(r.signedUrl)urls[r.path]=r.signedUrl})}catch(e){}}
@@ -2859,6 +2869,36 @@ function inbToContent(x,cl){preCli=cl;const fs=x.files||[];const n=fs.length;sho
 async function inbToStories(x,imgs,urls,b){b.disabled=true;b.textContent="Preparo le foto…";try{stImgs=[];for(const f of imgs.slice(0,8)){const u=urls[f.path];if(!u)continue;const bl=await(await fetch(u)).blob();const data=await shrinkPhoto(bl);stImgs.push({data,thumb:await thumbOf(data)})}renderSt();if(x.msg)$("stNote").value=x.msg;if($("stBox").hidden)cPanel("storie");$("stBox").scrollIntoView({behavior:"smooth",block:"start"});$("stStat").textContent="Ho messo qui le foto del cliente: scegli Racconto, Storie singole o Formato da 3."}catch(e){alert("Non sono riuscito a prendere le foto. Riprova.")}finally{b.disabled=false;b.textContent="📱 Usa le foto per le storie"}}
 async function inbTranscribe(x,auds,urls,b){b.disabled=true;b.textContent="Trascrivo…";try{let out=[];for(const f of auds){const u=urls[f.path];if(!u)continue;const bl=await(await fetch(u)).blob();const ta=document.createElement("textarea"),st=document.createElement("p");await callToText(bl,{ta,stat:st,diary:true});out.push(ta.value.trim())}
     const t=out.filter(Boolean).join("\n\n");if(!t)throw new Error("vuoto");const msg=((x.msg||"")+"\n\n🎙 Vocale: "+t).trim();await sb.from("inbox").update({msg}).eq("id",x.id);x.msg=msg;renderInbox()}catch(e){b.disabled=false;b.textContent="📝 Trascrivi il vocale";alert("Non sono riuscito a trascrivere il vocale. Riprova.")}}
+
+/* ✅ Approvazioni: il contenuto va nell'area del cliente, che approva o chiede modifiche */
+let REVIEWS=null,revNew=0;
+var REV_P={pending:"⏳ Dal cliente",ok:"✅ Approvato",changes:"✏️ Modifiche richieste"};
+function applyReviews(){const by={};(REVIEWS||[]).forEach(r=>by[r.id]=r);let ch=false;
+  contents().forEach(n=>{if(!n.rev)return;const r=by[n.rev.id];if(!r||r.status==="old")return;if(r.status===n.rev.status&&(r.reply||"")===(n.rev.reply||""))return;
+    n.rev={...n.rev,status:r.status,reply:r.reply||"",dec:r.decided_at};const cid="rv"+r.id+(r.decided_at||"");n.com=n.com||[];
+    if(r.reply&&!n.com.some(c=>c.id===cid))n.com.push({id:cid,t:(r.status==="ok"?"✅ Il cliente ha approvato: ":"✏️ Il cliente chiede: ")+r.reply,at:Date.now()});
+    if(r.status!=="pending")revNew++;saveNote(n);ch=true});
+  if(ch){renderList();if(cur&&!$("v-detail").hidden)openNote(cur,true)}}
+function revText(n){const ks=orderedOut(n).filter(k=>k!=="todo"&&(SOCIAL.includes(baseK(k))||k===mainKey(n)));
+  return ks.map(k=>(ks.length>1?"— "+fmtName(k)+" —\n":"")+String(n.out[k]||"").replace(/^TIPO DI VIDEO:.*\n+/i,"").trim()).join("\n\n").slice(0,20000)}
+const canAppr=n=>typeOf(n)==="contenuto"&&!isSolo()&&!!n.client&&!!mainKey(n)&&!n.stw&&!n.memo;
+async function ensurePortal(cl){if(!PORTALS&&!await loadInbox())throw new Error("offline");let P=portalOf(cl);if(P)return P;
+  const{data,error}=await sb.from("portals").insert({token:newTok(),owner:user.id,client:cl}).select().single();if(error)throw error;PORTALS.push(data);return data}
+async function sendReview(n){const P=await ensurePortal(n.client);
+  await sb.from("reviews").update({status:"old"}).eq("note_id",n.id).in("status",["pending","changes","ok"]);
+  const{data,error}=await sb.from("reviews").insert({token:P.token,owner:user.id,client:n.client,note_id:n.id,title:n.title,fmt:kindOf(n)||"Contenuto",pub:n.pub||null,body:revText(n)}).select("id,note_id,status,reply,decided_at").single();if(error)throw error;
+  (REVIEWS=REVIEWS||[]).unshift(data);n.rev={id:data.id,status:"pending",at:Date.now(),reply:""};saveNote(n);return P}
+const revWa=(P,k)=>`Ciao! Ti ho preparato ${k>1?k+" contenuti":"un contenuto"} da approvare. Li trovi qui, puoi approvare o chiedere modifiche con un tocco: ${portalUrl(P)}`;
+function renderAppr(n){const B=$("apprBox");if(!B)return;if(!canAppr(n)||isPub(n)){B.hidden=true;return}B.hidden=false;
+  if(!user){B.innerHTML='<p class="help" style="margin:0">Entra con la tua email per mandare i contenuti al cliente da approvare.</p>';return}
+  const r=n.rev,st=r?.status;B.innerHTML='<span class="lbl">✅ Approvazione del cliente</span><p class="apprSt"></p><div class="apprBtns"></div>';
+  const S=B.querySelector(".apprSt"),A=B.querySelector(".apprBtns");
+  S.textContent=!r?"Manda il contenuto a "+n.client+": lo vede nella sua area e approva o chiede modifiche.":st==="pending"?"⏳ Mandato il "+new Date(r.at).toLocaleDateString("it-IT",{day:"numeric",month:"short"})+". Aspetto la risposta del cliente.":st==="ok"?"✅ Approvato dal cliente"+(r.reply?": “"+r.reply+"”":"."):"✏️ Il cliente chiede modifiche: “"+(r.reply||"")+"”. Trovi la richiesta nei commenti in fondo: tocca \"✨ Sistemalo con questo\", poi rimandalo.";
+  S.className="apprSt"+(st?" rv-"+st:"");
+  const b=document.createElement("button");b.type="button";b.className="btn"+(st==="pending"||st==="ok"?" ghost":"")+" apprGo";b.textContent=!r?"📨 Manda al cliente da approvare":st==="changes"?"📨 Rimandalo sistemato":"↻ Rimandalo (testo aggiornato)";
+  b.onclick=async()=>{b.disabled=true;b.textContent="Mando…";try{const P=await sendReview(n);renderHead();renderAppr(n);const wa=B.querySelector(".apprWa");if(wa)wa.classList.add("pulse")}catch(e){b.disabled=false;b.textContent="Riprova";alert("Non sono riuscito a mandarlo. Controlla la connessione e riprova.")}};A.append(b);
+  if(r&&st==="pending"){const P=portalOf(n.client);if(P){const w=document.createElement("button");w.type="button";w.className="btn sm apprWa";w.textContent="💬 Avvisa il cliente su WhatsApp";w.onclick=()=>open("https://wa.me/?text="+encodeURIComponent(revWa(P,1)),"_blank");A.append(w)}}}
+function revQueue(cl){return contents().filter(n=>n.client===cl&&canAppr(n)&&!unwritten(n)&&!isPub(n)&&(!n.rev||n.rev.status==="changes"))}
 /* 🔗 Link per prendere spunto, legati al cliente (sono normali "Link utili" con il cliente) */
 let linkBack=false;
 const cliLinks=cl=>allNotes().filter(n=>typeOf(n)==="link"&&(n.client||"")===(cl==="__me"?"":cl)).sort((a,b)=>b.at-a.at);
