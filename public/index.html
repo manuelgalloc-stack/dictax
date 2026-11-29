@@ -403,6 +403,7 @@ body.noClients .cliOpt{display:none!important}
 .apprBox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}.apprSt{margin:0;font-size:15px}.apprSt.rv-ok{color:#1e9a55;font-weight:700}.apprSt.rv-changes{color:#b3541e;font-weight:700}.apprBtns{display:flex;flex-direction:column;gap:8px}.apprWa{background:#25d366!important;border-color:#25d366!important}.apprWa.pulse{animation:pulse 1s ease 2}@keyframes pulse{50%{transform:scale(1.04)}}
 .pill.revPill{cursor:pointer;background:#fff4d6;color:#7a5600}.pill.revPill.rv-ok{background:#e3f4ea;color:#1e9a55}.pill.revPill.rv-changes{background:#fde8dc;color:#b3541e}
 .inbRev{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.revChg{display:flex;flex-direction:column;gap:6px}.revRow{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#b3541e;overflow-wrap:anywhere}.revAll{background:var(--t-contenuto)!important;border-color:var(--t-contenuto)!important}
+.mtdF>.lbl{cursor:pointer;display:flex;align-items:center;gap:6px}.mtdF>.lbl::after{content:"▸";margin-left:auto;color:var(--muted);font-size:14px}.mtdF.open>.lbl::after{content:"▾"}.mtdF:not(.open)>*:not(.lbl){display:none!important}.mtdF:not(.open){padding-top:14px;padding-bottom:14px}
 .inboxBox{margin:0 0 12px}.inbD{border:1.5px solid var(--accent);border-radius:16px;background:#f3faf5;padding:12px 14px}.inbD>summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;list-style:none}.inbD>summary::-webkit-details-marker{display:none}.inbT{flex:1}.inbC{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}.inbC:empty{display:none}.inbC.on{background:var(--accent);color:#fff}.inbD>summary::after{content:"▸";color:var(--muted)}.inbD[open]>summary::after{content:"▾"}
 .inbIn{display:flex;flex-direction:column;gap:12px;margin-top:12px}.inbLink{display:flex;flex-direction:column;gap:8px}.inbBtns{display:flex;flex-wrap:wrap;gap:8px}.inbWa{background:#25d366!important;border-color:#25d366!important}.inbOff{all:unset;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:underline;align-self:flex-start}
 .inbList{display:flex;flex-direction:column;gap:10px}.inbItem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.inbItem.isNew{border-color:var(--accent);box-shadow:0 0 0 2px #1e9a5522}.inbH{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.inbH .help{margin:0;font-size:13px}.inbM{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -548,7 +549,7 @@ body:not(.solo) .soloOnly{display:none!important}
     <div class="filters">
       <div class="typeTabs" id="tabs" role="toolbar" aria-label="Tipo di nota"></div>
       <select id="clientFilter" class="cliOpt" aria-label="Filtra per cliente"></select>
-      <select id="dateFilter" aria-label="Filtra per data"><option value="">📅 Più recenti prima</option><option value="old">📅 Più vecchie prima</option><option value="oggi">📅 Oggi</option><option value="7">📅 Ultimi 7 giorni</option><option value="mese">📅 Questo mese</option><option value="prec">📅 Mese scorso</option></select>
+      <select id="dateFilter" aria-label="Filtra per data"><option value="">📅 Più recenti</option><option value="old">📅 Più vecchie</option><option value="oggi">📅 Oggi</option><option value="7">📅 Ultimi 7 giorni</option><option value="mese">📅 Questo mese</option><option value="prec">📅 Mese scorso</option></select>
       <button id="tagChip" type="button" hidden aria-label="Togli il filtro per tag"></button>
     </div>
     <div class="row tight searchRow"><input type="search" id="search" placeholder="Cerca nelle note…" aria-label="Cerca nelle note" style="flex:1;min-width:0"><button class="btn ghost sm" id="askOpen" type="button" hidden>💬 Chiedi</button></div>
@@ -673,7 +674,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="kindSeg" id="kindSeg" role="group" aria-label="Come usi Dictax"><button data-k="personale">📝 Per il mio lavoro</button><button data-k="solo">👤 Creator singolo</button><button data-k="agency">👥 Creator con clienti</button></div>
       <p class="help" id="kindHelp"></p>
     </div>
-      <details class="style" id="styleBox" open>
+      <details class="style" id="styleBox">
         <summary>⚙️ Impostazioni <span id="styleSum"></span></summary>
         <div class="body">
           <label class="toggle" id="voiceToggle" hidden><input type="checkbox" id="useVoice" checked> Scrivi con la mia voce di brand</label>
@@ -740,7 +741,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 nov · approvazioni del cliente</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 nov · più semplice da usare</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1591,7 +1592,8 @@ function renderCal(){document.querySelector(".weekDone")?.remove();try{readyBox(
   const nLate=inM.filter(n=>!isPub(n)&&n.pub<today()).length+dues.filter(x=>x.due.slice(0,7)===calM&&x.due<today()).length;
   const nN=evM.filter(n=>typeOf(n)!=="contenuto").length,ring=c=>`<i class="c" style="background:${c}"></i>`;
   const sw=c=>`<i class="sw" style="background:${c}"></i>`;
-  $("calSum").innerHTML=`<div class="legRow"><b>Cosa</b><span>${ring("var(--fg)")}Contenuti ${inM.length}</span>${free.length?`<span><i class="c free"></i>Da fare ${free.length}</span>`:""}</div><div class="legRow"><b>Stato</b><span>${sw("#2f6fdb")}Pubblicato ${cnt("pubblicato")}</span><span>${sw("var(--accent)")}Pronto ${cnt("fatto")}</span><span>${sw("#e0a100")}Da rifinire ${cnt("lavoro")}</span><span>${sw("#e0761f")}Da girare ${cnt("gir")}</span><span>${sw("#a98be8")}Da scrivere ${cnt("plan")}</span><span>${sw("var(--danger)")}Scaduto ${nLate}</span></div>`;
+  {const L=[[sw("#2f6fdb"),"Pubblicato",cnt("pubblicato")],[sw("var(--accent)"),"Pronto",cnt("fatto")],[sw("#e0a100"),"Da rifinire",cnt("lavoro")],[sw("#e0761f"),"Da girare",cnt("gir")],[sw("#a98be8"),"Da scrivere",cnt("plan")],[sw("var(--danger)"),"Scaduto",nLate],['<i class="c free"></i>',"Da fare",free.length]].filter(x=>x[2]>0);
+   $("calSum").innerHTML=`<div class="legRow"><b>${inM.length} ${inM.length===1?"contenuto":"contenuti"}</b>${L.map(x=>`<span>${x[0]}${x[1]} ${x[2]}</span>`).join("")}</div>`}
   const G=$("calGrid");G.innerHTML="";["lun","mar","mer","gio","ven","sab","dom"].forEach(d=>{const w=document.createElement("span");w.className="wd";w.textContent=d;G.append(w)});
   const first=new Date(calM+"-01T12:00"),off=(first.getDay()+6)%7,start=new Date(first);start.setDate(1-off);const td=today();
   for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);if(i>=35&&ds.slice(0,7)!==calM)break;
@@ -2588,7 +2590,7 @@ $("backIdea").onclick=()=>{const n=cur;if(!n)return;const written=!unwritten(n)&
 function cliUpd(fn){const k=cliCur;if(!k)return;const P=cliProfiles(),p=P[k]||(P[k]={});fn(p);p.up=Date.now();store.set("clients",P)}
 let mtdT=0;const mtdSave=()=>{clearTimeout(mtdT);mtdT=setTimeout(()=>cliUpd(p=>{p.perche=$("mPerche").value.trim();p.mai=$("mMai").value.trim();p.prima={...(p.prima||{}),d:$("mPd").value,fol:$("mPf").value,vis:$("mPv").value,ric:$("mPr").value,nota:$("mPn").value.trim()}}),500)};
 ["mPerche","mMai","mPd","mPf","mPv","mPr","mPn"].forEach(id=>$(id).addEventListener("input",mtdSave));
-function renderMetodo(p){p=p||{};$("mPerche").value=p.perche||"";$("mMai").value=p.mai??(p.avoid?String(p.avoid).split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).join("\n"):"");$("mPercheSt").textContent="";
+function renderMetodo(p){try{mtdFold()}catch(e){}p=p||{};$("mPerche").value=p.perche||"";$("mMai").value=p.mai??(p.avoid?String(p.avoid).split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).join("\n"):"");$("mPercheSt").textContent="";
   const pr=p.prima||{};$("mPd").value=pr.d||"";$("mPf").value=pr.fol||"";$("mPv").value=pr.vis||"";$("mPr").value=pr.ric||"";$("mPn").value=pr.nota||"";
   const I=$("mPimgs");I.innerHTML="";(pr.img||[]).forEach((u,i)=>{const f=document.createElement("figure");f.innerHTML='<img alt="Screenshot"><button type="button" aria-label="Togli">✕</button>';f.querySelector("img").src=u;f.querySelector("button").onclick=()=>{cliUpd(q=>{q.prima.img.splice(i,1)});renderMetodo(cliProfiles()[cliCur])};I.append(f)});
   const G=$("mGanci");G.innerHTML="";const gs=p.ganci||[];if(!gs.length)G.innerHTML='<p class="help" style="margin:0">Ancora vuota: segna 🔥 o 🤝 sui contenuti andati bene.</p>';
@@ -2899,6 +2901,11 @@ function renderAppr(n){const B=$("apprBox");if(!B)return;if(!canAppr(n)||isPub(n
   b.onclick=async()=>{b.disabled=true;b.textContent="Mando…";try{const P=await sendReview(n);renderHead();renderAppr(n);const wa=B.querySelector(".apprWa");if(wa)wa.classList.add("pulse")}catch(e){b.disabled=false;b.textContent="Riprova";alert("Non sono riuscito a mandarlo. Controlla la connessione e riprova.")}};A.append(b);
   if(r&&st==="pending"){const P=portalOf(n.client);if(P){const w=document.createElement("button");w.type="button";w.className="btn sm apprWa";w.textContent="💬 Avvisa il cliente su WhatsApp";w.onclick=()=>open("https://wa.me/?text="+encodeURIComponent(revWa(P,1)),"_blank");A.append(w)}}}
 function revQueue(cl){return contents().filter(n=>n.client===cl&&canAppr(n)&&!unwritten(n)&&!isPub(n)&&(!n.rev||n.rev.status==="changes"))}
+
+/* Metodo: ogni riquadro si apre toccando il titolo (resta aperto il primo), così la scheda non è un muro di campi */
+let mtdOpen=new Set([0]);
+function mtdFold(){$("cPaneMetodo").querySelectorAll(".card.mtd").forEach((c,i)=>{const h=c.querySelector(":scope>.lbl");if(!h)return;c.classList.add("mtdF");c.classList.toggle("open",mtdOpen.has(i));if(h._f)return;h._f=1;h.setAttribute("role","button");h.tabIndex=0;
+  const t=()=>{const o=!c.classList.contains("open");c.classList.toggle("open",o);o?mtdOpen.add(i):mtdOpen.delete(i)};h.onclick=t;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}})}
 /* 🔗 Link per prendere spunto, legati al cliente (sono normali "Link utili" con il cliente) */
 let linkBack=false;
 const cliLinks=cl=>allNotes().filter(n=>typeOf(n)==="link"&&(n.client||"")===(cl==="__me"?"":cl)).sort((a,b)=>b.at-a.at);
