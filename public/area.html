@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Area materiali</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#17201b;--muted:#5d6b62;--accent:#1e9a55;--line:#e3ebe5;--bg:#ffffff;--soft:#f6faf7;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font:400 30px/1.15 "Young Serif",Georgia,serif;margin:0}
+.lead{margin:0;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--soft);display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:15px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--fg)}
+textarea{min-height:120px;resize:vertical}
+.btn{appearance:none;border:0;border-radius:999px;padding:15px 18px;font:inherit;font-weight:800;font-size:17px;background:var(--accent);color:#fff;cursor:pointer;width:100%}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{font-size:16px;padding:14px 8px;white-space:nowrap}
+.files{display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.file img,.file .ic{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--soft);font-size:22px}
+.file .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.file .sz{color:var(--muted);font-size:13px}
+.file button{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted);padding:6px}
+.file.big .sz{color:var(--red)}
+.status{margin:0;min-height:1.4em;font-weight:600}
+.status.err{color:var(--red)}
+.ok{text-align:center;padding:28px 16px}
+.ok .big{font-size:48px}
+.rec{color:var(--red)}
+.foot{color:var(--muted);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div id="bad" hidden class="card"><h1>Link non valido</h1><p class="lead">Questo link non funziona più. Chiedi un link nuovo a chi segue i tuoi social.</p></div>
+  <div id="load"><p class="lead">Un attimo…</p></div>
+  <div id="form" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div><h1>Mandaci il materiale</h1><p class="lead" id="who"></p></div>
+    <div class="card">
+      <label for="msg">Cosa vuoi dirci?</label>
+      <textarea id="msg" placeholder="Es. sabato abbiamo l'evento in negozio, vorrei una promo sui pacchetti regalo. Ecco le foto del nuovo prodotto."></textarea>
+      <div class="row"><button class="btn ghost" id="pick" type="button">📷 Foto e video</button><button class="btn ghost" id="rec" type="button">🎙 Vocale</button></div>
+      <input type="file" id="fin" accept="image/*,video/*,audio/*,application/pdf" multiple hidden>
+      <div class="files" id="files"></div>
+      <label for="snd">Il tuo nome (facoltativo)</label>
+      <input type="text" id="snd" autocomplete="name" placeholder="Es. Giulia">
+    </div>
+    <p class="status" id="st" aria-live="polite"></p>
+    <button class="btn" id="go" type="button">Invia</button>
+    <p class="foot">Ogni file può pesare al massimo 50 MB. Per video più lunghi, mandane un pezzo o accorcialo.</p>
+  </div>
+  <div id="done" hidden class="card ok"><div class="big">✅</div><h1>Ricevuto, grazie!</h1><p class="lead">Il materiale è arrivato. Se vuoi puoi mandare altro.</p><button class="btn ghost" id="again" type="button">Manda altro</button></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const SB_URL="https://kzrxedaahwgltzrbuctl.supabase.co",SB_KEY="sb_publishable_BjM67cgulXV01z7nRtaOFQ_uZ_dnEK1",MAX=50*1024*1024;
+const tok=new URLSearchParams(location.search).get("k")||"";
+let sb=null,files=[],mr=null,chunks=[],recT=null,recS=0;
+const fmtSz=b=>b>1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";
+const icon=t=>/^video/.test(t)?"🎬":/^audio/.test(t)?"🎙":/pdf/.test(t)?"📄":"📎";
+function render(){const F=$("files");F.innerHTML="";files.forEach((f,i)=>{const r=document.createElement("div");r.className="file"+(f.size>MAX?" big":"");
+  if(/^image/.test(f.type)){const im=document.createElement("img");im.alt="";im.src=URL.createObjectURL(f);r.append(im)}else{const s=document.createElement("span");s.className="ic";s.textContent=icon(f.type);r.append(s)}
+  const t=document.createElement("div");t.style.cssText="flex:1;min-width:0";t.innerHTML='<div class="nm"></div><div class="sz"></div>';t.querySelector(".nm").textContent=f.name;t.querySelector(".sz").textContent=f.size>MAX?fmtSz(f.size)+" · troppo grande":fmtSz(f.size);r.append(t);
+  const x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Togli");x.textContent="✕";x.onclick=()=>{files.splice(i,1);render()};r.append(x);F.append(r)})}
+async function start(){if(!tok||tok.length<20)return bad();
+  try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const{data,error}=await sb.rpc("portal_info",{t:tok});if(error||!data)return bad();
+    $("who").textContent="Per "+data.client+": scrivi un messaggio, aggiungi foto, video o un vocale e premi Invia. Arriva direttamente a chi cura i tuoi social.";document.title="Materiali · "+data.client;$("load").hidden=true;$("form").hidden=false}catch(e){$("load").textContent="Non riesco a collegarmi. Controlla la connessione e ricarica la pagina."}}
+function bad(){$("load").hidden=true;$("bad").hidden=false}
+$("pick").onclick=()=>{$("fin").value="";$("fin").click()};
+$("fin").onchange=()=>{files.push(...[...$("fin").files]);if(files.length>20){files=files.slice(0,20);say("Al massimo 20 file per invio.")}render()};
+$("rec").onclick=async()=>{if(mr&&mr.state==="recording"){mr.stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());clearInterval(recT);$("rec").textContent="🎙 Vocale";$("rec").classList.remove("rec");const ty=mr.mimeType||"audio/webm",ext=/mp4/.test(ty)?"m4a":/ogg/.test(ty)?"ogg":"webm";
+      files.push(new File(chunks,"vocale-"+new Date().toTimeString().slice(0,5).replace(":","")+"."+ext,{type:ty.split(";")[0]}));render()};
+    mr.start();recS=0;$("rec").classList.add("rec");$("rec").textContent="⏹ Ferma (0:00)";recT=setInterval(()=>{recS++;$("rec").textContent="⏹ Ferma ("+Math.floor(recS/60)+":"+String(recS%60).padStart(2,"0")+")"},1000)}
+  catch(e){say("Non riesco a usare il microfono. Controlla i permessi del browser.",1)}};
+function say(t,err){$("st").textContent=t;$("st").classList.toggle("err",!!err)}
+$("go").onclick=async()=>{const m=$("msg").value.trim();if(mr&&mr.state==="recording"){say("Ferma prima il vocale.",1);return}
+  if(!m&&!files.length){say("Scrivi un messaggio o aggiungi un file.",1);return}
+  if(files.some(f=>f.size>MAX)){say("Togli i file troppo grandi (segnati in rosso).",1);return}
+  const b=$("go");b.disabled=true;const out=[];
+  try{for(let i=0;i<files.length;i++){const f=files[i];say(`Carico ${files.length>1?"il file "+(i+1)+" di "+files.length:"il file"}…`);
+      const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin";
+      const path=`${tok}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+      const{error}=await sb.storage.from("inbox").upload(path,f,{contentType:f.type||"application/octet-stream",upsert:false});if(error)throw error;
+      out.push({path,name:f.name.slice(0,120),type:f.type||"",size:f.size})}
+    say("Invio…");const{error}=await sb.rpc("portal_submit",{t:tok,m:m||null,f:out,s:$("snd").value.trim()||null});if(error)throw error;
+    files=[];$("msg").value="";render();say("");$("form").hidden=true;$("done").hidden=false;scrollTo(0,0)}
+  catch(e){say("Non è andato a buon fine. Controlla la connessione e riprova.",1)}finally{b.disabled=false}};
+$("again").onclick=()=>{$("done").hidden=true;$("form").hidden=false};
+try{const s=localStorage.getItem("dxArea_snd");if(s)$("snd").value=s}catch{}
+$("snd").onchange=()=>{try{localStorage.setItem("dxArea_snd",$("snd").value.trim())}catch{}};
+start();
+</script>
+</body>
+</html>
