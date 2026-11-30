@@ -762,7 +762,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 30 nov · ganci adattati a Instagram</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 30 nov · ganci per reel, caroselli e storie</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1789,7 +1789,8 @@ const ST_METODO=`METODO MANULAB PER LE STORIE (rispettalo):
 - Almeno una storia con il viso o la voce di chi lavora: le persone si fidano delle persone.
 - A metà sequenza uno sticker che fa partecipare (sondaggio o domanda) sull'oggetto delle storie.
 - L'ultima storia ha una sola azione chiara: "Scrivimi [PAROLA]" in privato, oppure il link. Mai due richieste insieme.
-- Parla a una persona precisa, con le sue parole, non al "pubblico".`;
+- Parla a una persona precisa, con le sue parole, non al "pubblico".
+- Gancio da storia: chi guarda ti segue già, quindi apri con una domanda diretta o una frase che incuriosisce (es. "C'è un solo errore che…"), e chiudi con un'azione in privato: "Rispondi [PAROLA] a questa storia e ti mando…".`;
 const ST_TIPS={"":["La prima storia decide tutto: apri con una domanda o un prima/dopo, mai con un saluto.","Una storia, una sola idea: testo corto, grande e lontano dal viso.","Mettici la faccia almeno una volta: la gente si fida delle persone.","Chiudi con una sola azione: «Scrivimi REGALO» funziona più di «per info contattaci»."],
  "Farsi conoscere":["Mostra il dietro le quinte vero: mani al lavoro, il posto, chi c'è dietro.","Usa un sondaggio facile a metà: fa partecipare chi non ti conosce ancora.","Chiudi con «Seguimi per…» o con la condivisione, non con la vendita."],
  "Creare fiducia":["Fai parlare un cliente: le sue parole o il suo risultato valgono più delle tue.","Spiega un perché: perché lavori così, cosa non fai mai.","Rispondi a una domanda vera che ti fanno spesso (anche con lo sticker domanda)."],
@@ -2995,15 +2996,24 @@ SCHEMI DI GANCIO CHE FUNZIONANO (usane la logica, non le parole: adattali alla n
 - IL PEZZO CHE MANCA: "Se non capisci [concetto], non otterrai [risultato]". Lega il desiderio a un concetto o a un errore che il pubblico sta ignorando: fa leva sulla paura di perdersi la cosa essenziale.
 - PERCHÉ ADESSO: "Ecco perché dovresti [azione] il prima possibile". Collega un'azione precisa a un vantaggio o un rischio legato al tempo.
 - L'UNICA LEVA: "L'unica cosa che [fa ottenere il risultato]". Una sola chiave precisa invece di consigli generici.
-Questi schemi nascono dai titoli dei video lunghi: adattali al formato breve di Instagram. Quindi: gancio da dire o leggere in 1-2 secondi (massimo 10 parole), tempi da reel ("dammi 30 secondi", non "20 minuti"), promessa che il contenuto mantiene davvero dentro il reel o il carosello, linguaggio parlato e diretto, il gancio deve funzionare anche come testo sullo schermo e insieme a quello che si vede nel primo fotogramma. Nei caroselli il gancio va nella prima slide, nei post nella prima riga prima del "altro".
-Scegli lo schema più adatto all'idea; nei 3 ganci alternativi usa schemi diversi tra loro. Mai promettere risultati falsi, cifre inventate o cose che il contenuto poi non dà.`;
+Questi schemi nascono dai titoli dei video lunghi: adattali al formato breve di Instagram. Quindi: gancio da dire o leggere in 1-2 secondi (massimo 10 parole), tempi da reel ("dammi 30 secondi", non "20 minuti"), promessa che il contenuto mantiene davvero dentro il reel o il carosello, linguaggio parlato e diretto, il gancio deve funzionare anche come testo sullo schermo e insieme a quello che si vede nel primo fotogramma. Scegli lo schema più adatto all'idea; nei 3 ganci alternativi usa schemi diversi tra loro. Mai promettere risultati falsi, cifre inventate o cose che il contenuto poi non dà.`;
 const COVER_RULE=`
 Dopo lo script aggiungi una sezione "COPERTINA" con:
 TESTO: massimo 6 parole, grandi, la promessa del video con uno degli schemi di gancio (coerente con il gancio parlato ma non per forza identico)
 FOTOGRAMMA: cosa si vede (viso con un'espressione chiara, il prodotto, un prima/dopo, un gesto), senza sfondi confusi
 POSIZIONE: testo nella fascia centrale, lontano dal fondo dove Instagram mette didascalia e pulsanti; deve leggersi anche nel ritaglio della griglia del profilo (3:4)
 STILE: massimo 2 righe, forte contrasto, i colori del brand, stesso stile delle altre copertine così la griglia è riconoscibile`;
-function pkRule(k){const b=baseK(k);if(!SOCIAL.includes(b))return"";return HOOK_PAT+(/^reel/.test(b)?COVER_RULE:"")}
+const HOOK_FMT={
+ reel:`
+COME USARE IL GANCIO NEL REEL: nei primi 1-3 secondi il gancio è insieme testo in sovrimpressione grande sullo schermo e frase detta a voce (stesse parole o quasi). Può chiudere con un rimando che trattiene, tipo "guarda fino al secondo 5" o "il punto 2 è quello che sbagliano tutti", solo se il video lo mantiene.`,
+ carosello:`
+COME USARE IL GANCIO NEL CAROSELLO: la slide 1 è la copertina, come la miniatura di un video. Titolo d'impatto con lo schema scelto, gerarchia chiara (una frase grande, al massimo una riga piccola sotto), deve far scorrere e far venire voglia di salvare. Slide centrali: la spiegazione passo per passo, una idea per slide. Ultima slide: un invito solo (salva il post per dopo, oppure scrivimi una parola per avere l'aiuto o la verifica).`,
+ storie:`
+COME USARE IL GANCIO NELLE STORIE: chi guarda le storie ti segue già, quindi il gancio diventa una domanda diretta o una frase che incuriosisce, seguita da uno sticker che fa partecipare (sondaggio, domanda, quiz) e da un'azione immediata in privato: "Rispondi [PAROLA] a questa storia e ti mando…". Una parola chiave sola, facile da scrivere.`,
+ post:`
+COME USARE IL GANCIO NEL POST: il gancio è la prima riga, quella che si vede prima di "altro": corta, con lo schema scelto, senza saluti o premesse.`};
+const hookFmt=b=>/^reel|^tiktok/.test(b)?HOOK_FMT.reel:/^carosello|^caso/.test(b)?HOOK_FMT.carosello:/^storie/.test(b)?HOOK_FMT.storie:/^(instagram|facebook|linkedin)/.test(b)?HOOK_FMT.post:"";
+function pkRule(k){const b=baseK(k);if(!SOCIAL.includes(b))return"";return HOOK_PAT+hookFmt(b)+(/^reel/.test(b)?COVER_RULE:"")}
 /* 🔗 Link per prendere spunto, legati al cliente (sono normali "Link utili" con il cliente) */
 let linkBack=false;
 const cliLinks=cl=>allNotes().filter(n=>typeOf(n)==="link"&&(n.client||"")===(cl==="__me"?"":cl)).sort((a,b)=>b.at-a.at);
