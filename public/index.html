@@ -762,7 +762,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 30 nov · computer: due schede a sinistra</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 30 nov · schemi di gancio e copertine reel</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1170,7 +1170,8 @@ const SOCIAL=MODES.creator.formats.filter(k=>!MODES.note.formats.includes(k));
 const ML="__ml";const reelOf=n=>{const o=n&&n.out||{};const k=Object.keys(o).find(k=>baseK(k)==="reel");return k?o[k]:""};const baseK=k=>k.endsWith(ML)?k.slice(0,-ML.length):k;
 const fmtName=k=>(FORMATS[baseK(k)]?.n||k)+(k.endsWith(ML)?" · voce ManuLab":"");
 const KW_FORMATS=["linkedin","facebook","instagram","carosello","reel","tiktok"];
-const kwRule=k=>KW_FORMATS.includes(baseK(k))?(/hashtag/.test(FORMATS[baseK(k)].p)?"":"\nIn fondo aggiungi una riga con 3-5 hashtag pertinenti.")+"\nPoi, ancora più in fondo, dopo una riga vuota, aggiungi una riga con 5-8 parole chiave di ricerca pertinenti al contenuto (senza #), separate da \" | \", per esempio: lavoro da remoto | produttività | smart working | organizzazione del tempo":"";
+const kwRule=k=>kwRule0(k)+pkRule(k);
+const kwRule0=k=>KW_FORMATS.includes(baseK(k))?(/hashtag/.test(FORMATS[baseK(k)].p)?"":"\nIn fondo aggiungi una riga con 3-5 hashtag pertinenti.")+"\nPoi, ancora più in fondo, dopo una riga vuota, aggiungi una riga con 5-8 parole chiave di ricerca pertinenti al contenuto (senza #), separate da \" | \", per esempio: lavoro da remoto | produttività | smart working | organizzazione del tempo":"";
 const CREATOR_PRO=true; // gratis per ora: in futuro sarà attivo solo per chi paga Creator Pro
 const MANULAB_VOICE=`Riscrivi con la voce ManuLab: una persona competente che parla a un cliente reale. Diretta, umana, specifica, persuasiva senza sembrare costruita da un copywriter.
 Regole:
@@ -2813,7 +2814,7 @@ async function fixContent(n,b,mine,auto){const k=mainKey(n);if(!k)return;const r
 /* Gobbo */
 let gRun=false,gSpeed=raw.get("gSpeed",45),gLast=0,gY=0;
 $("gobboBtn").onclick=()=>{const n=cur,k=reelOf(n)!=null?"reel":mainKey(n);if(!k)return;const T=$("gTxt");T.innerHTML="";
-  (t=>{const i=t.search(/^\s*SCRIPT\b/im);return i>=0?t.slice(i).replace(/^\s*SCRIPT[^\n]*\n/i,""):t})(cleanPub(n.out[k])).split(/(\[[^\]]*\])/).forEach(part=>{if(!part)return;if(/^\[.*\]$/.test(part)){const s=document.createElement("span");s.className="cue";s.textContent=part;T.append(s)}else T.append(part)});
+  (t=>{const c=t.search(/^\s*\W*\s*COPERTINA\b/im);if(c>0)t=t.slice(0,c);const i=t.search(/^\s*SCRIPT\b/im);return i>=0?t.slice(i).replace(/^\s*SCRIPT[^\n]*\n/i,""):t})(cleanPub(n.out[k])).split(/(\[[^\]]*\])/).forEach(part=>{if(!part)return;if(/^\[.*\]$/.test(part)){const s=document.createElement("span");s.className="cue";s.textContent=part;T.append(s)}else T.append(part)});
   gY=0;$("gView").scrollTop=0;gStop();$("gobbo").hidden=false;try{document.documentElement.requestFullscreen?.()}catch{}try{navigator.wakeLock?.request("screen").then(l=>gLock=l).catch(()=>{})}catch{}};
 let gLock=null;
 function gStop(){gRun=false;$("gPlay").textContent="▶";$("gPlay").setAttribute("aria-label","Avvia")}
@@ -2986,6 +2987,22 @@ function renderSide(){const B=$("sideBox");if(!B)return;{const l=document.queryS
   if(rems.length){const S=sec("🔔 Promemoria");rems.slice(0,10).forEach(n=>row(S,n.title,remLbl(n.rem.at),new Date(n.rem.at)<=now,()=>openNote(n),()=>{n.rem.done=true;saveNote(n)}))}
   if(tasks.length){const S=sec("☐ Cose da fare in scadenza");tasks.slice(0,10).forEach(({n,x})=>row(S,x.t,(x.due<td?"Scaduta · ":x.due===td?"Oggi · ":shortDate(x.due)+" · ")+n.title,x.due<td,()=>openNote(n),()=>{x.done=true;saveNote(n)}))}
   if(!nR)B.insertAdjacentHTML("beforeend",'<p class="help" style="margin:0">Niente in scadenza nei prossimi 7 giorni. Qui trovi i promemoria delle note e le cose da fare con una data.</p>')}
+
+/* 🪝 Impacchettamento: schemi di gancio che legano un desiderio forte a una promessa chiara (adattati alla nicchia, mai copiati) + copertina dei reel */
+const HOOK_PAT=`
+SCHEMI DI GANCIO CHE FUNZIONANO (usane la logica, non le parole: adattali alla nicchia e al pubblico del cliente, mai frasi fatte uguali per tutti). Un buon gancio unisce un desiderio forte del pubblico a una promessa chiara:
+- RISULTATO GRANDE, POCO TEMPO: "Dammi [X minuti/secondi] e [risultato desiderato]". Grande beneficio, sforzo percepito piccolo. Il tempo e il risultato devono essere credibili e mantenuti dal contenuto.
+- IL PEZZO CHE MANCA: "Se non capisci [concetto], non otterrai [risultato]". Lega il desiderio a un concetto o a un errore che il pubblico sta ignorando: fa leva sulla paura di perdersi la cosa essenziale.
+- PERCHÉ ADESSO: "Ecco perché dovresti [azione] il prima possibile". Collega un'azione precisa a un vantaggio o un rischio legato al tempo.
+- L'UNICA LEVA: "L'unica cosa che [fa ottenere il risultato]". Una sola chiave precisa invece di consigli generici.
+Scegli lo schema più adatto all'idea; nei 3 ganci alternativi usa schemi diversi tra loro. Mai promettere risultati falsi, cifre inventate o cose che il contenuto poi non dà.`;
+const COVER_RULE=`
+Dopo lo script aggiungi una sezione "COPERTINA" con:
+TESTO: massimo 6 parole, grandi, la promessa del video con uno degli schemi di gancio (coerente con il gancio parlato ma non per forza identico)
+FOTOGRAMMA: cosa si vede (viso con un'espressione chiara, il prodotto, un prima/dopo, un gesto), senza sfondi confusi
+POSIZIONE: testo nella fascia centrale, lontano dal fondo dove Instagram mette didascalia e pulsanti; deve leggersi anche nel ritaglio della griglia del profilo (3:4)
+STILE: massimo 2 righe, forte contrasto, i colori del brand, stesso stile delle altre copertine così la griglia è riconoscibile`;
+function pkRule(k){const b=baseK(k);if(!SOCIAL.includes(b))return"";return HOOK_PAT+(/^reel/.test(b)?COVER_RULE:"")}
 /* 🔗 Link per prendere spunto, legati al cliente (sono normali "Link utili" con il cliente) */
 let linkBack=false;
 const cliLinks=cl=>allNotes().filter(n=>typeOf(n)==="link"&&(n.client||"")===(cl==="__me"?"":cl)).sort((a,b)=>b.at-a.at);
