@@ -409,6 +409,7 @@ body.noClients .cliOpt{display:none!important}
 .inbList{display:flex;flex-direction:column;gap:10px}.inbItem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.inbItem.isNew{border-color:var(--accent);box-shadow:0 0 0 2px #1e9a5522}.inbH{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.inbH .help{margin:0;font-size:13px}.inbM{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .inbF{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.inbImg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--line)}.inbVid{grid-column:1/-1;width:100%;max-height:360px;border-radius:10px;background:#000}.inbAud{grid-column:1/-1}.inbAud audio{width:100%}.inbDoc{grid-column:1/-1;font-weight:700;color:var(--accent)}
 .inbA{display:flex;flex-wrap:wrap;gap:8px}.inbA .inbGo{background:var(--t-contenuto);border-color:var(--t-contenuto)}.inbA .inbDel{margin-left:auto}.cliCard .inbNew{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff}
+.stMultiRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stMultiRow .chip{min-width:44px;justify-content:center}
 .stTips{background:#fff;border:1px solid #e4dcfa;border-radius:12px;padding:10px 12px;font-size:14px}.stTips b{color:var(--t-contenuto)}.stTips ul{margin:6px 0 0;padding-left:18px}.stTips li{margin:3px 0}.nThumbs figure{position:relative}
 .stBox{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#faf7ff}.stThumbs,.nThumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.stThumbs:empty{display:none}.stThumbs figure,.nThumbs figure{margin:0;flex:none;position:relative;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}.stThumbs img,.nThumbs img{width:64px;height:96px;object-fit:cover;border-radius:10px;display:block;margin-bottom:3px}.stThumbs button,.nThumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#222;color:#fff;font-size:13px;cursor:pointer}.stGo .btn{flex:1}.nThumbs{margin:0 0 10px}.fixRow .fx{flex:1 1 100%;min-width:0}.fixRow .fn{width:58px;flex:none;text-align:center;padding:8px 4px}.fixRow span{font-size:13px;color:var(--muted);flex:none}.fixRow button{flex:none;border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:4px}
 .ideaCard{border:2px dashed var(--t-contenuto);display:flex;flex-direction:column;gap:8px}.ideaCard .btn{background:var(--t-contenuto)}
@@ -762,7 +763,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 30 nov · ganci per reel, caroselli e storie</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 1 dic · storie con atmosfera e Multi da 3 a 5</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -859,9 +860,12 @@ body:not(.solo) .soloOnly{display:none!important}
           <input type="text" id="stObj" placeholder="Es. il nuovo trattamento viso, l'evento di sabato, la promo di Natale" autocomplete="off">
           <span class="lbl">A cosa servono?</span>
           <div class="chips" id="stOb"><button type="button" class="chip" data-o="Farsi conoscere">📣 Farsi conoscere</button><button type="button" class="chip" data-o="Creare fiducia">🤝 Creare fiducia</button><button type="button" class="chip" data-o="Vendere">💰 Vendere</button></div>
+          <span class="lbl">✨ Che atmosfera?</span>
+          <div class="chips" id="stMood"></div>
+          <input type="text" id="stMoodX" hidden placeholder="Scrivi l'atmosfera (es. anniversario del negozio)" autocomplete="off">
           <div class="stTips" id="stTips"></div>
           <textarea id="stNote" rows="2" placeholder="Facoltativo: cosa c'è nelle foto o cosa vuole il cliente (es. nuovo piatto del giorno, evento di sabato)"></textarea>
-          <div class="row tight stGo"><button class="btn" id="stStory" type="button">📖 Racconto</button><button class="btn" id="stSingle" type="button">🔹 Storie singole</button><button class="btn" id="stTre" type="button">🎯 Formato da 3</button></div><p class="help stHelp3">🎯 Formato da 3 = una storia dietro le quinte, una con la prova di un cliente, una presa di posizione.</p>
+          <div class="row tight stGo"><button class="btn" id="stStory" type="button">📖 Racconto</button><button class="btn" id="stSingle" type="button">🔹 Storie singole</button><button class="btn" id="stTre" type="button">🎯 Multi</button></div><div class="stMultiRow"><span class="help" style="margin:0">🎯 Multi, quante storie?</span><div class="chips" id="stMultiN"><button type="button" class="chip" data-n="3">3</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="5">5</button></div></div><p class="help stHelp3" id="stMultiHelp"></p>
           <span class="status" id="stStat" aria-live="polite"></span>
         </div>
           <div id="shotBox" class="cPanel shotPanel" hidden>
@@ -1753,32 +1757,31 @@ async function makeStories(kind){const nm0=$("cName").value.trim(),cl=nm0;if(!nm
   const note=$("stNote").value.trim(),obj=$("stObj").value.trim();if(!stImgs.length&&!note&&!obj){$("stStat").textContent="Scegli almeno una foto o scrivi di cosa parlano le storie.";return}
   const N=stImgs.length,story=kind==="racconto",tre=kind==="tre";const btns=[$("stStory"),$("stSingle"),$("stTre")];btns.forEach(b=>b.disabled=true);$("stStat").textContent=story?"Sto creando il racconto…":"Sto creando le storie…";
   const fotoTxt=N?`Ti mando ${N} foto (Foto 1 … Foto ${N}, nell'ordine in cui le vedi) che il cliente ha inviato per le storie Instagram.`:"Il cliente non ha mandato foto: lavora sulla descrizione.";
-  const how=tre?`Crea esattamente 3 STORIE Instagram, in quest'ordine, che insieme creano fiducia e portano a scrivere${N?". Scegli tu quale foto va meglio per ognuna (puoi non usarne qualcuna, dillo)":""}:
-1. DIETRO LE QUINTE: come lavora davvero, un momento vero del lavoro (mani, preparazione, posto, persone).
-2. RIPROVA SOCIALE CON UN CLIENTE: un cliente vero, le sue parole o il risultato che ha avuto (se nelle foto o nelle indicazioni non c'è un cliente reale, metti [nome cliente] e [cosa ha detto] tra parentesi: non inventare).
-3. PRESA DI POSIZIONE: un'opinione netta del brand su come si fa bene questo lavoro, che divide (chi è d'accordo si riconosce), con l'invito a scrivere.
+  const MN=stMultiN,seq=MULTI_SEQ[MN];
+  const how=tre?`Crea esattamente ${MN} STORIE Instagram, in quest'ordine, che insieme creano fiducia e portano a scrivere${N?". Scegli tu quale foto va meglio per ognuna (puoi non usarne qualcuna, dillo)":""}:
+${seq.map((k,i)=>(i+1)+". "+MULTI_DESC[k]).join("\n")}
 Per ogni storia scrivi:
-STORIA N — Dietro le quinte / Cliente / Presa di posizione — Foto X (oppure "senza foto: …")
+STORIA N — ${seq.map(k=>MULTI_LBL[k]).join(" / ")} — Foto X (oppure "senza foto: …")
 Testo sopra: massimo 12 parole, che si leggano in 3 secondi
 Sticker: sondaggio, domanda, quiz, conto alla rovescia o link, solo se serve (con il testo dello sticker; nella terza un sondaggio "Sei d'accordo?" o una domanda funzionano bene)
-Nota: musica, inquadratura o come mostrarla, in poche parole`:story?`Crea un RACCONTO (storytelling) in sequenza di storie Instagram${N?" usando queste foto":""}: scegli tu l'ordine migliore (puoi non usarne qualcuna, dillo). Arco: aggancio nella prima storia, sviluppo, finale con invito all'azione chiaro (sticker o messaggio). Da ${Math.max(3,Math.min(N||5,8))} a ${Math.max(4,Math.min((N||5)+2,10))} storie.
+Nota: musica, inquadratura o come mostrarla, in poche parole${ST_FILO}`:story?`Crea un RACCONTO (storytelling) in sequenza di storie Instagram${N?" usando queste foto":""}: scegli tu l'ordine migliore (puoi non usarne qualcuna, dillo). Arco: aggancio nella prima storia, sviluppo, finale con invito all'azione chiaro (sticker o messaggio). Da ${Math.max(3,Math.min(N||5,8))} a ${Math.max(4,Math.min((N||5)+2,10))} storie.
 Per ogni storia scrivi:
 STORIA N — Foto X (oppure "senza foto: …" se serve una storia di solo testo)
 Testo sopra: massimo 12 parole, che si leggano in 3 secondi
 Sticker: sondaggio, domanda, quiz, conto alla rovescia o link, solo se serve (con il testo dello sticker)
-Nota: musica, inquadratura o come mostrarla, in poche parole`:`Crea STORIE SINGOLE: una storia indipendente per ogni foto${N?"":" (proponi 4 storie)"}, ognuna deve funzionare anche da sola.
+Nota: musica, inquadratura o come mostrarla, in poche parole${ST_FILO}`:`Crea STORIE SINGOLE: una storia indipendente per ogni foto${N?"":" (proponi 4 storie)"}, ognuna deve funzionare anche da sola.
 Per ogni storia scrivi:
 FOTO N
 Testo sopra: massimo 12 parole
 Sticker: sondaggio, domanda, quiz, conto alla rovescia o link, solo se serve (con il testo dello sticker)
 A cosa serve: Farsi conoscere, Creare fiducia o Vendere`;
-  const prompt=`${fotoTxt}${obj?"\nOGGETTO DELLE STORIE (tutte le storie parlano di questo, non cambiarlo): "+obj:""}${stObV?"\nOBIETTIVO: "+stObV+(stObV==="Vendere"?" (l'ultima storia chiede di scrivere o prenotare con una parola precisa)":""):""}${note?"\nIndicazioni dell'autore: "+note:""}
+  const prompt=`${fotoTxt}${obj?"\nOGGETTO DELLE STORIE (tutte le storie parlano di questo, non cambiarlo): "+obj:""}${moodTxt()}${stObV?"\nOBIETTIVO: "+stObV+(stObV==="Vendere"?" (l'ultima storia chiede di scrivere o prenotare con una parola precisa)":""):""}${note?"\nIndicazioni dell'autore: "+note:""}
 ${how}
 ${ST_METODO}
 Guarda bene cosa c'è davvero nelle foto e non inventare fatti, prezzi o date. Linguaggio semplice e parlato, niente hashtag lunghi. Rispondi solo con le storie, senza preamboli; alla fine aggiungi una sezione "CONSIGLI MANULAB:" con 3 consigli brevi e pratici per pubblicare proprio queste storie (orario, cosa riprendere dal vivo, come rispondere a chi scrive). Formato che stai scrivendo: Storie.${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}${FUN_OFF}${langRule()}`;
   try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,images:stImgs.map(x=>x.data),tier:"default"})});const t=String(d.text||"").trim();if(!t)throw new Error("Non sono riuscito a creare le storie: riprova.");
-    const n={id:"n"+Date.now(),at:Date.now(),tr:[obj&&"Oggetto: "+obj,stObV&&"Obiettivo: "+stObV,note].filter(Boolean).join("\n")+(N?` (${N} foto)`:"")||"Storie dalle foto del cliente",out:{storie:t},type:"contenuto",client:cl,st:"lavoro",title:(obj?"📱 "+obj.charAt(0).toUpperCase()+obj.slice(1)+" · "+(tre?"3 storie":story?"racconto":"storie singole"):(tre?"3 storie: quinte, cliente, opinione":story?"Racconto nelle storie":"Storie singole")+" · "+cl),tags:["Storie",tre?"Formato da 3":story?"Racconto":"Singole",...(stObV?[stObV]:[])],thumbs:stImgs.map(x=>x.thumb).filter(Boolean)};
-    n.phN=stImgs.length;saveNote(n);stImgs.forEach((x,i)=>audSet("ph_"+n.id+"_"+i,x.data).catch(()=>{}));stImgs=[];renderSt();$("stNote").value="";$("stObj").value="";stObV="";renderStTips();$("stStat").textContent="";renderList();openNote(n)}
+    const n={id:"n"+Date.now(),at:Date.now(),tr:[obj&&"Oggetto: "+obj,stObV&&"Obiettivo: "+stObV,moodName()&&"Atmosfera: "+moodName(),note].filter(Boolean).join("\n")+(N?` (${N} foto)`:"")||"Storie dalle foto del cliente",out:{storie:t},type:"contenuto",client:cl,st:"lavoro",title:(moodE()+(obj?(moodE()?"":"📱 ")+obj.charAt(0).toUpperCase()+obj.slice(1)+" · "+(tre?MN+" storie":story?"racconto":"storie singole"):(tre?"Multi da "+MN+" storie":story?"Racconto nelle storie":"Storie singole")+" · "+cl)),tags:["Storie",tre?"Multi":story?"Racconto":"Singole",...(stObV?[stObV]:[]),...(moodName()?[moodName()]:[])],thumbs:stImgs.map(x=>x.thumb).filter(Boolean)};
+    n.phN=stImgs.length;saveNote(n);stImgs.forEach((x,i)=>audSet("ph_"+n.id+"_"+i,x.data).catch(()=>{}));stImgs=[];renderSt();$("stNote").value="";$("stObj").value="";stObV="";stMoodTouched=false;stMoodV="";renderMood();renderStTips();$("stStat").textContent="";renderList();openNote(n)}
   catch(e){$("stStat").textContent=errMsg(e)}finally{btns.forEach(b=>b.disabled=false)}}
 
 /* 📱 Storie: oggetto, obiettivo e consigli del metodo ManuLab */
@@ -1796,9 +1799,53 @@ const ST_TIPS={"":["La prima storia decide tutto: apri con una domanda o un prim
  "Creare fiducia":["Fai parlare un cliente: le sue parole o il suo risultato valgono più delle tue.","Spiega un perché: perché lavori così, cosa non fai mai.","Rispondi a una domanda vera che ti fanno spesso (anche con lo sticker domanda)."],
  "Vendere":["Nella prima storia si capisce già l'offerta: cosa ottieni e fino a quando.","Fai vedere il prodotto o il servizio in uso, non solo la foto vetrina.","Metti il conto alla rovescia se c'è una scadenza.","Ultima storia: «Scrivimi [PAROLA]» in privato. Il prezzo lo dici in chat o nell'ads, non serve in storia."]};
 function renderStTips(){const B=$("stTips");if(!B)return;$("stOb").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.o===stObV));
-  const L=[...(stObV?ST_TIPS[stObV]:[]),...ST_TIPS[""]].slice(0,stObV?6:4);B.innerHTML='<b>💡 Consigli del metodo ManuLab</b><ul></ul>';L.forEach(t=>{const li=document.createElement("li");li.textContent=t;B.querySelector("ul").append(li)})}
-$("stOb").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{stObV=stObV===c.dataset.o?"":c.dataset.o;renderStTips()});renderStTips();
+  const L=[...(MOOD_TIPS[stMoodV]||[]),...(stObV?ST_TIPS[stObV]:[]),...ST_TIPS[""]].slice(0,(stObV?6:4)+(MOOD_TIPS[stMoodV]||[]).length);B.innerHTML='<b>💡 Consigli del metodo ManuLab</b><ul></ul>';L.forEach(t=>{const li=document.createElement("li");li.textContent=t;B.querySelector("ul").append(li)})}
+$("stOb").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{stObV=stObV===c.dataset.o?"":c.dataset.o;renderStTips()});setTimeout(()=>{try{renderMood();renderMulti();renderStTips()}catch(e){console.warn(e)}},0);
 function rmThumb(n,i){if(!confirm("Togliere questa foto di riferimento?"))return;n.thumbs[i]=null;if(!n.thumbs.some(Boolean))delete n.thumbs;saveNote(n);openNote(n,true)}
+
+/* ✨ Atmosfera del momento + 🎯 Multi (3-5) + filo della curiosità */
+const MOODS=[["natale","🎄","Natale","calda e festiva: luci, regali, famiglia, attesa; sticker conto alla rovescia al 25 o 'quale regalo sceglieresti?'; musica natalizia leggera","12-01","12-26"],
+ ["capodanno","🥂","Capodanno","bilanci dell'anno e buoni propositi, brindisi, 'cosa cambi nel nuovo anno?'; sticker sondaggio sui propositi","12-27","01-06"],
+ ["saldi","🛍","Saldi","occasione e scelta veloce, 'prima che finisca', sticker conto alla rovescia","01-07","01-31"],
+ ["valentino","❤️","San Valentino","romantica e complice, coppie e amore per sé, idee regalo; sticker 'per chi è?'","02-01","02-14"],
+ ["carnevale","🎭","Carnevale","giocosa e colorata, travestimenti, ironia leggera","02-15","02-28"],
+ ["donna","🌼","Festa della donna","rispetto e valore delle donne, storie vere, niente cliché","03-01","03-08"],
+ ["papa","👔","Festa del papà","gratitudine, ricordi, idee regalo per lui","03-09","03-19"],
+ ["primavera","🌸","Primavera","rinascita, cambio di stagione, freschezza e colori chiari","03-20","04-30"],
+ ["pasqua","🐣","Pasqua","rinascita, famiglia, pranzo insieme, colori pastello",null,null],
+ ["mamma","💐","Festa della mamma","affetto e gratitudine, ricordi, idee regalo per lei","05-01","05-12"],
+ ["estate","☀️","Estate","leggera e solare, vacanze, aperitivi, orari estivi; musica allegra","06-01","08-10"],
+ ["ferragosto","🏖","Ferragosto","pausa, chiusure e orari, relax, 'dove sei?'","08-11","08-20"],
+ ["rientro","🎒","Rientro di settembre","ripartenza, nuove abitudini, organizzazione, 'cosa riparte per te?'","08-21","09-30"],
+ ["autunno","🍂","Autunno","accogliente e calda, colori caldi, coperte, prima pioggia","10-01","10-24"],
+ ["halloween","🎃","Halloween","giocosa e un po' misteriosa, 'dolcetto o scherzetto', ironia","10-25","10-31"],
+ ["blackfriday","🖤","Black Friday","occasione a tempo, chiarezza sull'offerta, conto alla rovescia","11-15","11-30"]];
+let stMoodV="",stMoodTouched=false,moodAll=false,stMultiN=(()=>{try{return +localStorage.getItem("dx1_stMultiN")||3}catch{return 3}})();
+function moodAuto(){const d=new Date(),md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  try{const e=easter(d.getFullYear()),a=new Date(e);a.setDate(a.getDate()-14);const b=new Date(e);b.setDate(b.getDate()+1);if(d>=a&&d<=b)return"pasqua"}catch{}
+  for(const[k,,,,f,t]of MOODS){if(!f)continue;if(f<=t?md>=f&&md<=t:md>=f||md<=t)return k}return""}
+const moodObj=()=>MOODS.find(m=>m[0]===stMoodV);
+function moodName(){if(stMoodV==="altro")return($("stMoodX").value||"").trim();return moodObj()?.[2]||""}
+function moodE(){return stMoodV&&stMoodV!=="altro"&&moodObj()?moodObj()[1]+" ":""}
+function moodTxt(){const n=moodName();if(!n)return"";const m=moodObj();return`\nATMOSFERA DEL MOMENTO: ${n}${m?" ("+m[3]+")":""}. Usala per tono, parole, sticker, musica e consigli visivi, ma senza cambiare l'oggetto delle storie e senza inventare offerte o date che l'autore non ha dato.`}
+function renderMood(){const B=$("stMood");if(!B)return;if(!stMoodTouched&&!stMoodV)stMoodV=moodAuto();const sug=moodAuto();B.innerHTML="";
+  const order=[...MOODS].sort((a,b)=>(b[0]===sug)-(a[0]===sug));
+  const mk=(k,l)=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=l;c.setAttribute("aria-pressed",stMoodV===k);c.onclick=()=>{stMoodTouched=true;stMoodV=stMoodV===k&&k?"":k;renderMood();renderStTips()};B.append(c)};
+  const si=Math.max(0,MOODS.findIndex(m=>m[0]===sug)),near=new Set([0,1,2].map(d=>MOODS[(si+d)%MOODS.length][0]));if(stMoodV&&stMoodV!=="altro")near.add(stMoodV);
+  mk("","✨ Nessuna");order.forEach(m=>{if(moodAll||near.has(m[0]))mk(m[0],m[1]+" "+m[2]+(m[0]===sug?" · ora":""))});mk("altro","✏️ Altro…");
+  {const t=document.createElement("button");t.type="button";t.className="chip moreChip";t.textContent=moodAll?"Meno ▴":"Altre ▾";t.onclick=()=>{moodAll=!moodAll;renderMood()};B.append(t)}$("stMoodX").hidden=stMoodV!=="altro"}
+const MOOD_TIPS={natale:["Usa il conto alla rovescia al 25: crea attesa e fa tornare a guardare.","Luci calde e un dettaglio natalizio vero del posto, non foto di repertorio."],capodanno:["Chiedi i buoni propositi con un sondaggio: è la domanda che tutti si fanno."],saldi:["Fai vedere quanto manca alla fine con il conto alla rovescia."],valentino:["Lo sticker 'Per chi è?' (per te / per lui / per lei) fa partecipare tutti."],estate:["Comunica orari e novità estive: sono le domande che arrivano in privato."],blackfriday:["Una sola offerta, chiara, con scadenza: niente elenchi lunghi."],halloween:["Un tocco di ironia basta: non trasformare il brand in un costume."],rientro:["Parla di ripartenza e organizzazione: chiedi 'cosa riparte per te?'."]};
+const MULTI_SEQ={3:["bts","cli","pos"],4:["bts","cli","poll","pos"],5:["bts","cli","poll","pos","off"]};
+const MULTI_LBL={bts:"Dietro le quinte",cli:"Cliente",poll:"Sondaggio",pos:"Presa di posizione",off:"Offerta"};
+const MULTI_DESC={bts:"DIETRO LE QUINTE: come lavora davvero, un momento vero del lavoro (mani, preparazione, posto, persone).",
+ cli:"RIPROVA SOCIALE CON UN CLIENTE: un cliente vero, le sue parole o il risultato che ha avuto (se nelle foto o nelle indicazioni non c'è un cliente reale, metti [nome cliente] e [cosa ha detto] tra parentesi: non inventare).",
+ poll:"SONDAGGIO O DOMANDA: uno sticker che fa partecipare sull'oggetto delle storie (sondaggio a due risposte o domanda aperta), facile da toccare.",
+ pos:"PRESA DI POSIZIONE: un'opinione netta del brand su come si fa bene questo lavoro, che divide (chi è d'accordo si riconosce), con l'invito a scrivere.",
+ off:"OFFERTA E INVITO FINALE: cosa può fare adesso chi guarda (servizio, prodotto o consulenza, solo come scritto dall'autore o nei servizi del cliente, prezzi mai inventati) e una sola azione: \"Rispondi [PAROLA] a questa storia\"."};
+const ST_FILO=`
+IL FILO DELLA CURIOSITÀ (obbligatorio): la prima storia apre una domanda o una promessa che si chiude SOLO nell'ultima (es. "Alla fine ti dico qual è…"). Ogni storia in mezzo finisce con un piccolo aggancio alla successiva ("ma il bello arriva dopo…", "tocca per vedere") senza svelare la risposta. L'ultima storia dà la risposta promessa e subito dopo l'azione. Prima delle storie scrivi una riga: "🔁 IL FILO: <la domanda aperta nella storia 1> → si chiude nella storia N".`;
+function renderMulti(){const B=$("stMultiN");if(!B)return;B.querySelectorAll(".chip").forEach(c=>{c.setAttribute("aria-pressed",+c.dataset.n===stMultiN);c.onclick=()=>{stMultiN=+c.dataset.n;try{localStorage.setItem("dx1_stMultiN",stMultiN)}catch{}renderMulti()}});
+  $("stMultiHelp").textContent="🎯 Multi da "+stMultiN+" = "+MULTI_SEQ[stMultiN].map(k=>MULTI_LBL[k].toLowerCase()).join(" → ")+". Racconto e Multi tengono la curiosità dalla prima all'ultima storia."}
 /* 🎙 Call e questionario del cliente */
 const QUEST=nm=>`Ciao${nm?" "+nm:""}! Per preparare la strategia dei tuoi social ti chiedo 10 minuti per queste domande. Puoi rispondere anche con dei vocali.
 
