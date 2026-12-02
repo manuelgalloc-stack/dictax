@@ -764,7 +764,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 2 dic · si aggiorna da solo</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 2 dic · giorni da scrivere con bordo viola</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1649,14 +1649,14 @@ function renderCal(){document.querySelector(".weekDone")?.remove();try{readyBox(
   const nLate=inM.filter(n=>!isPub(n)&&n.pub<today()).length+dues.filter(x=>x.due.slice(0,7)===calM&&x.due<today()).length;
   const nN=evM.filter(n=>typeOf(n)!=="contenuto").length,ring=c=>`<i class="c" style="background:${c}"></i>`;
   const sw=c=>`<i class="sw" style="background:${c}"></i>`;
-  {const L=[[sw("#2f6fdb"),"Pubblicato",cnt("pubblicato")],[sw("var(--accent)"),"Pronto",cnt("fatto")],[sw("#e0a100"),"Da rifinire",cnt("lavoro")],[sw("#e0761f"),"Da girare",cnt("gir")],[sw("#a98be8"),"Da scrivere",cnt("plan")],[sw("var(--danger)"),"Scaduto",nLate],['<i class="c free"></i>',"Da fare",free.length]].filter(x=>x[2]>0);
+  {const L=[[sw("#2f6fdb"),"Pubblicato",cnt("pubblicato")],[sw("var(--accent)"),"Pronto",cnt("fatto")],[sw("#e0a100"),"Da rifinire",cnt("lavoro")],[sw("#e0761f"),"Da girare",cnt("gir")],['<i class="c free"></i>',"Da scrivere",cnt("plan")],[sw("var(--danger)"),"Scaduto",nLate],['<i class="c free"></i>',"Da fare",free.length]].filter(x=>x[2]>0);
    $("calSum").innerHTML=`<div class="legRow"><b>${inM.length} ${inM.length===1?"contenuto":"contenuti"}</b>${L.map(x=>`<span>${x[0]}${x[1]} ${x[2]}</span>`).join("")}</div>`}
   const G=$("calGrid");G.innerHTML="";["lun","mar","mer","gio","ven","sab","dom"].forEach(d=>{const w=document.createElement("span");w.className="wd";w.textContent=d;G.append(w)});
   const first=new Date(calM+"-01T12:00"),off=(first.getDay()+6)%7,start=new Date(first);start.setDate(1-off);const td=today();
   for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);if(i>=35&&ds.slice(0,7)!==calM)break;
     const b=document.createElement("button");b.innerHTML="<b></b><span class='dots'></span>";b.querySelector("b").textContent=d.getDate();if(ds.slice(0,7)!==calM)b.classList.add("out");if(ds===td)b.classList.add("today");b.setAttribute("aria-pressed",ds===calDay);
     const dueD=dues.filter(x=>x.due===ds);dueD.slice(0,2).forEach(x=>{const i=document.createElement("i");i.className="s"+(x.due<td?" late":"");b.querySelector(".dots").append(i)});
-    const items=evC.filter(n=>calDate(n)===ds).sort((a,b)=>(typeOf(b)==="contenuto")-(typeOf(a)==="contenuto"));items.slice(0,4-Math.min(2,dueD.length)).forEach(n=>{const x=document.createElement("i");const isC=typeOf(n)==="contenuto";if(isC)x.className="c";x.style.setProperty("--dc",isC?(!isPub(n)&&n.pub<td?"var(--danger)":ST_C[stOf(n)]):"var(--fg)");b.querySelector(".dots").append(x)});
+    const items=evC.filter(n=>calDate(n)===ds).sort((a,b)=>(typeOf(b)==="contenuto")-(typeOf(a)==="contenuto"));{const pl=items.filter(n=>typeOf(n)==="contenuto"&&stOf(n)==="plan");if(pl.length){b.classList.add("freeDay");b.title=pl.length>1?pl.length+" contenuti da scrivere":"Contenuto da scrivere"}}items.filter(n=>!(typeOf(n)==="contenuto"&&stOf(n)==="plan"&&!(n.pub<td))).slice(0,4-Math.min(2,dueD.length)).forEach(n=>{const x=document.createElement("i");const isC=typeOf(n)==="contenuto";if(isC)x.className="c";x.style.setProperty("--dc",isC?(!isPub(n)&&n.pub<td?"var(--danger)":ST_C[stOf(n)]):"var(--fg)");b.querySelector(".dots").append(x)});
     const frD=free.filter(x=>x.ds===ds);if(frD.length){b.classList.add("freeDay");b.title=frD.length>1?frD.length+" contenuti da creare":"Contenuto da creare"}
     if(!b.querySelector(".dots").children.length&&ds>=td&&!PERS){const pl=document.createElement("span");pl.className="addPlus";pl.textContent="+";b.querySelector(".dots").append(pl)}
     const nc=items.filter(n=>typeOf(n)==="contenuto").length;b.setAttribute("aria-label",d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+": "+nc+" contenuti, "+(items.length-nc)+" note");
