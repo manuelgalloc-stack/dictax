@@ -128,6 +128,6 @@ Voice-to-text web app (PWA) in Italian. The owner (non-technical) asks for chang
 - Metodo tab: every `.card.mtd` folds behind its title (`mtdFold()` from `renderMetodo`, `.mtdF`/`.open`, open set kept in `mtdOpen` for the session); only "🎯 Perché sceglierlo" is open at first.
 
 ## Checks before pushing
-- **Always change the `#appVer` text** ("Versione <data> · <cosa>") on every release: the app fetches `/?v=` on start, on focus and every 10 min, compares the online `#appVer` with its own and, if different, shows a green bar ".updBar" "🔄 C'è una versione nuova di Dictax · Tocca per aggiornare" (reload). Same text = no banner.
+- **Always change the `#appVer` text** ("Versione <data> · <cosa>") on every release: the app fetches `/?v=` on start, on focus and every 10 min, compares the online `#appVer` with its own and, if different, shows a green bar ".updBar" "🔄 C'è una versione nuova di Dictax · Tocca per aggiornare" (reload). Same text = no banner. Since 2 dic (owner: "non si è aggiornato") a new version reloads the page by itself when it is safe (not recording, no focused field, no textarea with more than 20 typed characters), once per version (`sessionStorage dxReloadFor`); otherwise the green bar is shown as before.
 - `node --check` on the page script (extract the `<script>` block) and `npx wrangler pages functions build --outdir=.build`.
 - Test the page with Playwright at 390px width: no console errors, no horizontal scroll.
