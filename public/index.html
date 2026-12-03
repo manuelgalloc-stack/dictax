@@ -764,7 +764,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 3 dic · giorno pieno dopo aver creato l'idea</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 3 dic · un giorno, un solo obiettivo</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2055,7 +2055,9 @@ $("calIdeaBtn").onclick=()=>{const B=$("calIdeas");if(!B.hidden){B.hidden=true;r
 const OB_FMT={"Farsi conoscere":"reel","Creare fiducia":"carosello","Vendere":"instagram"};
 const fmtNice=f=>f==="instagram"?"Post":fmtLabel(f);
 function suggestFor(k,ds){const cl=packCli(k),mon=monOf(ds),d=new Date(mon+"T12:00");d.setDate(d.getDate()+6);const sun=isoD(d);
-  const wk=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub&&n.pub>=mon&&n.pub<=sun&&(n.st||"idea")!=="idea");
+  const dayC=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub===ds);
+  for(const n of dayC){const o=n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n));if(o&&OB_FMT[o]){const f=n.slot?.f||(n.idea?.formato?IDEA_FMT(n.idea.formato):OB_FMT[o]);return{ob:o,f,why:"questo giorno è già per "+o.toLowerCase()+": tutto quello che metti qui resta su questo obiettivo"}}}
+  const wk=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub&&n.pub>=mon&&n.pub<=sun&&n.pub!==ds&&(n.st||"idea")!=="idea");
   const obs=wk.map(n=>n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n)).filter(Boolean),tot=wk.length+1,has=o=>obs.includes(o);let ob,why;
   if(tot>=3&&!has("Vendere")){ob="Vendere";why="questa settimana non c'è ancora un contenuto che vende"}
   else if(tot>=2&&!has("Creare fiducia")){ob="Creare fiducia";why="questa settimana manca un contenuto che crea fiducia"}
