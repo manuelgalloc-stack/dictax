@@ -765,7 +765,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 4 dic · giorno più chiaro</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 4 dic · creane un altro</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2084,7 +2084,7 @@ function suggestFor(k,ds,skipDay){const cl=packCli(k),mon=monOf(ds),d=new Date(m
   else{const c={};["Farsi conoscere","Creare fiducia","Vendere"].forEach(o=>c[o]=obs.filter(x=>x===o).length);ob=Object.entries(c).sort((a,b)=>a[1]-b[1])[0][0];why="è l'obiettivo meno coperto della settimana"}
   if(!skipDay)for(const n of dayC){const o=n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n));if(o===ob){const f=n.slot?.f||(n.idea?.formato?IDEA_FMT(n.idea.formato):OB_FMT[o]);return{ob,f,why:why+" (in questo giorno c'è già un contenuto giusto: tutto quello che aggiungi resta su questo obiettivo)"}}}
   return{ob,f:OB_FMT[ob],why}}
-let calAddK="";
+let calAddK="",calForceNew=false;
 const calAddKeys=()=>isSolo()?["__me"]:Object.keys(cliProfiles()).filter(k=>k!=="__me");
 function renderCalAdd(){const S=$("calAddCli"),keys=calAddKeys();S.innerHTML="";keys.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=packName(k);S.append(o)});
   if(calCli&&keys.includes(calCli))calAddK=calCli;if(!keys.includes(calAddK))calAddK=keys[0]||"";S.value=calAddK;$("calAddCliRow").hidden=keys.length<2||isSolo();
@@ -2104,6 +2104,9 @@ function renderCalHas(){const H=$("calHas"),A=$("calAdd"),cl=packCli(calAddK),ex
       bad.forEach(n=>backToIdea(n));renderList();renderCal();setTimeout(()=>{if($("calMake")&&!$("calMake").hidden)$("calMake").click()},50)};H.append(b)}
   const main=best||(bad.length?null:ex.find(n=>unwritten(n)&&!n.slot)||ex.find(n=>n.slot));
   if(main&&(unwritten(main)||best)){const b=document.createElement("button");b.type="button";b.className="btn big";b.style.background="var(--t-contenuto)";b.textContent=main.slot&&!main.idea?"💡 Aprilo e scegli l'idea":unwritten(main)?"✨ Aprilo e scrivilo":"Aprilo";b.onclick=()=>openNote(main);H.append(b)}
+  if(best&&!isPub(best)&&!best.memo){const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent="🔄 Non mi piace: creane un altro per "+need.toLowerCase();
+    b.onclick=()=>{const wr=!unwritten(best)&&Object.keys(best.out||{}).length;if(!confirm("«"+best.title+"» torna tra le idee del cliente"+(wr?" (il testo già scritto non resta, resta l'idea)":"")+" e ti preparo un'idea nuova: "+fmtNice(sg.f)+" per "+need.toLowerCase()+". Continuo?"))return;
+      backToIdea(best);calForceNew=true;renderList();renderCal();setTimeout(()=>{if($("calMake")&&!$("calMake").hidden)$("calMake").click();else calForceNew=false},50)};H.append(b)}
   if(other.length){const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=other.length>1?"💡 Rimetti le altre "+other.length+" tra le idee":"💡 Rimetti l'altra tra le idee";
     b.onclick=()=>{const wr=other.filter(n=>!unwritten(n)&&Object.keys(n.out||{}).length);if(!confirm((other.length>1?"Le altre "+other.length+" escono":"L'altra esce")+" da questo giorno e tornano tra le idee del cliente, così le usi in un giorno che ne ha bisogno."+(wr.length?" Il testo già scritto non resta, resta l'idea.":"")+" Continuo?"))return;
       other.forEach(n=>backToIdea(n));renderList();renderCal();$("calAddStat").textContent=""};H.append(b)}
@@ -2113,7 +2116,7 @@ $("calAddCli").onchange=e=>{calAddK=e.target.value;$("calIdeas").hidden=true;ren
 const calDone=n=>{renderList();renderCal();$("calAddStat").textContent="✓ \""+n.title+"\" messo il "+shortDate(n.pub)+(unwritten(n)?" come Da scrivere: aprilo e tocca ✨ Scrivilo quando vuoi.":".")};
 $("calMake").onclick=async()=>{const k=calAddK,ds=calDay,f=$("calMake").dataset.f,ob=$("calMake").dataset.ob,b=$("calMake");if(!ds)return;
   const P=cliProfiles(),p=P[k]||{},fmtOk=x=>IDEA_FMT(x.formato)===f||(f==="instagram"&&!/reel|video|carosel/i.test(x.formato||""));
-  const sn=seasonOn()?seasonName():"",ready=(p.ideas||[]).find(x=>x&&x.titolo&&!x.fatta&&fmtOk(x)&&faseLbl(x.obiettivo||x.fase||"")===ob&&(!sn||x.stag===sn));if(ready){calDone(planIdea(k,ready,ds));return}
+  const fresh=calForceNew;calForceNew=false;const sn=seasonOn()?seasonName():"",ready=fresh?null:(p.ideas||[]).find(x=>x&&x.titolo&&!x.fatta&&fmtOk(x)&&faseLbl(x.obiettivo||x.fase||"")===ob&&(!sn||x.stag===sn));if(ready){calDone(planIdea(k,ready,ds));return}
   b.disabled=true;const old=b.textContent;b.textContent="Sto pensando all'idea…";
   try{const cl=packCli(k),seen=[...(p.ideas||[]).map(x=>x.titolo),...contents().filter(n=>(n.client||"")===cl).slice(-30).map(n=>n.title)].filter(Boolean).join("; ");
     const r=await sampleFn.json(`Sei lo stratega di contenuti di ManuLab. Proponi 1 idea di contenuto social concreta e specifica per ${k==="__me"?"il brand personale del creator":packName(k)}. Formato OBBLIGATORIO: ${fmtNice(f)}. Obiettivo OBBLIGATORIO: ${ob}.${seasonTxt()}${f==="reel"?` Indica anche "video", il tipo di video, tra: ${vstyFor(k).map(v=>v[1].replace(/^\S+ /,"")).join(", ")}.`:""}${seen?" Non ripetere queste idee: "+seen+".":""}${STRAT}${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}\nRispondi solo con JSON {"idea":{"tema":"...","formato":"${fmtNice(f)}","obiettivo":"${ob}","titolo":"...","video":"solo per i Reel","gancio":"prima frase del contenuto","angolo":"cosa raccontare, in una frase"}}.`);
