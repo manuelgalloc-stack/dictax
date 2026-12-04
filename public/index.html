@@ -765,7 +765,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 4 dic · fammela a tema Natale</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 4 dic · il giorno dice cosa serve</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2078,7 +2078,7 @@ function suggestFor(k,ds,skipDay){const cl=packCli(k),mon=monOf(ds),d=new Date(m
   const dayC=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub===ds);
   if(!skipDay)for(const n of dayC){const o=n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n));if(o&&OB_FMT[o]){const f=n.slot?.f||(n.idea?.formato?IDEA_FMT(n.idea.formato):OB_FMT[o]);return{ob:o,f,why:"questo giorno è già per "+o.toLowerCase()+": tutto quello che metti qui resta su questo obiettivo"}}}
   const wk=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub&&n.pub>=mon&&n.pub<=sun&&n.pub!==ds&&(n.st||"idea")!=="idea");
-  const obs=wk.map(n=>n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n)).filter(Boolean),tot=wk.length+1,has=o=>obs.includes(o);let ob,why;
+  const obs=wk.map(n=>n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n))).filter(Boolean),tot=wk.length+1,has=o=>obs.includes(o);let ob,why;
   if(tot>=3&&!has("Vendere")){ob="Vendere";why="questa settimana non c'è ancora un contenuto che vende"}
   else if(tot>=2&&!has("Creare fiducia")){ob="Creare fiducia";why="questa settimana manca un contenuto che crea fiducia"}
   else if(!has("Farsi conoscere")){ob="Farsi conoscere";why="serve un contenuto che porti persone nuove"}
@@ -2093,14 +2093,16 @@ function renderCalAdd(){const S=$("calAddCli"),keys=calAddKeys();S.innerHTML="";
 let calMore="";
 function renderCalHas(){const H=$("calHas"),A=$("calAdd"),cl=packCli(calAddK),ex=contents().filter(n=>n.pub===calDay&&(n.client||"")===cl&&!n.stw);
   const on=ex.length&&calMore!==calDay+"|"+calAddK;A.classList.toggle("has",!!on);H.hidden=!on;H.innerHTML="";if(!on)return;
-  const obs=new Set(ex.filter(n=>!n.memo).map(obOfN).filter(Boolean)),mixed=obs.size>1,need=mixed?suggestFor(calAddK,calDay,true).ob:"",best=mixed?ex.find(n=>obOfN(n)===need):null,other=best?ex.filter(n=>n!==best&&!n.memo&&!isPub(n)):[];
-  const t=document.createElement("b");
-  if(best){t.textContent="🎯 Questo giorno serve per "+obTxt(need)+": pubblica questo";H.append(t)}
-  else{t.textContent=ex.length>1?"✓ In questo giorno ci sono già "+ex.length+" contenuti":"✓ Questo giorno è già pieno";H.append(t)}
-  (best?[best,...ex.filter(n=>n!==best)]:ex).forEach(n=>{const r=document.createElement("button");r.type="button";r.className="rbRow";r.innerHTML='<span><b></b><small></small></span><i>›</i>';
-    r.querySelector("b").textContent=(n===best?"⭐ ":"")+n.title;const o=obOfN(n);r.querySelector("small").textContent=[ST[stOf(n)]||"",fmtOfN(n),o?obTxt(o):"",best&&n!==best&&!n.memo?"non adatta a questo giorno":""].filter(Boolean).join(" · ");
-    if(best&&n!==best)r.style.opacity=".7";else if(best)r.style.boxShadow="inset 0 0 0 2px #4b2596";r.onclick=()=>openNote(n);H.append(r)});
-  const main=best||ex.find(n=>unwritten(n)&&!n.slot)||ex.find(n=>n.slot);
+  const real=ex.filter(n=>!n.memo),sg=suggestFor(calAddK,calDay,true),need=sg.ob,best=real.find(n=>obOfN(n)===need)||null,bad=real.filter(n=>n!==best&&!isPub(n)&&obOfN(n)!==need),other=best?bad:[];
+  {const t=document.createElement("b");t.textContent="🎯 Questo giorno serve: "+fmtNice(sg.f)+" per "+obTxt(need);H.append(t);
+   const w=document.createElement("small");w.className="help";w.style.display="block";w.style.margin="0 0 4px";w.textContent="Perché "+sg.why+"."+(best?" Pubblica quello con la ⭐.":real.length?" "+(real.length>1?"Nessuno di questi va bene per questo obiettivo.":"Questo contenuto ha un altro obiettivo."):"");H.append(w)}
+  (best?[best,...ex.filter(n=>n!==best)]:ex).forEach(n=>{const r=document.createElement("button");r.type="button";r.className="rbRow";r.innerHTML='<span><b></b><small></small></span><i>›</i>';const o=obOfN(n),ok=n===best;
+    r.querySelector("b").textContent=(ok?"⭐ ":"")+n.title;r.querySelector("small").textContent=[ST[stOf(n)]||"",fmtOfN(n),o?obTxt(o):"",!n.memo&&!ok?"non adatta a questo giorno":""].filter(Boolean).join(" · ");
+    if(!ok&&!n.memo)r.style.opacity=".7";else if(ok)r.style.boxShadow="inset 0 0 0 2px #4b2596";r.onclick=()=>openNote(n);H.append(r)});
+  if(!best&&bad.length){const b=document.createElement("button");b.type="button";b.className="btn big";b.style.background="var(--t-contenuto)";b.textContent="✨ Sostituisci con un "+fmtNice(sg.f)+" per "+need.toLowerCase();
+    b.onclick=()=>{const wr=bad.filter(n=>!unwritten(n)&&Object.keys(n.out||{}).length);if(!confirm((bad.length>1?"Questi "+bad.length+" contenuti tornano":"Questo contenuto torna")+" tra le idee del cliente (li userai in un giorno adatto)"+(wr.length?"; il testo già scritto non resta, resta l'idea":"")+". Poi ti preparo un "+fmtNice(sg.f)+" per "+need.toLowerCase()+". Continuo?"))return;
+      bad.forEach(n=>backToIdea(n));renderList();renderCal();setTimeout(()=>{if($("calMake")&&!$("calMake").hidden)$("calMake").click()},50)};H.append(b)}
+  const main=best||(bad.length?null:ex.find(n=>unwritten(n)&&!n.slot)||ex.find(n=>n.slot));
   if(main&&(unwritten(main)||best)){const b=document.createElement("button");b.type="button";b.className="btn big";b.style.background="var(--t-contenuto)";b.textContent=main.slot&&!main.idea?"💡 Aprilo e scegli l'idea":unwritten(main)?"✨ Aprilo e scrivilo":"Aprilo";b.onclick=()=>openNote(main);H.append(b)}
   if(other.length){const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=other.length>1?"💡 Rimetti le altre "+other.length+" tra le idee":"💡 Rimetti l'altra tra le idee";
     b.onclick=()=>{const wr=other.filter(n=>!unwritten(n)&&Object.keys(n.out||{}).length);if(!confirm((other.length>1?"Le altre "+other.length+" escono":"L'altra esce")+" da questo giorno e tornano tra le idee del cliente, così le usi in un giorno che ne ha bisogno."+(wr.length?" Il testo già scritto non resta, resta l'idea.":"")+" Continuo?"))return;
