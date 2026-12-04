@@ -764,7 +764,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 4 dic · da un riferimento a un'idea da girare</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 4 dic · idee giuste per il giorno</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2789,9 +2789,21 @@ function slotCard(n){const d=document.createElement("article");d.className="card
   d.innerHTML='<span class="fmt" style="color:var(--t-contenuto)">🗓 Da fare in questo giorno</span><b></b><p class="status" style="margin:0"></p><span class="lbl">Scegli l\'idea</span><div class="calIdeas slIdeas"></div><button class="btn big slAi" type="button">✨ Trovala tu</button><p class="status slSt" style="margin:0"></p>';
   d.querySelector("b").textContent=(s.periodo?"🎁 "+s.periodo+" · ":"")+(s.rub?"📌 "+s.rub+" · ":"")+fmtNice(s.f)+" per "+s.ob.toLowerCase();d.querySelector("p").textContent=s.why?"Perché "+s.why+".":"";
   const fill=x=>{x.formato=fmtNice(s.f);x.obiettivo=x.obiettivo||s.ob;const m=planIdea(k,x,n.pub);if(s.periodo){m.periodo=s.periodo;m.tags=[...new Set([...(m.tags||[]),s.periodo])];m.tr+="\nContenuto di vendita per "+s.periodo+" ("+s.pdate+"): lega un prodotto o servizio del cliente al periodo, con un motivo per comprare adesso.";saveNote(m)}if(s.rub){m.rub=s.rub;m.tags=[...new Set([...(m.tags||[]),s.rub])];m.tr+="\nRubrica fissa: "+s.rub+(s.descr?" — "+s.descr:"");saveNote(m)}deleteNote(n);renderList();openNote(m)};
-  const L=d.querySelector(".slIdeas"),rows=(p.ideas||[]).filter(x=>x&&x.titolo&&!x.fatta).map(x=>({x,m:(IDEA_FMT(x.formato)===s.f?1:0)+(faseLbl(x.obiettivo||x.fase||"")===s.ob?2:0)})).sort((a,b)=>b.m-a.m).slice(0,8);
-  if(!rows.length)L.innerHTML='<p class="help" style="margin:0">Nessuna idea pronta per questo cliente: tocca "✨ Trovala tu" o creale dalla pagina del cliente (💡 Idee).</p>';
-  rows.forEach(({x,m})=>{const r=document.createElement("button");r.type="button";r.className="rbRow"+(m===3?" match":"");r.innerHTML='<span><b></b><small></small></span><i>+</i>';r.querySelector("b").textContent=(m===3?"⭐ ":"")+x.titolo;r.querySelector("small").textContent=[fmtLabel(IDEA_FMT(x.formato)),(x.obiettivo||x.fase)?faseLbl(x.obiettivo||x.fase):"",x.diario?"🎙 dal diario":""].filter(Boolean).join(" · ");r.onclick=()=>fill(x);L.append(r)});
+  const L=d.querySelector(".slIdeas"),obOf=x=>(x.obiettivo||x.fase)?faseLbl(x.obiettivo||x.fase):"",all=(p.ideas||[]).filter(x=>x&&x.titolo&&!x.fatta),
+    G1=all.filter(x=>obOf(x)===s.ob).sort((a,b)=>(IDEA_FMT(b.formato)===s.f)-(IDEA_FMT(a.formato)===s.f)),G2=all.filter(x=>!obOf(x)),G3=all.filter(x=>obOf(x)&&obOf(x)!==s.ob);
+  const row=(x,ok)=>{const r=document.createElement("button");r.type="button";r.className="rbRow"+(ok?" match":"");r.innerHTML='<span><b></b><small class="ideaTags"></small></span><i>+</i>';r.querySelector("b").textContent=(ok?"⭐ ":"")+x.titolo;
+    const sm=r.querySelector("small"),fl=fmtLabel(IDEA_FMT(x.formato))==="Caption"?"Post":fmtLabel(IDEA_FMT(x.formato)),io=obOf(x),tg=(t,c)=>{const e=document.createElement("span");e.className="iTag "+c;e.textContent=t;sm.append(e)};
+    tg(fl,"iFmt"+(IDEA_FMT(x.formato)===s.f?" ok":""));tg(io?obIc(io):"Obiettivo da decidere",io?"ob-y"+(io===s.ob?" ok":""):"ob-x");if(x.diario)tg("🎙 dal diario","iFmt");if(ok)tg("⭐ adatta a questo giorno","iOk");else if(io)tg("non adatta a questo giorno","ob-x");
+    r.onclick=()=>fill(x);return r};
+  const hd=t=>{const e=document.createElement("p");e.className="help";e.style.margin="6px 0 0";e.innerHTML="<b></b>";e.querySelector("b").textContent=t;return e};
+  if(!all.length)L.innerHTML='<p class="help" style="margin:0">Nessuna idea pronta per questo cliente: tocca "✨ Trovala tu" o creale dalla pagina del cliente (💡 Idee).</p>';
+  else{if(G1.length){L.append(hd(obIc(s.ob)+": idee giuste per questo giorno ("+G1.length+")"));G1.slice(0,8).forEach(x=>L.append(row(x,true)))}
+    else{const e=document.createElement("p");e.className="help";e.style.margin="0";e.innerHTML="Nessuna idea pronta per <b></b>. Tocca <b>✨ Trovala tu</b> qui sotto: la preparo apposta per questo giorno.";e.querySelector("b").textContent=s.ob.toLowerCase();L.append(e)}
+    const more=G2.length+G3.length;
+    if(more){const D=document.createElement("details");D.className="slMore";D.innerHTML='<summary class="help" style="cursor:pointer;margin:6px 0 0"></summary>';D.querySelector("summary").textContent="Altre idee ("+more+"): obiettivo da decidere o diverso";
+      if(G2.length){D.append(hd("Obiettivo da decidere ("+G2.length+"): diventano "+s.ob.toLowerCase()+" se le scegli"));G2.slice(0,8).forEach(x=>D.append(row(x,false)))}
+      if(G3.length){D.append(hd("Per altri obiettivi ("+G3.length+")"));G3.slice(0,8).forEach(x=>D.append(row(x,false)))}
+      if(!G1.length&&G2.length)D.open=true;L.append(D)}}
   const ai=d.querySelector(".slAi"),st=d.querySelector(".slSt");if(!k||!P[k])ai.hidden=true;
   ai.onclick=async()=>{ai.disabled=true;st.textContent="Sto pensando all'idea…";
     try{const cl=packCli(k),seen=[...(p.ideas||[]).map(x=>x.titolo),...contents().filter(c=>(c.client||"")===cl).slice(-30).map(c=>c.title)].filter(Boolean).join("; ");
