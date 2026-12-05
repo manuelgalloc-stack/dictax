@@ -13,7 +13,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Dictax</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Inter:wght@400;700&family=DM+Sans:wght@400;700&family=Space+Grotesk:wght@400;700&family=Young+Serif&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Young+Serif&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: colonna da app mobile — scelta profilo, registratore in alto, filtri, schede note, barra in basso */
 :root{
@@ -452,19 +452,6 @@ body:not(.solo) .soloOnly{display:none!important}
 .archBtn{grid-column:1/-1;justify-self:center;align-self:center;margin-top:10px;color:var(--danger)!important;border:2px solid var(--danger)!important;font-weight:700;padding:12px 22px}
 .archHead{grid-column:1/-1;font-weight:700;color:var(--muted);font-size:15px}
 .note.isArch{opacity:.75}
-.carCard .carHelp,.carCard .carNote,.carCard .carHow{font-size:14px;color:var(--muted);margin:0 0 10px}.carRow{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
-.carW{flex:0 0 230px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}.carInfo{font-size:13px;color:var(--muted)}
-.carS{position:relative;width:230px;aspect-ratio:4/5;background:#FAFAFA;border:3px solid var(--c1);border-radius:6px;padding:12px 12px 40px;overflow:hidden;color:#0F0F0F;font-family:var(--fb),Figtree,sans-serif;display:flex;flex-direction:column;gap:6px}
-.carS.cta{background:var(--c1);color:#fff;border-color:var(--c1)}.carTop{display:flex;justify-content:space-between;align-items:center;font-size:12px}.carSim{color:var(--c1);font-weight:800;font-size:16px}.carS.cta .carSim{color:#fff}
-.carChip{background:var(--c1);color:#fff;border-radius:99px;padding:2px 8px;font-size:8px;font-weight:700;letter-spacing:.04em;max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.carS.cta .carChip{background:#fff;color:#0F0F0F}
-.carBig{position:absolute;right:-6px;top:30px;font-size:120px;line-height:1;color:var(--c1);opacity:.14;pointer-events:none}.carNum{font-family:var(--fh),Anton,sans-serif;font-size:30px;line-height:1;color:var(--c1)}.carNum:empty{display:none}
-.carT{font-family:var(--fh),Anton,sans-serif;font-size:21px;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;position:relative}.carS.first .carT{font-size:25px;margin-top:8px}.carS.cta .carT{color:#fff}
-.carX{font-size:9.5px;line-height:1.3;white-space:pre-line;position:relative}.carR{font-size:10.5px;font-weight:700;border:2px solid var(--c1);border-radius:6px;padding:5px 7px}
-.carFoot{position:absolute;left:10px;right:10px;bottom:9px;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--c1);border-radius:99px;padding:3px 4px 3px 9px;font-size:9px;color:#0F0F0F}.carPg{font-weight:800}.carFr{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.carAr{width:18px;height:18px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-size:11px}.carS.cta .carFoot{border-color:#fff}
-.carSty{border:1.5px solid var(--line,#ddd);border-radius:14px;padding:10px 12px;margin:6px 0 12px}.carSty summary{font-weight:700;cursor:pointer}.carSty .lbl{display:block;margin:10px 0 4px}.carSty input:not([type=color]){width:100%;padding:10px;border:1.5px solid var(--line,#ddd);border-radius:10px;font:inherit;font-size:16px;box-sizing:border-box}
-.carCols,.carSims,.carFhs,.carFbs,.carTon{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.carSw{width:34px;height:34px;padding:0;border-radius:50%}.carSw[aria-pressed=true]{outline:3px solid #0F0F0F;outline-offset:2px}.carPick{width:40px;height:36px;border:0;background:none;padding:0}
-.carAll{width:100%;margin-bottom:10px}.carCapH{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.carCapT{white-space:pre-line;font-size:15px;background:#f7f7f5;border-radius:12px;padding:10px}
 .adsCard{border-color:#f0b429;background:#fffaf0}.adsCard .adsHelp{font-size:14px;color:var(--muted);margin:0 0 8px}.adsCard .txt{margin-bottom:10px}.adsCard .adsPr{width:100%;margin:4px 0 10px;padding:12px;border:1.5px solid var(--line,#ddd);border-radius:12px;font:inherit;font-size:16px;background:#fff}.adsCard .adsGo{width:100%}
 .fold:not(.open)>*:not(.foldH){display:none!important}.foldH{cursor:pointer}.fold .foldH::after{content:" ▸";color:var(--muted)}.fold.open .foldH::after{content:" ▾"}.fold:not(.open){gap:0}.fixBox.fold .fixOpen{width:100%;color:var(--t-contenuto);border-color:var(--t-contenuto)}.fixBox.fold .lblRow .lbl{display:none}.fixBox.fold .lblRow{justify-content:flex-end}.fixBox.fold.open .fixOpen{border:0;padding:0;justify-content:flex-start;font-weight:700}.note.hasTick h3{display:flex;align-items:flex-start;gap:10px}.tick{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--t-nota);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px;transition:background .2s,transform .15s;background:#fff}.tick:active{transform:scale(.88)}.tick.on{background:var(--t-nota)}.tick.on::after{content:"✓";color:#fff;font-weight:800;font-size:15px}.note[data-type="link"] .tick{border-color:var(--t-link)}.note[data-type="link"] .tick.on{background:var(--t-link)}.note.ticked h3,.note.ticked p{text-decoration:line-through;opacity:.55;transition:opacity .3s}.guessHint{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#f3ecff;color:#5a2fb0;font-weight:600;font-size:14px}.readyBox.oggiBox{background:#f8f4ff;border-color:#a98be8}.oggiSum{margin:0;font-weight:700;color:#4b2596;font-size:14px}.cvRow{display:flex;margin-top:8px}.imgEd{position:fixed;inset:0;z-index:70;background:var(--bg,#fff);overflow-y:auto;padding:12px 16px 40px;display:flex;flex-direction:column;gap:14px}.ieTop{display:flex;justify-content:space-between;align-items:center;font-size:19px}.ieLook{display:flex;flex-direction:column;gap:6px}.ieCols{display:flex;flex-wrap:wrap;gap:8px}.ieCol{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}.ieCol.on{outline:3px solid var(--accent);outline-offset:2px}.ieCu{background:none}.iePages{display:flex;flex-direction:column;gap:18px}.iePage{display:flex;flex-direction:column;gap:6px;max-width:360px;width:100%;align-self:center}.iePage canvas{width:100%;height:auto;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}.ieRow{display:flex;gap:8px}.iePage canvas.drag{outline:3px dashed var(--accent)}#stBox .stGo{display:grid;grid-template-columns:1fr 1fr;gap:8px}#stBox .stGo #stTre{grid-column:1/-1}.stHelp3{margin:4px 0 0}#mCliSeg{display:none!important}#v-conti[data-mt="m"] .mtB,#v-conti[data-mt="m"] .mtC,#v-conti[data-mt="b"] .mtM,#v-conti[data-mt="b"] .mtC,#v-conti[data-mt="c"] .mtM,#v-conti[data-mt="c"] .mtB{display:none!important}.mForfLine{margin:-4px 0 0;padding:8px 12px;border-radius:12px;background:#fff6d6;color:#6b5200;font-size:14px;font-weight:600}
 .bilBox{display:flex;flex-direction:column;gap:2px}.bilRow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.bilRow:last-child{border-bottom:0}.bilRow span{display:flex;flex-direction:column}.bilRow small{color:var(--muted);font-size:12px}.bilRow b{font-size:17px;white-space:nowrap}.bilRow.bIn b{color:var(--accent)}.bilRow.bOut b{color:var(--danger)}.bilRow.bTot b{font-size:19px}.bilRow.big b{font-size:24px;color:var(--accent)}.bilRow.neg b{color:var(--danger)}.bilRow.bAvg b{color:var(--muted);font-weight:600}
@@ -778,7 +765,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 5 dic · sistema caroselli con tono</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 5 dic · metodo caroselli</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2161,77 +2148,12 @@ function adsCard(n){const d=document.createElement("article");d.className="card 
   g.textContent=n.ads?"↻ Rifai l'ads":"📢 Prepara l'ads a pagamento";g.classList.toggle("ghost",!!n.ads);i.onchange=()=>{n.prezzo=i.value.trim();saveNote(n)};
   g.onclick=async()=>{n.prezzo=i.value.trim();g.disabled=true;g.textContent="Preparo l'ads…";try{await makeAds(n);if(cur===n)openNote(n,true)}catch(e){g.disabled=false;g.textContent="Riprova";alert("Non sono riuscito a preparare l'ads. Riprova.")}};return d}
 /* 🎠 Sistema carosello: slide strutturate, stile fisso del cliente, prompt per Meta AI */
-function carSlides(t){t=String(t||"").split(/\n\s*CAPTION\s*:/i)[0];const parts=t.split(/^\s*SLIDE\s+(\d+)\s*[·:\-–]?\s*(.*)$/im);const out=[];
+function carSlides(t){t=String(t||"").split(/\n\s*(?:CAPTION\s*:|CONSIGLI GRAFICI)/i)[0];const parts=t.split(/^\s*SLIDE\s+(\d+)\s*[·:\-–]?\s*(.*)$/im);const out=[];
   if(parts.length<3){String(t).split("\n").forEach(l=>{const m=l.match(/^\s*Slide\s*(\d+)\s*[:.\-–]\s*(.+)/i);if(m)out.push({n:+m[1],ruolo:"",titolo:m[2].trim(),ev:"",testo:"",riq:"",fr:"",az:"",words:m[2].trim().split(/\s+/).length})});return out}
   for(let i=1;i<parts.length;i+=3){const body=parts[i+2]||"",g=re=>{const m=body.match(re);return m?m[1].trim():""};
     const testo=(body.match(/TESTO\s*:\s*([\s\S]*?)(?=\n\s*(?:RIQUADRO|FRECCIA|AZIONE|EVIDENZIA|TITOLO)\s*:|$)/i)||[])[1]?.trim()||"";
     const x={n:+parts[i],ruolo:(parts[i+1]||"").trim(),titolo:g(/TITOLO\s*:\s*(.+)/i),ev:g(/EVIDENZIA\s*:\s*(.+)/i),testo,riq:g(/RIQUADRO\s*:\s*(.+)/i),fr:g(/FRECCIA\s*:\s*(.+)/i),az:g(/AZIONE\s*:\s*(.+)/i)};
     x.words=[x.titolo,x.testo,x.riq].join(" ").split(/\s+/).filter(w=>/\w/.test(w)).length;out.push(x)}return out}
-function carCaption(t){const m=String(t||"").match(/\n\s*CAPTION\s*:\s*([\s\S]*)$/i);return m?m[1].trim():""}
-const CAR_COL=["#FF6B1A","#E6007E","#FFD400","#E63946","#7B2FF7","#00A86B"],CAR_SIM=["*","●","▲","✕","■","✦"],CAR_FH=["Anton","Archivo Black","Bebas Neue"],CAR_FB=["Inter","DM Sans","Space Grotesk"];
-function carStyleOf(n){const k=lookKey(n),P=k?cliProfiles()[k]:null,b=(P?P.car:store.get("carStyle",null))||{};const nm=k==="__me"?"":(k||"");
-  return{c1:"#FF6B1A",c2:"#0F0F0F",sim:"*",fh:"Anton",fb:"Inter",tono:"diretto",chip:(P?.niche||nm||"").toUpperCase().split(/[,.;(]/)[0].trim().slice(0,28),handle:"",...b}}
-function carStyleSave(n,S){const k=lookKey(n);if(k){const P=cliProfiles();P[k]={...(P[k]||{}),car:S,up:Date.now()};store.set("clients",P)}else store.set("carStyle",S)}
-function carPrompt(x,i,tot,S){const r=i===0?"GANCIO":i===tot-1?"INVITO":"TENSIONE / VALORE";const cta=i===tot-1;
-  return `Sei un designer di caroselli Instagram per creator e brand.
-Genera la SLIDE ${i+1} di un carosello da ${tot} slide.
-
-IDENTITÀ DEL BRAND:
-- Nome: ${S.handle||"[nome o @profilo]"}
-- Palette: ${S.c1} (colore principale) + ${S.c2} + bianco + nero
-- Font titoli: ${S.fh}, sans-serif black condensato, tutto maiuscolo, lettere strette
-- Font testo: ${S.fb}, sans-serif geometrico regular
-- Simbolo firma: ${S.sim} (un solo simbolo, ripetuto)
-- Tono: ${S.tono||"diretto"}
-
-STRUTTURA VISIVA FISSA (usala SEMPRE):
-1. Cornice sottile ${S.c1} attorno a tutta la slide
-2. Etichetta a pillola in alto a destra con il testo: ${S.chip||"[CATEGORIA]"}
-3. Simbolo ${S.sim} piccolo in alto a sinistra + una versione gigante decorativa dietro il titolo
-4. Titolo in font titoli, maiuscolo, con UNA parola chiave nel colore ${S.c1} e il resto in nero
-5. Sottotitolo in font testo regular, nero, massimo 2 righe
-6. In basso una barra a pillola bianca con bordo ${S.c1} con: ${String(i+1).padStart(2,"0")}/${String(tot).padStart(2,"0")} + micro-frase + freccia circolare ${S.c1}
-
-CONTENUTO DELLA SLIDE ${i+1}:
-- Ruolo: ${r}
-- Titolo: "${(x.titolo||"").toUpperCase()}"
-- Parola da colorare in ${S.c1}: "${(x.ev||"").toUpperCase()}"
-- Sottotitolo / testo: "${[x.testo,x.riq&&!cta?"Riquadro: "+x.riq:""].filter(Boolean).join(" · ").replace(/\n+/g," ")}"
-- Micro-frase nella barra: "${x.fr||(cta?"Scrivimi in privato":"Scorri")}"
-- Elemento extra: ${i===0?"freccia disegnata a mano che punta verso il basso":cta?"sfondo pieno "+S.c1+" con il testo in bianco, icona "+(x.az||"💬")+" grande"+(S.handle?", profilo "+S.handle+" ben visibile":""):"grande numero "+String(i+1).padStart(2,"0")+" in alto a sinistra"+(x.riq?" e un riquadro con bordo "+S.c1+" per la frase chiave":"")}
-
-FORMATO:
-- Proporzione 4:5 (1080x1350 px)
-- Sfondo ${cta?S.c1:"bianco sporco #FAFAFA"}
-- Niente foto stock, niente sfumature complicate
-- Minimalismo, alto contrasto, leggibile da telefono
-- Scrivi i testi ESATTAMENTE come sopra, senza errori di battitura`}
-function carHL(el,t,ev,c){el.textContent="";const T=String(t||"").toUpperCase(),E=String(ev||"").toUpperCase().trim();const i=E?T.indexOf(E):-1;if(i<0){el.textContent=T;return}el.append(T.slice(0,i));const b=document.createElement("span");b.style.color=c;b.textContent=E;el.append(b,T.slice(i+E.length))}
-function carSlideEl(x,i,tot,S){const d=document.createElement("div");const cta=i===tot-1&&tot>1;d.className="carS"+(cta?" cta":"")+(i===0?" first":"");d.style.setProperty("--c1",S.c1);d.style.setProperty("--fh",`"${S.fh}"`);d.style.setProperty("--fb",`"${S.fb}"`);
-  d.innerHTML='<div class="carTop"><span class="carSim"></span><span class="carChip"></span></div><div class="carBig"></div><div class="carNum"></div><div class="carT"></div><div class="carX"></div><div class="carR"></div><div class="carFoot"><span class="carPg"></span><span class="carFr"></span><span class="carAr">→</span></div>';
-  d.querySelector(".carSim").textContent=S.sim;d.querySelector(".carChip").textContent=S.chip||"CATEGORIA";d.querySelector(".carBig").textContent=S.sim;d.querySelector(".carBig").hidden=i!==0;
-  d.querySelector(".carNum").textContent=i>0&&!cta?String(i+1).padStart(2,"0"):"";carHL(d.querySelector(".carT"),x.titolo,cta?"":x.ev,S.c1);
-  d.querySelector(".carX").textContent=(cta&&x.az?x.az+" ":"")+(x.testo||"");const R=d.querySelector(".carR");R.textContent=x.riq||"";R.hidden=!x.riq||cta;
-  d.querySelector(".carPg").textContent=String(i+1).padStart(2,"0")+"/"+String(tot).padStart(2,"0");d.querySelector(".carFr").textContent=x.fr||(cta?(S.handle||""):"Scorri");return d}
-function carCard(n){const d=document.createElement("article");d.className="card carCard";const txt=n.out.carosello,SL=carSlides(txt),tot=SL.length;let S=carStyleOf(n);
-  const who=lookKey(n)==="__me"?"del tuo brand":lookKey(n)?"di "+lookKey(n):"";
-  d.innerHTML='<div class="head"><span class="fmt">🎠 Le slide del carosello</span></div><p class="carHelp"></p><div class="carRow"></div><details class="carSty"><summary></summary><p class="carNote">Sceglilo una volta e poi non cambiarlo più: il carosello numero 1 e il numero 50 devono sembrare fatti dalla stessa mano.</p><label class="lbl">Colore principale</label><div class="carCols"></div><label class="lbl">Secondo colore</label><input type="color" class="carC2"><label class="lbl">Simbolo firma</label><div class="carSims"></div><label class="lbl">Carattere dei titoli</label><div class="carFhs"></div><label class="lbl">Carattere del testo</label><div class="carFbs"></div><label class="lbl">Tono</label><div class="carTon"></div><label class="lbl">Etichetta in alto (2-3 parole su cosa parla il profilo)</label><input class="carChipI" placeholder="es. OTTICA + BENESSERE"><label class="lbl">Profilo Instagram</label><input class="carHand" placeholder="@nomeprofilo"></details><div class="carMeta"><p class="carHow">Come si usa: apri <b>Meta AI</b> (su Instagram tocca la ricerca → Meta AI, oppure il sito di Meta AI), copia il prompt della slide 1 e chiedi di creare l\'immagine. Poi fai lo stesso con le altre slide. Se Meta AI sbaglia qualche lettera, correggila in Canva. Quando pubblichi usa la caption qui sotto.</p><button type="button" class="btn carAll">📋 Copia i prompt di tutte le slide</button><div class="carCap"></div></div>';
-  d.querySelector(".carHelp").textContent=tot?`${tot} slide: gancio, tensione slide dopo slide, un solo invito alla fine. Sotto ogni anteprima c'è il prompt da dare a Meta AI per creare la grafica.`:"Questo carosello è scritto nel modo vecchio. Tocca ✨ Sistemalo per riscriverlo con il sistema carosello.";
-  const row=d.querySelector(".carRow");
-  const draw=()=>{row.innerHTML="";SL.forEach((x,i)=>{const w=document.createElement("div");w.className="carW";w.append(carSlideEl(x,i,tot,S));const info=document.createElement("div");info.className="carInfo";info.textContent=`Slide ${i+1}${x.ruolo?" · "+x.ruolo.toLowerCase():""} · ${x.words} parole`+(x.words>40?" ⚠️ troppe":"");
-    const b=document.createElement("button");b.type="button";b.className="btn ghost sm";b.textContent="📋 Copia il prompt";b.onclick=()=>copyText(carPrompt(x,i,tot,S),b);w.append(info,b);row.append(w)})};
-  const st=d.querySelector(".carSty");st.querySelector("summary").textContent="🎨 Stile fisso dei caroselli "+who;
-  const save=()=>{carStyleSave(n,S);draw()};
-  const chips=(box,list,key,style)=>{const B=st.querySelector(box);B.innerHTML="";list.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=key==="c1"?"":v;if(key==="c1"){b.classList.add("carSw");b.style.background=v;b.title=v}if(style)b.style.fontFamily=`"${v}"`;b.setAttribute("aria-pressed",S[key]===v);b.onclick=()=>{S={...S,[key]:v};save();chips(box,list,key,style)};B.append(b)})};
-  const cols=st.querySelector(".carCols");chips(".carCols",CAR_COL,"c1");const cp=document.createElement("input");cp.type="color";cp.value=S.c1;cp.className="carPick";cp.oninput=()=>{S={...S,c1:cp.value};save()};cols.append(cp);
-  chips(".carSims",CAR_SIM,"sim");chips(".carTon",["diretto","educativo","provocatorio"],"tono");chips(".carFhs",CAR_FH,"fh",true);chips(".carFbs",CAR_FB,"fb",true);
-  const c2=st.querySelector(".carC2");c2.value=S.c2;c2.oninput=()=>{S={...S,c2:c2.value};carStyleSave(n,S)};
-  const ci=st.querySelector(".carChipI");ci.value=S.chip;ci.oninput=()=>{S={...S,chip:ci.value.toUpperCase()};save()};
-  const hi=st.querySelector(".carHand");hi.value=S.handle;hi.oninput=()=>{S={...S,handle:hi.value.trim()};save()};
-  const all=d.querySelector(".carAll");all.hidden=!tot;all.onclick=()=>copyText(SL.map((x,i)=>"===== SLIDE "+(i+1)+" =====\n"+carPrompt(x,i,tot,S)).join("\n\n"),all);
-  d.querySelector(".carMeta").hidden=!tot;st.hidden=!tot;
-  const cap=carCaption(txt),C=d.querySelector(".carCap");if(cap){C.innerHTML='<div class="carCapH"><b>✍️ Caption</b><button type="button" class="btn ghost sm">Copia</button></div><div class="carCapT"></div>';C.querySelector(".carCapT").textContent=cap;const cb=C.querySelector("button");cb.onclick=()=>copyText(cap,cb)}
-  draw();return d}
 function autoAds(n){if(!wantAds(n)||n.ads||!mainKey(n))return;makeAds(n).then(()=>{if(cur===n)openNote(n,true)}).catch(()=>{})}
 /* ✍️ Idea mia dal giorno del calendario: la scrivo, scelgo formato e obiettivo, Dictax la crea subito */
 let ownF="",ownO="",ownSl=3,ownTouched=false;
@@ -2712,7 +2634,7 @@ function todoCard(n){const tasks=ensureTasks(n),done=tasks.filter(x=>x.done).len
   d.querySelector(".btn").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};
   return d}
 function openNote(n,keepScroll){cur=n;$("dSeg").querySelector("button").click();$("aStatus").textContent="";$("dStatus").textContent="";$("del").textContent="Elimina";$("dOrg").hidden=false;
-  document.body.classList.toggle("isLink",typeOf(n)==="link");renderHead();$("dOut").innerHTML="";if(typeOf(n)==="link"){$("dOut").append(linkCard(n));if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail");return}if(n.idea&&!Object.keys(n.out||{}).length)$("dOut").append(ideaCard(n));else if(n.slot&&!Object.keys(n.out||{}).length)$("dOut").append(slotCard(n));if(n.thumbs?.some(Boolean)){const T=document.createElement("div");T.className="nThumbs";n.thumbs.forEach((u,i)=>{if(!u)return;const f=document.createElement("figure");f.innerHTML='<img alt=""><span></span><button type="button" aria-label="Togli la foto">✕</button>';f.querySelector("img").src=u;f.querySelector("span").textContent="Foto "+(i+1);f.querySelector("button").onclick=()=>rmThumb(n,i);T.append(f)});$("dOut").append(T)}for(const k of orderedOut(n)){if(k==="todo"&&hasTodo(n))continue;const c=outCard(k,n.out[k],n);c.el.dataset.k=k;$("dOut").append(c.el)}if(hasTodo(n))$("dOut").append(todoCard(n));if(wantAds(n)&&mainKey(n))$("dOut").append(adsCard(n));if(typeOf(n)==="contenuto"&&n.out?.carosello)$("dOut").append(carCard(n));if(typeOf(n)==="contenuto"&&reelOf(n)){$("dOut").append(shotsCard(n))}else if(typeOf(n)!=="contenuto"){const b=document.createElement("button");b.className="btn ghost big todoMake";b.textContent="☑️ Crea la lista delle cose da fare";b.onclick=()=>makeTodo(n,b);$("dOut").append(b)}$("dOrig").textContent=n.tr;renderAudio(n);if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail")}
+  document.body.classList.toggle("isLink",typeOf(n)==="link");renderHead();$("dOut").innerHTML="";if(typeOf(n)==="link"){$("dOut").append(linkCard(n));if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail");return}if(n.idea&&!Object.keys(n.out||{}).length)$("dOut").append(ideaCard(n));else if(n.slot&&!Object.keys(n.out||{}).length)$("dOut").append(slotCard(n));if(n.thumbs?.some(Boolean)){const T=document.createElement("div");T.className="nThumbs";n.thumbs.forEach((u,i)=>{if(!u)return;const f=document.createElement("figure");f.innerHTML='<img alt=""><span></span><button type="button" aria-label="Togli la foto">✕</button>';f.querySelector("img").src=u;f.querySelector("span").textContent="Foto "+(i+1);f.querySelector("button").onclick=()=>rmThumb(n,i);T.append(f)});$("dOut").append(T)}for(const k of orderedOut(n)){if(k==="todo"&&hasTodo(n))continue;const c=outCard(k,n.out[k],n);c.el.dataset.k=k;$("dOut").append(c.el)}if(hasTodo(n))$("dOut").append(todoCard(n));if(wantAds(n)&&mainKey(n))$("dOut").append(adsCard(n));if(typeOf(n)==="contenuto"&&reelOf(n)){$("dOut").append(shotsCard(n))}else if(typeOf(n)!=="contenuto"){const b=document.createElement("button");b.className="btn ghost big todoMake";b.textContent="☑️ Crea la lista delle cose da fare";b.onclick=()=>makeTodo(n,b);$("dOut").append(b)}$("dOrig").textContent=n.tr;renderAudio(n);if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail")}
 
 async function makeTodo(n,b){b.disabled=true;b.textContent="Sto preparando la lista…";try{const src=[Object.entries(n.out).filter(([k])=>k!=="todo").map(([,v])=>v)[0]||"",n.tr].join("\n\n");n.tasks=await extractTasks(src);syncTodo(n);saveNote(n);if(cur===n)openNote(n,true)}catch(e){b.disabled=false;b.textContent="☑️ Crea la lista delle cose da fare";$("dStatus").textContent=errMsg(e)}}
 /* Contenuti: risultati, pagella, gobbo, settimana */
@@ -3256,20 +3178,16 @@ BUON SENSO PRIMA DI TUTTO (questa regola vince su gancio, loop, curiosità e sch
 - Meglio un contenuto semplice e sensato che uno a effetto che fa sorridere per sbaglio.`;
 function carRitmo(N){N=Math.max(2,Math.min(10,+N||8));if(N<=3)return["GANCIO",...Array(N-2).fill("VALORE"),"INVITO"];if(N===4)return["GANCIO","PROBLEMA","IL METODO","INVITO"];if(N===5)return["GANCIO","PROBLEMA","IL METODO","L'ERRORE DA EVITARE","INVITO"];if(N===6)return["GANCIO","PROBLEMA","IL METODO","ESEMPIO","L'ERRORE DA EVITARE","INVITO"];
   return["GANCIO","PROBLEMA","PERCHÉ IL SOLITO MODO NON FUNZIONA","IL METODO",...Array(N-6).fill("ESEMPIO"),"L'ERRORE DA EVITARE","INVITO"]}
-function carFmt(N){const R=carRitmo(N);return `carosello di ${R.length} slide costruito con il SISTEMA CAROSELLO (Gancio → Tensione → Invito). Scrivi ESATTAMENTE in questo formato, una slide dopo l'altra, senza markdown, senza asterischi:
+function carFmt(N){const R=carRitmo(N);return `carosello di ${R.length} slide costruito con il SISTEMA CAROSELLO (Gancio → Tensione → Invito). Scrivi in questo formato, senza markdown e senza asterischi:
 SLIDE 1 · GANCIO
-TITOLO: la frase grande della copertina (massimo 12 parole, va scritta in maiuscolo nella grafica)
-EVIDENZIA: la parola (o le 2 parole) del titolo da colorare con il colore del brand
-TESTO: una riga piccola sotto il titolo (massimo 15 parole)
-FRECCIA: micro-frase che invita a scorrere (es. "Scorri per scoprire come")
+Titolo: la frase grande della copertina (massimo 12 parole)
+Testo: una riga piccola sotto (facoltativa, massimo 15 parole)
 SLIDE 2 · ${R[1]||"VALORE"}
-TITOLO: titolo corto della slide (2-5 parole)
-EVIDENZIA: una parola del titolo
-TESTO: 2-4 frasi corte o 3-5 punti con "- "
-RIQUADRO: la frase chiave della slide, da mettere in un riquadro (facoltativo)
-…e così via fino a SLIDE ${R.length} · INVITO, che ha TITOLO, EVIDENZIA, TESTO (la sola azione da fare) e AZIONE: un'emoji (💬 per scrivere in privato, 🔗 per il link in bio, 📥 per salvare).
+Titolo: titolo corto della slide (2-5 parole)
+Testo: 2-4 frasi corte o 3-5 punti con "- "
+…e così via fino a SLIDE ${R.length} · INVITO, dove il Testo è la sola azione da fare.
 Ordine dei ruoli: ${R.map((r,i)=>`slide ${i+1} ${r}`).join(", ")}.
-Ogni slide al massimo 40 parole in tutto. Dopo l'ultima slide scrivi una riga vuota e poi "CAPTION:" con una didascalia breve che ripete la promessa del gancio e chiude con lo stesso identico invito dell'ultima slide, più 3-5 hashtag.`}
+Ogni slide al massimo 40 parole in tutto. Dopo l'ultima slide scrivi "CAPTION:" con una didascalia breve che ripete la promessa del gancio e chiude con lo stesso identico invito dell'ultima slide, più 3-5 hashtag. Infine una sezione "CONSIGLI GRAFICI" con, slide per slide, in una riga, che foto o grafica usare.`}
 const CAR_ENGINE=`
 SISTEMA CAROSELLO (è il modo fisso con cui scrivi tutti i caroselli; vale più degli schemi di gancio qui sopra, ma sotto il BUON SENSO e il GANCIO SEMPLICE):
 1) GANCIO (slide 1), è il 90% del lavoro: una frase corta e semplice, a ritmo spezzato, che contiene una PROMESSA concreta oppure una CONTRADDIZIONE. Forme che funzionano, da riempire con parole di tutti i giorni (mai frasi costruite): "Se [cosa che fanno tutti], [conseguenza]" · "L'errore che [chi ti segue] fa con [tema]" · "[Verità scomoda]. Ecco perché." · "Ho ottenuto [risultato vero] facendo [cosa inaspettata]" (solo se è vero). Si deve capire in mezzo secondo.
