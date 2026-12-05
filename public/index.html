@@ -765,7 +765,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 5 dic · metodo caroselli</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 5 dic · metodo caroselli completo</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -950,7 +950,7 @@ body:not(.solo) .soloOnly{display:none!important}
               <div class="hkP"><b>🎯 L'unica leva</b><span class="hkF">L'unica cosa che [ti fa ottenere Y]</span><i>«L'unico dettaglio che fa dire "che bella tavola"»</i><small>Una sola chiave precisa, non dieci consigli.</small></div>
               <div class="hkRule"><b>🏁 Risultato, non meccanismo</b> Nel gancio prometti quello che la persona vuole («trovare clienti»), non il nome tecnico («lead generation»): il metodo lo spieghi dentro.</div>
               <div class="hkRule"><b>📱 Su Instagram</b> Reel: testo grande + voce nei primi 1-3 secondi. Carosello: la slide 1 è la copertina. Storie: domanda diretta + sticker + «Rispondi PAROLA». Post: la prima riga prima di «altro».</div>
-              <div class="hkRule"><b>🎠 Caroselli</b> Niente triplo gancio: slide 1 con una frase semplice che incuriosisce, e ogni slide chiude con una piccola curiosità che si risolve nella successiva («ma il vero motivo è un altro →»). Il pezzo migliore verso la fine. Il voto controlla che facciano venire voglia di scorrere.</div>
+              <div class="hkRule"><b>🎠 Caroselli</b> Sempre 3 strati. <b>Gancio</b> (slide 1): frase corta con una promessa o una contraddizione, sotto "Scorri per… →". <b>Tensione</b> (slide in mezzo): ogni slide chiude la curiosità di prima, dà un consiglio concreto e ne apre una nuova («…ma c'è un problema →»). Con 8 slide: problema → perché il solito modo non funziona → il metodo (con un nome) → esempi → l'errore da evitare. <b>Invito</b> (ultima): una sola azione, meglio «Scrivimi [PAROLA] in privato» o il link in bio se c'è qualcosa; mai «cosa ne pensi?». Numeri e confessioni solo se veri, massimo 40 parole per slide.</div>
               <div class="hkRule"><b>🔁 Loop aperto (Reel)</b> Nei Reel il gancio è un triplo gancio (argomento, domanda, ribaltamento) detto con parole semplici. Subito dopo il gancio apri una curiosità («il terzo è quello che nessuno fa», «alla fine ti dico l'errore che rovina tutto») e chiudila solo alla fine, prima dell'invito. Il cervello odia le domande lasciate a metà e resta a guardare. Nei reel lunghi rilancia a metà. Nello script Dictax segna [🔁 loop aperto] e [✅ loop chiuso]; il voto controlla che ci sia.</div>
               <div class="hkRule"><b>🧱 Dopo il gancio</b> Mantieni subito la promessa, una prova vera di esperienza, dai più di quanto ci si aspetta, dimostra con fatti veri, ribalta una convinzione sbagliata quando ha senso.</div>
             </details>
@@ -3181,7 +3181,7 @@ function carRitmo(N){N=Math.max(2,Math.min(10,+N||8));if(N<=3)return["GANCIO",..
 function carFmt(N){const R=carRitmo(N);return `carosello di ${R.length} slide costruito con il SISTEMA CAROSELLO (Gancio → Tensione → Invito). Scrivi in questo formato, senza markdown e senza asterischi:
 SLIDE 1 · GANCIO
 Titolo: la frase grande della copertina (massimo 12 parole)
-Testo: una riga piccola sotto (facoltativa, massimo 15 parole)
+Testo: una riga piccola sotto (massimo 15 parole) che finisce con "Scorri per… →"
 SLIDE 2 · ${R[1]||"VALORE"}
 Titolo: titolo corto della slide (2-5 parole)
 Testo: 2-4 frasi corte o 3-5 punti con "- "
@@ -3189,13 +3189,17 @@ Testo: 2-4 frasi corte o 3-5 punti con "- "
 Ordine dei ruoli: ${R.map((r,i)=>`slide ${i+1} ${r}`).join(", ")}.
 Ogni slide al massimo 40 parole in tutto. Dopo l'ultima slide scrivi "CAPTION:" con una didascalia breve che ripete la promessa del gancio e chiude con lo stesso identico invito dell'ultima slide, più 3-5 hashtag. Infine una sezione "CONSIGLI GRAFICI" con, slide per slide, in una riga, che foto o grafica usare.`}
 const CAR_ENGINE=`
-SISTEMA CAROSELLO (è il modo fisso con cui scrivi tutti i caroselli; vale più degli schemi di gancio qui sopra, ma sotto il BUON SENSO e il GANCIO SEMPLICE):
-1) GANCIO (slide 1), è il 90% del lavoro: una frase corta e semplice, a ritmo spezzato, che contiene una PROMESSA concreta oppure una CONTRADDIZIONE. Forme che funzionano, da riempire con parole di tutti i giorni (mai frasi costruite): "Se [cosa che fanno tutti], [conseguenza]" · "L'errore che [chi ti segue] fa con [tema]" · "[Verità scomoda]. Ecco perché." · "Ho ottenuto [risultato vero] facendo [cosa inaspettata]" (solo se è vero). Si deve capire in mezzo secondo.
-2) TENSIONE (dalla slide 2 alla penultima): ogni slide fa tre cose in ordine: CHIUDE la curiosità lasciata dalla slide prima (massimo 2 righe), DÀ un valore concreto (un esempio, un passo, un consiglio pratico), APRE una nuova curiosità che si risolve nella slide dopo ("…ma c'è un problema →", "e qui arriva la parte che conta →"). Chi legge scorre perché ha una domanda in testa.
-   Leve di tensione da usare SOLO se vere: numeri precisi solo se li ha dati l'autore o sono dati noti e certi (mai inventare percentuali); una confessione solo se l'autore l'ha raccontata; il "ma prima devi capire una cosa →"; la contraddizione "ed è l'opposto di quello che ti hanno detto" solo se lo è davvero.
-   IL METODO: dagli un nome semplice e ricordabile (una sigla solo se viene naturale e si capisce). L'ERRORE DA EVITARE deve essere un errore vero e comune nella vita reale.
-3) INVITO (ultima slide): UNA sola azione, chiarissima, l'unico modo per continuare la conversazione. In ordine di preferenza: "Scrivimi [PAROLA] in privato e ti mando/ti dico…" (prometti solo quello che il cliente può davvero dare: un controllo, un consiglio, un preventivo, una guida solo se esiste) oppure "Link in bio" solo se l'autore ha detto che c'è qualcosa in bio. Mai "cosa ne pensi?", mai tre azioni insieme. La CAPTION ripete la promessa del gancio e lo stesso identico invito.
-Controllo finale prima di rispondere: la slide 1 si capisce in mezzo secondo? ogni slide interna chiude una curiosità e ne apre una? nessuna slide supera 40 parole? l'invito è una sola azione? tutto ha senso nella vita vera?`;
+SISTEMA CAROSELLO (è il metodo fisso con cui scrivi tutti i caroselli: 3 strati, Gancio → Tensione → Invito; se ne salti uno il carosello non converte. Vale più degli schemi di gancio qui sopra, ma sotto il BUON SENSO e il GANCIO SEMPLICE):
+1) GANCIO (slide 1): è il 90% del lavoro, se non fermi il pollice il resto non esiste. Frase corta, ritmo spezzato, 3-4 righe al massimo. Contiene una PROMESSA concreta oppure una CONTRADDIZIONE. Sotto, una riga "Scorri per…" con la freccia →. Formule che funzionano (riempile con parole di tutti i giorni, mai frasi costruite):
+   - "Se [cosa che fanno tutti], [conseguenza negativa]" (es. "Se tutti i tuoi video vogliono vendere, nessuno venderà")
+   - "L'errore che [chi ti segue] fa con [tema]" o "I [numero] errori che…"
+   - "Ho [risultato] in [tempo] facendo [cosa inaspettata]" (solo se è vero e l'autore l'ha detto)
+   - "[Verità scomoda]. Ecco perché."
+2) TENSIONE (dalla slide 2 alla penultima): ogni slide CHIUDE il loop della slide prima e ne APRE uno nuovo. Chi legge scorre perché ha una domanda in testa. Ogni slide, in ordine: chiudi il loop precedente (2 righe al massimo) → dai un valore concreto (un esempio, un numero vero, un passo del metodo) → apri un nuovo loop ("…ma c'è un problema →", "…il vero segreto però è nella slide 5 →").
+   Leve di tensione, SOLO se vere: numeri precisi (solo dati dall'autore o certi, mai percentuali inventate); confessione (solo se l'autore l'ha raccontata); cliffhanger ("ma prima devi capire una cosa →"); contraddizione ("…ed è l'opposto di quello che ti hanno detto", solo se lo è davvero).
+   IL METODO: dagli un nome facile da ricordare e, se viene bene, una sigla semplice. L'ERRORE DA EVITARE deve essere un errore vero e comune nella vita reale.
+3) INVITO (ultima slide): UNA sola azione, chiarissima, mai tre cose. Deve essere l'unico modo per continuare la conversazione, non un consiglio. Dal peggio al meglio: ❌ "Cosa ne pensi? Commenta" (troppo generico, non usarlo) · ⚠️ "Salva questo post" (passivo, solo se non c'è niente da offrire) · ✅ "Scrivimi [PAROLA] in privato e ti mando/ti dico…" · ✅✅ "Link in bio → prendi [la cosa]" (solo se l'autore ha detto che in bio c'è davvero qualcosa). Prometti solo quello che il cliente può dare davvero. La CAPTION ripete la promessa del gancio e lo stesso identico invito.
+Controllo finale prima di rispondere: la slide 1 si capisce in mezzo secondo? ogni slide interna chiude un loop e ne apre uno? nessuna slide supera 40 parole? l'invito è una sola azione? tutto ha senso nella vita vera?`;
 const CAR_LOOP=`
 CAROSELLO SEMPLICE CHE FA SCORRERE (vale più degli schemi di gancio qui sopra):
 - Slide 1: una sola frase semplice e corta che incuriosisce (niente triplo gancio, niente formule). Deve far pensare "voglio vedere la prossima".
