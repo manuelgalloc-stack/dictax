@@ -750,10 +750,11 @@ body:not(.solo) .soloOnly{display:none!important}
       </div>
       <div class="card admBox" id="admVir" hidden>
         <div class="head"><span class="fmt">🔥 Virali da studiare</span><span class="pill">Solo tu</span></div>
-        <p class="help" style="margin:0">Incolla il link di un contenuto che è andato forte. Dictax ne capisce <b>il meccanismo</b> (gancio, struttura, emozione) e lo usa per le idee e i contenuti di tutti, senza mai copiarlo. Instagram non lascia leggere i link: aggiungi uno screenshot o due righe su cosa succede nel video.</p>
+        <p class="help" style="margin:0">Incolla il link di un contenuto che è andato forte. Dictax ne capisce <b>il meccanismo</b> (gancio, struttura, emozione) e lo usa per le idee e i contenuti di tutti, senza mai copiarlo. Instagram non lascia leggere i link: il modo migliore è <b>scaricare il video sul telefono e caricarlo qui</b>, così Dictax guarda le immagini e ascolta cosa si dice. In alternativa, uno screenshot o due righe su cosa succede.</p>
         <input type="url" id="vUrl" placeholder="Link del reel o del post" autocomplete="off">
         <div class="mGrid"><div><label class="lbl" for="vSett">Per quali clienti</label><input type="text" id="vSett" list="drSett" placeholder="Tutti, o un settore"></div><div><label class="lbl" for="vNum">Numeri</label><input type="text" id="vNum" placeholder="Es. 1,2 mln di views"></div></div>
         <textarea id="vNota" rows="3" placeholder="Cosa succede nel video? Es. apre con il prodotto rotto, poi la riparazione in 3 passaggi, finale con il cliente che ride"></textarea>
+        <div class="row tight" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="vVidB" type="button">🎞 Carica il video</button><span class="help" id="vVidN" style="margin:0"></span></div>
         <div class="row tight" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="vShot" type="button">📷 Aggiungi screenshot</button><span class="help" id="vShotN" style="margin:0"></span></div>
         <button class="btn" id="vGo" type="button">✨ Capisci il meccanismo</button>
         <p class="status" id="vStat" aria-live="polite"></p>
@@ -765,7 +766,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 5 dic · metodo caroselli completo</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 6 dic · virali dal video</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1451,20 +1452,45 @@ async function renderUsers(){const L=$("auList");const{data,error}=await sb.rpc(
 let vImgs=[];const vIn=document.createElement("input");vIn.type="file";vIn.accept="image/*";vIn.multiple=true;vIn.hidden=true;document.body.append(vIn);
 $("vShot").onclick=()=>{vIn.value="";vIn.click()};
 vIn.onchange=async()=>{for(const f of [...vIn.files].slice(0,3-vImgs.length)){try{vImgs.push(await shrinkPhoto(f))}catch{}}$("vShotN").textContent=vImgs.length?vImgs.length+(vImgs.length===1?" screenshot pronto":" screenshot pronti")+" · ":"";if(vImgs.length){const x=document.createElement("button");x.type="button";x.className="back";x.textContent="togli";x.onclick=()=>{vImgs=[];$("vShotN").textContent=""};$("vShotN").append(x)}};
+/* 🎞 Virale dal video: fotogrammi + parlato con i tempi, così l'AI vede gancio, ritmo e struttura */
+let vVid=null;const vVIn=document.createElement("input");vVIn.type="file";vVIn.accept="video/*";vVIn.hidden=true;document.body.append(vVIn);
+$("vVidB").onclick=()=>{vVIn.value="";vVIn.click()};
+async function vidFrames(file,n){const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";const u=URL.createObjectURL(file);v.src=u;
+  try{await new Promise((ok,ko)=>{v.onloadeddata=ok;v.onerror=()=>ko(new Error("Non riesco ad aprire questo video: prova a esportarlo in MP4."));setTimeout(()=>ko(new Error("Il video non si apre: prova con un altro file.")),25000)});
+    const d=v.duration;if(!isFinite(d)||d<=0)throw new Error("Non riesco a leggere la durata del video.");
+    const W=Math.min(720,v.videoWidth||720),H=Math.round(W*(v.videoHeight||1280)/(v.videoWidth||720)),c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const out=[];
+    for(let i=0;i<n;i++){const t=Math.min(Math.max(0,d-0.2),n>1?0.4+i*(d-0.8)/(n-1):0.4);await new Promise(r=>{const to=setTimeout(r,4000);v.onseeked=()=>{clearTimeout(to);r()};v.currentTime=t});
+      g.drawImage(v,0,0,W,H);out.push({t,img:c.toDataURL("image/jpeg",0.72)})}
+    return{d,frames:out}}finally{URL.revokeObjectURL(u)}}
+async function vidSpeech(file,say){let dec;try{dec=await decodeAudio(file)}catch{return""}
+  const rate=16000,len=Math.max(1,Math.ceil(dec.duration*rate)),OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,off=new OAC(1,len,rate),src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start(0);
+  const data=(await off.startRendering()).getChannelData(0),step=rate*60*8,parts=Math.ceil(data.length/step),L=[];
+  for(let i=0;i<parts;i++){say(parts>1?`Ascolto cosa si dice: parte ${i+1} di ${parts}…`:"Ascolto cosa si dice…");const o0=i*step/rate;
+    const r=await api("/api/transcribe?lang=it&ts=1",{method:"POST",headers:{"content-type":"audio/wav"},body:pcmWav(data.subarray(i*step,Math.min(data.length,(i+1)*step)),rate)});
+    const g=Array.isArray(r.segments)&&r.segments.length?r.segments:vttSegs(r.vtt);if(g.length)g.forEach(x=>{const t=String(x.text||"").trim();if(t)L.push("["+mmss(x.start+o0)+"] "+t)});else if(r.text)L.push("["+mmss(o0)+"] "+String(r.text).trim())}
+  return L.join("\n")}
+vVIn.onchange=async()=>{const f=vVIn.files[0];if(!f)return;const N=$("vVidN"),say=t=>N.textContent=t;vVid=null;
+  if(f.size>200*1024*1024){say("Il video è troppo pesante (più di 200 MB): prova con uno più corto o più leggero.");return}
+  $("vVidB").disabled=true;$("vGo").disabled=true;
+  try{say("Guardo il video…");const nf=Math.max(3,8-vImgs.length),{d,frames}=await vidFrames(f,nf);let sp="";try{sp=await vidSpeech(f,say)}catch{}
+    vVid={d,frames,sp,name:f.name};say("✓ Video pronto: "+frames.length+" immagini"+(sp?" e il parlato":" (nessuna voce)")+", "+Math.round(d)+" secondi. Ora tocca ✨ Capisci il meccanismo. ");
+    const x=document.createElement("button");x.type="button";x.className="back";x.textContent="togli";x.onclick=()=>{vVid=null;N.textContent=""};N.append(x)}
+  catch(e){say(errMsg(e))}finally{$("vVidB").disabled=false;$("vGo").disabled=false}};
 $("vGo").onclick=async()=>{const url=$("vUrl").value.trim(),nota=$("vNota").value.trim(),num=$("vNum").value.trim(),sett=$("vSett").value.trim();
-  if(!vImgs.length&&!nota){$("vStat").textContent="Aggiungi uno screenshot o descrivi cosa succede nel video: il link da solo non si può leggere.";return}
+  if(!vImgs.length&&!nota&&!vVid){$("vStat").textContent="Carica il video, aggiungi uno screenshot o descrivi cosa succede: il link da solo non si può leggere.";return}
+  const vf=vVid?vVid.frames.slice(0,Math.max(0,8-vImgs.length)):[],imgs=[...vImgs,...vf.map(x=>x.img)];
   const b=$("vGo");b.disabled=true;$("vStat").textContent="Sto studiando il contenuto…";
-  try{const prompt=`Sei lo stratega di contenuti di ManuLab. Studia questo contenuto social che è andato molto forte${num?" ("+num+")":""}${sett?", nel settore "+sett:""}.${url?" Link: "+url+".":""}${nota?"\nCosa succede (dall'autore): "+nota:""}${vImgs.length?"\nTi mando "+vImgs.length+" screenshot.":""}
+  try{const prompt=`Sei lo stratega di contenuti di ManuLab. Studia questo contenuto social che è andato molto forte${num?" ("+num+")":""}${sett?", nel settore "+sett:""}.${url?" Link: "+url+".":""}${nota?"\nCosa succede (dall'autore): "+nota:""}${vImgs.length?"\nTi mando "+vImgs.length+" screenshot"+(vf.length?" (le prime immagini)":"")+".":""}${vVid?`\nHo il video completo: dura ${Math.round(vVid.d)} secondi. ${vf.length?`Ti mando ${vf.length} fotogrammi presi in ordine a questi secondi: ${vf.map(x=>x.t.toFixed(1).replace(".",",")+" s").join(", ")} (il primo è l'apertura, cioè il gancio visivo).`:""}${vVid.sp?`\nCosa si dice, con i tempi:\n${vVid.sp.slice(0,6000)}`:"\nNel video non si sente nessuna voce: conta solo quello che si vede, il testo a schermo e la musica."}`:""}
 Non riassumere il contenuto: estrai IL MECCANISMO che lo ha fatto funzionare, in modo che si possa riusare in un altro settore senza copiarlo. Rispondi solo con queste righe, brevi e concrete, in italiano semplice:
 FORMATO: Reel, Carosello, Post o Storie (e il tipo di video se è un reel)
 GANCIO: che tipo di apertura è e perché ferma lo scroll (es. contrasto, errore comune, risultato prima della spiegazione)
 STRUTTURA: i passaggi in ordine, in astratto
 EMOZIONE: cosa prova chi guarda
 PERCHÉ FUNZIONA: in una frase
-COME RIUSARLO: una regola pratica per applicarlo a un altro cliente`;
-    const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,images:vImgs,tier:"default"})});const t=String(d.text||"").trim();if(!t)throw new Error("Non sono riuscito a capirlo: riprova.");
-    const fm=(t.match(/FORMATO:\s*([^\n]+)/i)||[])[1]||"";const{error}=await sb.from("virali").insert({url,numeri:num,nota,settore:sett,formato:fm.split(/[,(.]/)[0].trim().slice(0,30),meccanismo:t,attiva:true});if(error)throw new Error("Non riesco a salvarlo: riprova.");
-    $("vUrl").value="";$("vNota").value="";$("vNum").value="";vImgs=[];$("vShotN").textContent="";$("vStat").textContent="✓ Salvato: da adesso Dictax usa questo meccanismo nelle idee e nei contenuti.";loadVirali();renderVir()}
+COME RIUSARLO: una regola pratica per applicarlo a un altro cliente${vVid?"\nRITMO: quanto dura, quando arriva il gancio e ogni quanto cambia quello che si vede (dai fotogrammi e dai tempi del parlato)":""}`;
+    const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,images:imgs,tier:"default"})});const t=String(d.text||"").trim();if(!t)throw new Error("Non sono riuscito a capirlo: riprova.");
+    const fm=(t.match(/FORMATO:\s*([^\n]+)/i)||[])[1]||"";const{error}=await sb.from("virali").insert({url,numeri:num,nota:nota||(vVid?("Dal video"+(vVid.sp?": "+vVid.sp.replace(/\[\d+:\d+\] /g,"").slice(0,280):" (senza voce)")):""),settore:sett,formato:fm.split(/[,(.]/)[0].trim().slice(0,30),meccanismo:t,attiva:true});if(error)throw new Error("Non riesco a salvarlo: riprova.");
+    $("vUrl").value="";$("vNota").value="";$("vNum").value="";vImgs=[];vVid=null;$("vVidN").textContent="";$("vShotN").textContent="";$("vStat").textContent="✓ Salvato: da adesso Dictax usa questo meccanismo nelle idee e nei contenuti.";loadVirali();renderVir()}
   catch(e){$("vStat").textContent=errMsg(e)}finally{b.disabled=false}};
 async function renderVir(){const L=$("vList");const{data,error}=await sb.from("virali").select("*").order("created_at",{ascending:false});if(error){L.innerHTML='<p class="status">Non riesco a leggere i virali.</p>';return}L.innerHTML="";
   if(!data?.length){L.innerHTML='<p class="help" style="margin:0">Ancora nessun virale studiato.</p>';return}
