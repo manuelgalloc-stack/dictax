@@ -768,7 +768,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 7 dic · reel che hanno funzionato</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 7 dic · storie da rifare</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -841,7 +841,7 @@ body:not(.solo) .soloOnly{display:none!important}
           <div id="cInbox" class="inboxBox" hidden></div>
           <div class="cTiles" id="cTiles">
             <button type="button" class="cTile" data-t="idee"><span>💡</span><b>Idee</b><small>temi, diario e link</small></button>
-            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie</b><small>con o senza foto</small></button>
+            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie</b><small>nuovo schema in arrivo</small></button>
             <button type="button" class="cTile" data-t="girare"><span>🎥</span><b>Da girare</b><small id="cShotCount">riprese dei reel</small></button><button type="button" class="cTile" data-t="nuovo"><span>🎙</span><b>Nuovo contenuto</b><small>parla o scrivi</small></button>
           </div>
           <div id="cIdeasBox" class="cPanel" hidden style="display:flex;flex-direction:column;gap:10px">
@@ -864,7 +864,8 @@ body:not(.solo) .soloOnly{display:none!important}
         </div>
           <div id="stBox" class="stBox cPanel" data-m="np" hidden>
           <span class="lbl">📱 Storie</span>
-          <div class="stTabs" id="stTabs"><button type="button" data-m="np" aria-pressed="true">✍️ Senza foto<small>ti dico io cosa mettere</small></button><button type="button" data-m="ph" aria-pressed="false">📷 Dalle foto<small>parto dalle foto che hai</small></button></div>
+          <p class="help" id="stNew" style="margin:0">🚧 Le storie le stiamo rifacendo da zero: qui arriva il nuovo schema.</p>
+          <div class="stOld" hidden><div class="stTabs" id="stTabs"><button type="button" data-m="np" aria-pressed="true">✍️ Senza foto<small>ti dico io cosa mettere</small></button><button type="button" data-m="ph" aria-pressed="false">📷 Dalle foto<small>parto dalle foto che hai</small></button></div>
           <p class="help np" style="margin:0">Scrivi di cosa parlano: Dictax ti dice <b>storia per storia cosa fotografare o girare</b> e cosa scrivere sopra. Le foto le fai dopo e, se vuoi, le metti con "🖼 Crea le immagini".</p>
           <p class="help ph" style="margin:0">Carica le foto che ti ha mandato il cliente (fino a 8). Per i video, fai uno screenshot o descrivili qui sotto.</p>
           <div id="stThumbs" class="stThumbs ph"></div>
@@ -884,7 +885,7 @@ body:not(.solo) .soloOnly{display:none!important}
             <div class="stMultiBox"><div class="stMultiRow"><span>🎯 Multi: quante storie?</span><div class="chips" id="stMultiN"><button type="button" class="chip" data-n="3">3</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="5">5</button></div></div>
             <button class="btn stGoB" id="stTre" type="button"><b>🎯 Crea Multi</b><small id="stMultiHelp"></small></button></div>
             <button class="btn ghost stGoB ph" id="stSingle" type="button"><b>🔹 Crea storie singole</b><small>una storia indipendente per ogni foto</small></button></div>
-          <span class="status" id="stStat" aria-live="polite"></span>
+          <span class="status" id="stStat" aria-live="polite"></span></div>
         </div>
           <div id="shotBox" class="cPanel shotPanel" hidden>
             <div class="shotSec"><span class="lbl">🎥 Riprese da fare</span><p class="help" style="margin:0">Tutte le riprese ancora da girare per i reel di questo cliente. Spuntale mentre giri.</p><div id="shotAll"></div></div>
@@ -1783,7 +1784,7 @@ function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttri
 $("cTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.p==="crea")refreshCrea();setCPane(b.dataset.p)});
 function refreshCrea(){const nm=cliCur,p=(nm&&cliProfiles()[nm])||{};$("cTitle").textContent=nm==="__me"?"Il mio brand":nm||"Nuovo cliente";
   const L=$("cWkLine");L.innerHTML="";if(nm)L.append(wkEl(nm==="__me"?"":nm,p));
-  $("cNoPos").hidden=!!p.pos||!nm;{const me=nm==="__me";$("cNoPos").querySelector("p").textContent="Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da "+(me?"cosa fai tu.":"cosa fa il cliente.");$("cTiles").querySelector("[data-t=storie] small").textContent=me?"dalle tue foto":"dalle foto del cliente"}$("cTiles").querySelector('[data-t=idee]').disabled=!p.pos;
+  $("cNoPos").hidden=!!p.pos||!nm;{const me=nm==="__me";$("cNoPos").querySelector("p").textContent="Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da "+(me?"cosa fai tu.":"cosa fa il cliente.");$("cTiles").querySelector("[data-t=storie] small").textContent="nuovo schema in arrivo"}$("cTiles").querySelector('[data-t=idee]').disabled=!p.pos;
   if(nm){const G=$("shotBox");if(!G.hidden)renderShotPanel();else{const cl=nm==="__me"?"":nm,tot=contents().filter(n=>(n.client||"")===cl&&!isPub(n)).reduce((s,n)=>s+(n.shots||[]).filter(x=>!x.done).length,0);$("cShotCount").textContent=tot?tot+(tot===1?" ripresa":" riprese")+" da fare":"riprese dei reel"}}
   const R=$("cRecent");R.innerHTML="";if(!nm)return;const cl=nm==="__me"?"":nm;const list=contents().filter(n=>(n.client||"")===cl).sort((a,b)=>(b.up||b.at)-(a.up||a.at)).slice(0,5);
   if(!list.length)return;const h=document.createElement("span");h.className="lbl";h.textContent="Ultimi contenuti";R.append(h);
