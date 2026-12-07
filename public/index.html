@@ -409,6 +409,8 @@ body.noClients .cliOpt{display:none!important}
 .inbList{display:flex;flex-direction:column;gap:10px}.inbItem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.inbItem.isNew{border-color:var(--accent);box-shadow:0 0 0 2px #1e9a5522}.inbH{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.inbH .help{margin:0;font-size:13px}.inbM{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .inbF{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.inbImg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--line)}.inbVid{grid-column:1/-1;width:100%;max-height:360px;border-radius:10px;background:#000}.inbAud{grid-column:1/-1}.inbAud audio{width:100%}.inbDoc{grid-column:1/-1;font-weight:700;color:var(--accent)}
 .inbA{display:flex;flex-wrap:wrap;gap:8px}.inbA .inbGo{background:var(--t-contenuto);border-color:var(--t-contenuto)}.inbA .inbDel{margin-left:auto}.cliCard .inbNew{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff}
+.stTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stTabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:2px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-weight:700;font-size:16px;color:var(--ink,#222);cursor:pointer}.stTabs button small{font-weight:500;font-size:12px;opacity:.75}.stTabs button[aria-pressed="true"]{border-color:var(--t-contenuto);background:var(--t-contenuto);color:#fff}
+#stBox[data-m="np"] .ph,#stBox[data-m="ph"] .np{display:none!important}.stMore{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}.stMore summary{cursor:pointer;font-weight:600}.stMore[open]{display:flex;flex-direction:column;gap:8px}
 .stMake{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding:14px;border:2px solid var(--t-contenuto);border-radius:16px;background:#fff}.stMakeT{font-size:16px;color:var(--t-contenuto)}.stGoB{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px 12px;text-align:center}.stGoB b{font-size:17px}.stGoB small{font-size:13px;font-weight:600;opacity:.85;white-space:normal;line-height:1.3}.stGoB b{white-space:normal}.stMultiBox{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:#f6f1ff}.stMultiRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px}.stMultiRow .chip{min-width:44px;justify-content:center}
 .hkGuide{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#faf7ff;margin:6px 0}.hkGuide>summary{cursor:pointer;font-weight:800;color:var(--t-contenuto)}.hkGuide[open]>summary{margin-bottom:10px}.hkP{display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin-bottom:8px;background:#fff;border-radius:10px;border:1px solid #ece4fb}.hkF{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--t-contenuto)}.hkP i{font-size:14px}.hkP small{font-size:12px;color:var(--muted)}.hkRule{font-size:14px;margin-top:6px;line-height:1.4}
 .stTips{background:#fff;border:1px solid #e4dcfa;border-radius:12px;padding:10px 12px;font-size:14px}.stTips b{color:var(--t-contenuto)}.stTips ul{margin:6px 0 0;padding-left:18px}.stTips li{margin:3px 0}.nThumbs figure{position:relative}
@@ -766,7 +768,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 6 dic · virali dal video</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 7 dic · storie senza foto</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -839,7 +841,7 @@ body:not(.solo) .soloOnly{display:none!important}
           <div id="cInbox" class="inboxBox" hidden></div>
           <div class="cTiles" id="cTiles">
             <button type="button" class="cTile" data-t="idee"><span>💡</span><b>Idee</b><small>temi, diario e link</small></button>
-            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie dalle foto</b><small>foto del cliente → storie</small></button>
+            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie</b><small>con o senza foto</small></button>
             <button type="button" class="cTile" data-t="girare"><span>🎥</span><b>Da girare</b><small id="cShotCount">riprese dei reel</small></button><button type="button" class="cTile" data-t="nuovo"><span>🎙</span><b>Nuovo contenuto</b><small>parla o scrivi</small></button>
           </div>
           <div id="cIdeasBox" class="cPanel" hidden style="display:flex;flex-direction:column;gap:10px">
@@ -860,25 +862,28 @@ body:not(.solo) .soloOnly{display:none!important}
             <button class="btn" id="rfGo" type="button" style="background:var(--t-contenuto)">✨ Trasformalo in un'idea</button><p class="status" id="rfStat" style="margin:0"></p></div>
           <div class="callBox linkBox"><span class="lbl">🔗 Link per prendere spunto</span><p class="help" style="margin:0">Hai trovato un articolo, un video o un post buono per questo cliente? Incollalo qui e scrivi cosa ti piace: Dictax ne terrà conto quando prepara idee e contenuti.</p><div id="cLinks" class="cLinks"></div><button class="btn ghost" id="cLinkAdd" type="button">+ Aggiungi un link</button></div>
         </div>
-          <div id="stBox" class="stBox cPanel" hidden>
-          <span class="lbl">📱 Storie dal cliente</span>
-          <p class="help" style="margin:0">Carica le foto che ti ha mandato il cliente (fino a 8). Per i video, fai uno screenshot o descrivili qui sotto.</p>
-          <div id="stThumbs" class="stThumbs"></div>
-          <button class="btn ghost" id="stPick" type="button">📷 Scegli le foto</button>
+          <div id="stBox" class="stBox cPanel" data-m="np" hidden>
+          <span class="lbl">📱 Storie</span>
+          <div class="stTabs" id="stTabs"><button type="button" data-m="np" aria-pressed="true">✍️ Senza foto<small>ti dico io cosa mettere</small></button><button type="button" data-m="ph" aria-pressed="false">📷 Dalle foto<small>parto dalle foto che hai</small></button></div>
+          <p class="help np" style="margin:0">Scrivi di cosa parlano: Dictax ti dice <b>storia per storia cosa fotografare o girare</b> e cosa scrivere sopra. Le foto le fai dopo e, se vuoi, le metti con "🖼 Crea le immagini".</p>
+          <p class="help ph" style="margin:0">Carica le foto che ti ha mandato il cliente (fino a 8). Per i video, fai uno screenshot o descrivili qui sotto.</p>
+          <div id="stThumbs" class="stThumbs ph"></div>
+          <button class="btn ghost ph" id="stPick" type="button">📷 Scegli le foto</button>
           <label class="lbl" for="stObj">🎯 Di cosa parlano le storie?</label>
           <input type="text" id="stObj" placeholder="Es. il nuovo trattamento viso, l'evento di sabato, la promo di Natale" autocomplete="off">
           <span class="lbl">A cosa servono?</span>
           <div class="chips" id="stOb"><button type="button" class="chip" data-o="Farsi conoscere">📣 Farsi conoscere</button><button type="button" class="chip" data-o="Creare fiducia">🤝 Creare fiducia</button><button type="button" class="chip" data-o="Vendere">💰 Vendere</button></div>
+          <details class="stMore"><summary>⚙️ Altre opzioni: atmosfera e consigli</summary>
           <span class="lbl">✨ Che atmosfera?</span>
           <div class="chips" id="stMood"></div>
           <input type="text" id="stMoodX" hidden placeholder="Scrivi l'atmosfera (es. anniversario del negozio)" autocomplete="off">
-          <div class="stTips" id="stTips"></div>
+          <div class="stTips" id="stTips"></div></details>
           <textarea id="stNote" rows="2" placeholder="Facoltativo: cosa c'è nelle foto o cosa vuole il cliente (es. nuovo piatto del giorno, evento di sabato)"></textarea>
           <div class="stMake"><b class="stMakeT">✨ Ora crea le storie: scegli come</b>
             <button class="btn stGoB" id="stStory" type="button"><b>📖 Crea il racconto</b><small>una sequenza che tiene la curiosità fino all'ultima storia</small></button>
             <div class="stMultiBox"><div class="stMultiRow"><span>🎯 Multi: quante storie?</span><div class="chips" id="stMultiN"><button type="button" class="chip" data-n="3">3</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="5">5</button></div></div>
             <button class="btn stGoB" id="stTre" type="button"><b>🎯 Crea Multi</b><small id="stMultiHelp"></small></button></div>
-            <button class="btn ghost stGoB" id="stSingle" type="button"><b>🔹 Crea storie singole</b><small>una storia indipendente per ogni foto</small></button></div>
+            <button class="btn ghost stGoB ph" id="stSingle" type="button"><b>🔹 Crea storie singole</b><small>una storia indipendente per ogni foto</small></button></div>
           <span class="status" id="stStat" aria-live="polite"></span>
         </div>
           <div id="shotBox" class="cPanel shotPanel" hidden>
@@ -1815,14 +1820,17 @@ stIn.onchange=async()=>{const fs=[...stIn.files].slice(0,8-stImgs.length);if(!fs
   for(const f of fs){try{const data=await shrinkPhoto(f);stImgs.push({data,thumb:await thumbOf(data)})}catch(e){$("stStat").textContent=errMsg(e)}}
   if([...stIn.files].length>fs.length)$("stStat").textContent="Al massimo 8 foto alla volta.";else $("stStat").textContent="";renderSt()};
 async function makeStories(kind){const nm0=$("cName").value.trim(),cl=nm0;if(!nm0){$("stStat").textContent="Salva prima il cliente.";return}
-  const note=$("stNote").value.trim(),obj=$("stObj").value.trim();if(!stImgs.length&&!note&&!obj){$("stStat").textContent="Scegli almeno una foto o scrivi di cosa parlano le storie.";return}
-  const N=stImgs.length,story=kind==="racconto",tre=kind==="tre";const btns=[$("stStory"),$("stSingle"),$("stTre")];btns.forEach(b=>b.disabled=true);$("stStat").textContent=story?"Sto creando il racconto…":"Sto creando le storie…";
-  const fotoTxt=N?`Ti mando ${N} foto (Foto 1 … Foto ${N}, nell'ordine in cui le vedi) che il cliente ha inviato per le storie Instagram.`:"Il cliente non ha mandato foto: lavora sulla descrizione.";
+  const note=$("stNote").value.trim(),obj=$("stObj").value.trim(),np=stMode==="np",imgs=np?[]:stImgs;if(np&&kind==="singole")kind="racconto";
+  if(np&&!note&&!obj){$("stStat").textContent="Scrivi di cosa parlano le storie (il primo campo qui sopra).";return}
+  if(!imgs.length&&!note&&!obj){$("stStat").textContent="Scegli almeno una foto o scrivi di cosa parlano le storie.";return}
+  const SF=np?ST_FMT.replace(/ · Foto X \(oppure "senza foto: <cosa mostrare>"\)/,"").replace("📝 Testo:","📷 Cosa mettere: la foto o il video da fare, preciso (soggetto, inquadratura, dove), massimo 15 parole\n📝 Testo:"):ST_FMT;
+  const N=imgs.length,story=kind==="racconto",tre=kind==="tre";const btns=[$("stStory"),$("stSingle"),$("stTre")];btns.forEach(b=>b.disabled=true);$("stStat").textContent=story?"Sto creando il racconto…":"Sto creando le storie…";
+  const fotoTxt=np?"Le foto non ci sono ancora: l'autore le scatterà dopo seguendo le tue indicazioni. Per ogni storia scrivi nella riga \"📷 Cosa mettere\" esattamente cosa fotografare o girare (in verticale): cose vere che il cliente ha o può fare facilmente in negozio o al lavoro, una cosa sola per storia, mai cose difficili da ottenere. Almeno una storia mostra un volto.":N?`Ti mando ${N} foto (Foto 1 … Foto ${N}, nell'ordine in cui le vedi) che il cliente ha inviato per le storie Instagram.`:"Il cliente non ha mandato foto: lavora sulla descrizione.";
   const MN=stMultiN,seq=MULTI_SEQ[MN];
   const how=tre?`Crea esattamente ${MN} STORIE Instagram, in quest'ordine, che insieme creano fiducia e portano a scrivere${N?". Scegli tu quale foto va meglio per ognuna (puoi non usarne qualcuna, dillo)":""}:
 ${seq.map((k,i)=>(i+1)+". "+MULTI_DESC[k]).join("\n")}
-${ST_FMT.replace("<tipo>",seq.map(k=>MULTI_LBL[k]).join(" / "))}${ST_FILO}`:story?`Crea un RACCONTO (storytelling) in sequenza di storie Instagram${N?" usando queste foto":""}: scegli tu l'ordine migliore (puoi non usarne qualcuna, dillo). Arco: aggancio nella prima storia, sviluppo, finale con invito all'azione chiaro (sticker o messaggio). Da ${Math.max(3,Math.min(N||5,8))} a ${Math.max(4,Math.min((N||5)+2,10))} storie.
-${ST_FMT.replace("<tipo>","Apertura / Sviluppo / Svolta / Chiusura")}${ST_FILO}`:`Crea STORIE SINGOLE: una storia indipendente per ogni foto${N?"":" (proponi 4 storie)"}, ognuna deve funzionare anche da sola.
+${SF.replace("<tipo>",seq.map(k=>MULTI_LBL[k]).join(" / "))}${ST_FILO}`:story?`Crea un RACCONTO (storytelling) in sequenza di storie Instagram${N?" usando queste foto":""}: scegli tu l'ordine migliore (puoi non usarne qualcuna, dillo). Arco: aggancio nella prima storia, sviluppo, finale con invito all'azione chiaro (sticker o messaggio). Da ${Math.max(3,Math.min(N||5,8))} a ${Math.max(4,Math.min((N||5)+2,10))} storie.
+${SF.replace("<tipo>","Apertura / Sviluppo / Svolta / Chiusura")}${ST_FILO}`:`Crea STORIE SINGOLE: una storia indipendente per ogni foto${N?"":" (proponi 4 storie)"}, ognuna deve funzionare anche da sola.
 Per ogni storia scrivi ESATTAMENTE queste righe, senza asterischi né markdown:
 STORIA N · Foto X
 📝 Testo: massimo 10 parole, chiara anche da sola
@@ -1833,13 +1841,13 @@ Lascia una riga vuota tra una storia e l'altra.`;
   const prompt=`${fotoTxt}${obj?"\nOGGETTO DELLE STORIE (tutte le storie parlano di questo, non cambiarlo): "+obj:""}${moodTxt()}${stObV?"\nOBIETTIVO: "+stObV+(stObV==="Vendere"?" (l'ultima storia chiede di scrivere o prenotare con una parola precisa)":""):""}${note?"\nIndicazioni dell'autore: "+note:""}
 ${how}
 ${ST_METODO}
-Guarda bene cosa c'è davvero nelle foto e non inventare fatti, prezzi o date. Linguaggio semplice e parlato, come lo direbbe il titolare a un cliente in negozio, niente frasi da pubblicità, niente hashtag.
+${np?"Non inventare fatti":"Guarda bene cosa c'è davvero nelle foto e non inventare fatti"}, prezzi o date. Linguaggio semplice e parlato, come lo direbbe il titolare a un cliente in negozio, niente frasi da pubblicità, niente hashtag.
 MAI lasciare parti da compilare tra parentesi quadre (tipo [nome cliente] o [cosa ha detto]), tranne la [PAROLA] da rispondere. Se un'informazione non c'è, scegli un'altra cosa vera da mostrare.
 Prima di rispondere rileggi in fila solo le righe "📝 Testo": devono sembrare un'unica conversazione naturale, comprensibile anche a chi non vede le foto; se una storia è confusa o non c'entra, riscrivila.
 Rispondi solo con le storie, senza preamboli; alla fine aggiungi "CONSIGLI MANULAB:" con 3 consigli di una riga ciascuno (quando pubblicarle, cosa riprendere dal vivo, come rispondere a chi scrive). Formato che stai scrivendo: Storie.${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}${FUN_OFF}${langRule()}`;
-  try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,images:stImgs.map(x=>x.data),tier:"default"})});const t=String(d.text||"").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").trim();if(!t)throw new Error("Non sono riuscito a creare le storie: riprova.");
-    const n={id:"n"+Date.now(),at:Date.now(),tr:[obj&&"Oggetto: "+obj,stObV&&"Obiettivo: "+stObV,moodName()&&"Atmosfera: "+moodName(),note].filter(Boolean).join("\n")+(N?` (${N} foto)`:"")||"Storie dalle foto del cliente",out:{storie:t},type:"contenuto",client:cl,st:"lavoro",title:(moodE()+(obj?(moodE()?"":"📱 ")+obj.charAt(0).toUpperCase()+obj.slice(1)+" · "+(tre?MN+" storie":story?"racconto":"storie singole"):(tre?"Multi da "+MN+" storie":story?"Racconto nelle storie":"Storie singole")+" · "+cl)),tags:["Storie",tre?"Multi":story?"Racconto":"Singole",...(stObV?[stObV]:[]),...(moodName()?[moodName()]:[])],thumbs:stImgs.map(x=>x.thumb).filter(Boolean)};
-    n.phN=stImgs.length;saveNote(n);stImgs.forEach((x,i)=>audSet("ph_"+n.id+"_"+i,x.data).catch(()=>{}));stImgs=[];renderSt();$("stNote").value="";$("stObj").value="";stObV="";stMoodTouched=false;stMoodV="";renderMood();renderStTips();$("stStat").textContent="";renderList();openNote(n)}
+  try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,images:imgs.map(x=>x.data),tier:"default"})});const t=String(d.text||"").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").trim();if(!t)throw new Error("Non sono riuscito a creare le storie: riprova.");
+    const n={id:"n"+Date.now(),at:Date.now(),tr:[obj&&"Oggetto: "+obj,stObV&&"Obiettivo: "+stObV,moodName()&&"Atmosfera: "+moodName(),note].filter(Boolean).join("\n")+(N?` (${N} foto)`:"")||"Storie dalle foto del cliente",out:{storie:t},type:"contenuto",client:cl,st:"lavoro",title:(moodE()+(obj?(moodE()?"":"📱 ")+obj.charAt(0).toUpperCase()+obj.slice(1)+" · "+(tre?MN+" storie":story?"racconto":"storie singole"):(tre?"Multi da "+MN+" storie":story?"Racconto nelle storie":"Storie singole")+" · "+cl)),tags:["Storie",tre?"Multi":story?"Racconto":"Singole",...(np?["Da scattare"]:[]),...(stObV?[stObV]:[]),...(moodName()?[moodName()]:[])],thumbs:imgs.map(x=>x.thumb).filter(Boolean)};if(!n.thumbs.length)delete n.thumbs;
+    n.phN=imgs.length;saveNote(n);imgs.forEach((x,i)=>audSet("ph_"+n.id+"_"+i,x.data).catch(()=>{}));if(!np){stImgs=[];renderSt()}$("stNote").value="";$("stObj").value="";stObV="";stMoodTouched=false;stMoodV="";renderMood();renderStTips();$("stStat").textContent="";renderList();openNote(n)}
   catch(e){$("stStat").textContent=errMsg(e)}finally{btns.forEach(b=>b.disabled=false)}}
 
 /* 📱 Storie: oggetto, obiettivo e consigli del metodo ManuLab */
@@ -1970,6 +1978,10 @@ $("cDiaryGo").onclick=async()=>{const t=$("cDiary").value.trim(),nm=cliCur;if(!n
   catch(e){$("cDiaryStat").textContent=errMsg(e)}finally{b.disabled=false}};
 $("cUp").onclick=()=>{$("cUpIn").value="";$("cUpIn").click()};
 $("cUpIn").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{await callToText(f)}catch(err){$("cCallStat").textContent="Non sono riuscito a leggere questo audio: "+errMsg(err)}};
+let stMode="np";try{stMode=localStorage.getItem("dx1_stMode")==="ph"?"ph":"np"}catch{}
+function setStMode(m){stMode=m;try{localStorage.setItem("dx1_stMode",m)}catch{}$("stBox").dataset.m=m;$("stTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  $("stNote").placeholder=m==="np"?"Facoltativo: cosa c'è da raccontare (es. la giornata in laboratorio, una cliente contenta, il prodotto nuovo)":"Facoltativo: cosa c'è nelle foto o cosa vuole il cliente (es. nuovo piatto del giorno, evento di sabato)";$("stStat").textContent=""}
+$("stTabs").onclick=e=>{const b=e.target.closest("button[data-m]");if(b)setStMode(b.dataset.m)};setStMode(stMode);
 $("stStory").onclick=()=>makeStories("racconto");$("stSingle").onclick=()=>makeStories("singole");$("stTre").onclick=()=>makeStories("tre");
 $("cDel").onclick=()=>{if(!cliCur||!confirm("Eliminare il profilo di "+cliCur+"? Le note restano."))return;const P=cliProfiles();delete P[cliCur];store.set("clients",P);cliCur=null;$("cliEdit").hidden=true;$("cliHome").hidden=false;renderClients()};
 $("cGen").onclick=async()=>{const nm=$("cName").value.trim(),f=cliForm();if(!nm||!f.niche){$("cStat").textContent="Scrivi almeno il nome e il settore/nicchia.";return}
