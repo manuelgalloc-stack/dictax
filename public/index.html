@@ -398,7 +398,7 @@ body.noClients .cliOpt{display:none!important}
 .shotPanel{display:flex;flex-direction:column;gap:18px}.shotSec{display:flex;flex-direction:column;gap:8px}.shotGrp{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface,#fff)}.shotGrp>button{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;color:inherit;display:block;width:100%}.shotGrp>small{color:var(--muted);font-size:12px}
 .cRecent{display:flex;flex-direction:column;gap:8px;margin-top:4px}.cRecent:empty{display:none}.cRow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);font:inherit;color:inherit;cursor:pointer}.cRow b{font-size:15px}.cRow small{color:var(--muted);font-size:13px}.cRow.done{opacity:.55}
 #cliEdit.isNew .notNew,#cliEdit:not(.isNew) .newOnly{display:none!important}.back.danger{color:var(--danger,#d33)}
-.cComp{display:flex;flex-direction:column;gap:8px}.compRow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.compRow .cu{grid-column:1/2}.compRow .cn{grid-column:1/4}.compRow textarea.cn{width:100%;font:inherit}.topBox{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px}.compRow a,.compRow button{font-size:14px;font-weight:700;color:var(--accent);background:none;border:0;padding:6px;text-decoration:none;cursor:pointer}.compRow button{color:var(--muted)}
+.cComp{display:flex;flex-direction:column;gap:8px}.compRow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.compRow .cu{grid-column:1/2}.compRow .cn{grid-column:1/4}.compRow textarea.cn{width:100%;font:inherit}.sgBox{display:flex;flex-direction:column;gap:8px}.sgSeq{margin:0;padding:10px 12px 10px 30px;background:var(--bg2,#f6f4fb);border-radius:12px;font-size:14px;line-height:1.5}.sgSeq small{color:var(--muted)}.topBox{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px}.compRow a,.compRow button{font-size:14px;font-weight:700;color:var(--accent);background:none;border:0;padding:6px;text-decoration:none;cursor:pointer}.compRow button{color:var(--muted)}
 .cLinks{display:flex;flex-direction:column;gap:8px}.rfInfo{display:flex;flex-direction:column;gap:4px;font-size:14px;background:#f6f1ff;border-radius:12px;padding:8px 10px;margin:2px 0}.rfInfo ol{margin:0;padding-left:20px}.rfInfo b{color:#4b2596}.cLink{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.cLinkT{all:unset;cursor:pointer;font-weight:700;color:var(--t-link);overflow-wrap:anywhere}.cLinkN{margin:0}.cLinkA{display:flex;gap:8px;justify-content:flex-end}
 .apprBox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}.apprSt{margin:0;font-size:15px}.apprSt.rv-ok{color:#1e9a55;font-weight:700}.apprSt.rv-changes{color:#b3541e;font-weight:700}.apprBtns{display:flex;flex-direction:column;gap:8px}.apprWa{background:#25d366!important;border-color:#25d366!important}.apprWa.pulse{animation:pulse 1s ease 2}@keyframes pulse{50%{transform:scale(1.04)}}
 .pill.revPill{cursor:pointer;background:#fff4d6;color:#7a5600}.pill.revPill.rv-ok{background:#e3f4ea;color:#1e9a55}.pill.revPill.rv-changes{background:#fde8dc;color:#b3541e}
@@ -768,7 +768,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 7 dic · storie da rifare</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 7 dic · nuove storie</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -841,7 +841,7 @@ body:not(.solo) .soloOnly{display:none!important}
           <div id="cInbox" class="inboxBox" hidden></div>
           <div class="cTiles" id="cTiles">
             <button type="button" class="cTile" data-t="idee"><span>💡</span><b>Idee</b><small>temi, diario e link</small></button>
-            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie</b><small>nuovo schema in arrivo</small></button>
+            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie</b><small>dietro le quinte, prova, posizione</small></button>
             <button type="button" class="cTile" data-t="girare"><span>🎥</span><b>Da girare</b><small id="cShotCount">riprese dei reel</small></button><button type="button" class="cTile" data-t="nuovo"><span>🎙</span><b>Nuovo contenuto</b><small>parla o scrivi</small></button>
           </div>
           <div id="cIdeasBox" class="cPanel" hidden style="display:flex;flex-direction:column;gap:10px">
@@ -864,7 +864,24 @@ body:not(.solo) .soloOnly{display:none!important}
         </div>
           <div id="stBox" class="stBox cPanel" data-m="np" hidden>
           <span class="lbl">📱 Storie</span>
-          <p class="help" id="stNew" style="margin:0">🚧 Le storie le stiamo rifacendo da zero: qui arriva il nuovo schema.</p>
+          <div class="sgBox" id="sgBox">
+            <p class="help" style="margin:0">Ogni giorno <b>un argomento</b>, sempre lo stesso schema: 🎬 dietro le quinte → ⭐ prova → 💬 presa di posizione con un invito. Dictax ti dice storia per storia cosa mostrare e cosa scrivere.</p>
+            <label class="lbl" for="sgArg">1 · Di cosa parli oggi?</label>
+            <input type="text" id="sgArg" placeholder="Es. scegliere un regalo, l'oro di famiglia, la collana giusta per lo scollo" autocomplete="off">
+            <button class="back" id="sgSug" type="button" style="align-self:flex-start">✨ Suggeriscimi l'argomento</button>
+            <div class="chips" id="sgSugList"></div>
+            <span class="lbl">2 · Quante storie?</span>
+            <div class="chips" id="sgN"><button type="button" class="chip" data-n="3">3</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="5">5</button></div>
+            <ol class="sgSeq" id="sgSeq"></ol>
+            <span class="lbl">3 · Cosa hai a disposizione?</span>
+            <div class="chips" id="sgMat"><button type="button" class="chip" data-m="foto">📷 Foto dei prodotti</button><button type="button" class="chip" data-m="clip">🎬 Spezzoni dei reel o dello shooting</button><button type="button" class="chip" data-m="oggi">🤳 Posso girare oggi</button><button type="button" class="chip" data-m="rev">⭐ Una recensione vera</button></div>
+            <textarea id="sgRev" rows="3" hidden placeholder="Incolla qui la recensione o il messaggio del cliente (vero)"></textarea>
+            <label class="lbl" for="sgInfo">4 · Informazioni confermate dal cliente (facoltativo)</label>
+            <input type="text" id="sgInfo" placeholder="Es. bracciale 89 €, aperti anche domenica, incisione gratis fino al 24" autocomplete="off">
+            <p class="help" style="margin:-4px 0 0">Prezzi, offerte, orari. Se lo lasci vuoto, Dictax non ne scrive: niente di inventato.</p>
+            <button class="btn big" id="sgGo" type="button">✨ Crea le 3 storie</button>
+            <span class="status" id="sgStat" aria-live="polite"></span>
+          </div>
           <div class="stOld" hidden><div class="stTabs" id="stTabs"><button type="button" data-m="np" aria-pressed="true">✍️ Senza foto<small>ti dico io cosa mettere</small></button><button type="button" data-m="ph" aria-pressed="false">📷 Dalle foto<small>parto dalle foto che hai</small></button></div>
           <p class="help np" style="margin:0">Scrivi di cosa parlano: Dictax ti dice <b>storia per storia cosa fotografare o girare</b> e cosa scrivere sopra. Le foto le fai dopo e, se vuoi, le metti con "🖼 Crea le immagini".</p>
           <p class="help ph" style="margin:0">Carica le foto che ti ha mandato il cliente (fino a 8). Per i video, fai uno screenshot o descrivili qui sotto.</p>
@@ -1779,12 +1796,12 @@ function renderClients(){const L=$("cliList");L.innerHTML="";const P=cliProfiles
   if(!names.length)L.innerHTML='<div class="empty">Ancora nessun cliente. Aggiungine uno qui sotto.</div>';
   names.forEach(nm=>{const p=P[nm]||{};const c=document.createElement("article");c.className="card cliCard";c.innerHTML='<div><b></b><small></small></div><span class="pill"></span>';c.querySelector("b").textContent=nm;
     c.querySelector("small").textContent=p.niche||"Nicchia non ancora indicata";c.querySelector("div").append(wkEl(nm,p));{const k=newOf(nm);if(k){const ib=document.createElement("span");ib.className="inbNew";ib.textContent="📥 "+k+(k>1?" nuovi materiali":" nuovo materiale");c.querySelector("div").append(ib)}}const pl=c.querySelector(".pill");pl.textContent=p.pos?"✓ Posizionamento":"Da creare";if(!p.pos)pl.className="pill st-idea";c.onclick=()=>editClient(nm);L.append(c)})}
-function editClient(nm,pane){cliCur=nm||null;const p=(nm&&cliProfiles()[nm])||{};setTimeout(renderCliLinks,0);setTimeout(renderInbox,0);$("cliEdit").hidden=false;$("cliHome").hidden=true;$("cliEdit").classList.toggle("isNew",!nm);renderIdeas(p);$("cName").value=nm||"";$("cNiche").value=p.niche||"";$("cWk").value=p.wk||"";$("cReq").value=p.req||"";$("cCall").value=p.call||"";$("cCallStat").textContent="";$("cServ").value=p.serv||"";$("cFocus").value=p.focus||"";$("cDiary").value="";$("cDiaryStat").textContent="";cVid=new Set(p.vid||[]);renderVid();cComp=(p.comp||[]).map(c=>({...c}));renderComp();cTop=(p.top||[]).map(c=>({...c}));renderTop();stImgs=[];renderSt();$("stStat").textContent="";$("cTarget").value=p.target||"";$("cOffer").value=p.offer||"";$("cZone").value=p.zone||"";$("cAvoid").value=p.avoid||"";$("cPos").value=p.pos||"";$("cDr").value=p.dritte||(p.fissi||[]).map(f=>`${f.cosa} (${f.n} volte al mese)`).join("\n");$("cliMore").open=false;$("cReqWrap").style.display=p.req?"contents":"none";if(!p.serv&&p.offer)$("cServ").value=p.offer;cDays=new Set(p.days||[]);renderDays();$("cStat").textContent="";$("cDel").hidden=!nm;$("posMore").open=false;renderMetodo(p);setCPane(nm?(pane||"crea"):"scheda");refreshCrea();scrollTo(0,0);if(!nm)$("cName").focus()}
+function editClient(nm,pane){cliCur=nm||null;const p=(nm&&cliProfiles()[nm])||{};setTimeout(renderCliLinks,0);setTimeout(renderInbox,0);$("cliEdit").hidden=false;$("cliHome").hidden=true;$("cliEdit").classList.toggle("isNew",!nm);renderIdeas(p);$("cName").value=nm||"";$("cNiche").value=p.niche||"";$("cWk").value=p.wk||"";$("cReq").value=p.req||"";$("cCall").value=p.call||"";$("cCallStat").textContent="";$("cServ").value=p.serv||"";$("cFocus").value=p.focus||"";$("cDiary").value="";$("cDiaryStat").textContent="";cVid=new Set(p.vid||[]);renderVid();cComp=(p.comp||[]).map(c=>({...c}));renderComp();cTop=(p.top||[]).map(c=>({...c}));renderTop();stImgs=[];renderSt();$("stStat").textContent="";try{sgReset()}catch{}$("cTarget").value=p.target||"";$("cOffer").value=p.offer||"";$("cZone").value=p.zone||"";$("cAvoid").value=p.avoid||"";$("cPos").value=p.pos||"";$("cDr").value=p.dritte||(p.fissi||[]).map(f=>`${f.cosa} (${f.n} volte al mese)`).join("\n");$("cliMore").open=false;$("cReqWrap").style.display=p.req?"contents":"none";if(!p.serv&&p.offer)$("cServ").value=p.offer;cDays=new Set(p.days||[]);renderDays();$("cStat").textContent="";$("cDel").hidden=!nm;$("posMore").open=false;renderMetodo(p);setCPane(nm?(pane||"crea"):"scheda");refreshCrea();scrollTo(0,0);if(!nm)$("cName").focus()}
 function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cTabs").hidden=!cliCur}
 $("cTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.p==="crea")refreshCrea();setCPane(b.dataset.p)});
 function refreshCrea(){const nm=cliCur,p=(nm&&cliProfiles()[nm])||{};$("cTitle").textContent=nm==="__me"?"Il mio brand":nm||"Nuovo cliente";
   const L=$("cWkLine");L.innerHTML="";if(nm)L.append(wkEl(nm==="__me"?"":nm,p));
-  $("cNoPos").hidden=!!p.pos||!nm;{const me=nm==="__me";$("cNoPos").querySelector("p").textContent="Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da "+(me?"cosa fai tu.":"cosa fa il cliente.");$("cTiles").querySelector("[data-t=storie] small").textContent="nuovo schema in arrivo"}$("cTiles").querySelector('[data-t=idee]').disabled=!p.pos;
+  $("cNoPos").hidden=!!p.pos||!nm;{const me=nm==="__me";$("cNoPos").querySelector("p").textContent="Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da "+(me?"cosa fai tu.":"cosa fa il cliente.");$("cTiles").querySelector("[data-t=storie] small").textContent="dietro le quinte, prova, posizione"}$("cTiles").querySelector('[data-t=idee]').disabled=!p.pos;
   if(nm){const G=$("shotBox");if(!G.hidden)renderShotPanel();else{const cl=nm==="__me"?"":nm,tot=contents().filter(n=>(n.client||"")===cl&&!isPub(n)).reduce((s,n)=>s+(n.shots||[]).filter(x=>!x.done).length,0);$("cShotCount").textContent=tot?tot+(tot===1?" ripresa":" riprese")+" da fare":"riprese dei reel"}}
   const R=$("cRecent");R.innerHTML="";if(!nm)return;const cl=nm==="__me"?"":nm;const list=contents().filter(n=>(n.client||"")===cl).sort((a,b)=>(b.up||b.at)-(a.up||a.at)).slice(0,5);
   if(!list.length)return;const h=document.createElement("span");h.className="lbl";h.textContent="Ultimi contenuti";R.append(h);
@@ -1860,6 +1877,59 @@ Rispondi solo con le storie, senza preamboli; alla fine aggiungi "CONSIGLI MANUL
     const n={id:"n"+Date.now(),at:Date.now(),tr:[obj&&"Oggetto: "+obj,stObV&&"Obiettivo: "+stObV,moodName()&&"Atmosfera: "+moodName(),note].filter(Boolean).join("\n")+(N?` (${N} foto)`:"")||"Storie dalle foto del cliente",out:{storie:t},type:"contenuto",client:cl,st:"lavoro",title:(moodE()+(obj?(moodE()?"":"📱 ")+obj.charAt(0).toUpperCase()+obj.slice(1)+" · "+(tre?MN+" storie":story?"racconto":"storie singole"):(tre?"Multi da "+MN+" storie":story?"Racconto nelle storie":"Storie singole")+" · "+cl)),tags:["Storie",tre?"Multi":story?"Racconto":"Singole",...(np?["Da scattare"]:[]),...(stObV?[stObV]:[]),...(moodName()?[moodName()]:[])],thumbs:imgs.map(x=>x.thumb).filter(Boolean)};if(!n.thumbs.length)delete n.thumbs;
     n.phN=imgs.length;saveNote(n);imgs.forEach((x,i)=>audSet("ph_"+n.id+"_"+i,x.data).catch(()=>{}));if(!np){stImgs=[];renderSt()}$("stNote").value="";$("stObj").value="";stObV="";stMoodTouched=false;stMoodV="";renderMood();renderStTips();$("stStat").textContent="";renderList();openNote(n)}
   catch(e){$("stStat").textContent=errMsg(e)}finally{btns.forEach(b=>b.disabled=false)}}
+
+/* 📱 Storie: schema fisso (dietro le quinte → prova → presa di posizione), argomento che cambia */
+var sgN=+(localStorage.getItem("dx1_sgN")||3),sgMat=new Set(["foto","clip"]);
+const SG_SEQ={3:["bts","prova","pos"],4:["gancio","bts","prova","pos"],5:["gancio","bts","prova","pos","invito"]};
+const SG_LBL={gancio:"❓ Domanda",bts:"🎬 Dietro le quinte",prova:"⭐ Prova",pos:"💬 Presa di posizione",invito:"👉 Invito"};
+const SG_HELP={gancio:"una domanda che ferma chi guarda, con un sondaggio",bts:"il lavoro vero dietro l'argomento",prova:"una recensione vera o il prodotto mostrato davvero",pos:"il tuo consiglio netto",invito:"una sola azione: scrivere, passare, prenotare"};
+function sgDesc(k,N){return{
+ gancio:"DOMANDA: una domanda o una curiosità semplice sull'argomento che ferma chi guarda, con sticker sondaggio (2 risposte brevi) o quiz.",
+ bts:"DIETRO LE QUINTE: il lavoro vero legato all'argomento (mani, laboratorio, preparazione, come si sceglie)."+(N===3?" È la prima storia: il testo apre con una domanda o una curiosità sull'argomento e c'è uno sticker sondaggio, deve fermare chi guarda.":""),
+ prova:"PROVA: se c'è una recensione vera qui sotto usala (una frase breve tra virgolette, niente nomi completi). Se non c'è, una prova concreta che si può mostrare: il prodotto indossato o in uso, un confronto, un prima e dopo; allora scrivi il tipo come \"⭐ Prova (dimostrazione)\". MAI recensioni, clienti, numeri o \"il più venduto\" inventati.",
+ pos:"PRESA DI POSIZIONE: un consiglio netto e sensato sull'argomento, detto dal titolare (es. \"Io partirei da…\")."+(N<5?" Chiude con UNA sola azione: rispondere con una parola (\"Scrivimi [PAROLA]\"), box domande oppure passare in negozio.":""),
+ invito:"INVITO: una sola azione concreta e facile (\"Scrivimi [PAROLA]\", passa in negozio, prenota). Se ci sono informazioni confermate (prezzo, offerta, orari) usale qui."}[k]}
+function renderSg(){document.querySelectorAll("#sgN .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===sgN));
+ document.querySelectorAll("#sgMat .chip").forEach(b=>b.setAttribute("aria-pressed",sgMat.has(b.dataset.m)));$("sgRev").hidden=!sgMat.has("rev");
+ $("sgSeq").innerHTML=SG_SEQ[sgN].map(k=>`<li><b>${SG_LBL[k]}</b> <small>· ${SG_HELP[k]}</small></li>`).join("");$("sgGo").textContent=`✨ Crea le ${sgN} storie`}
+$("sgN").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;sgN=+b.dataset.n;try{localStorage.setItem("dx1_sgN",sgN)}catch{}renderSg()};
+$("sgMat").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const m=b.dataset.m;sgMat.has(m)?sgMat.delete(m):sgMat.add(m);renderSg();if(m==="rev"&&sgMat.has(m))$("sgRev").focus()};
+function sgReset(){$("sgArg").value="";$("sgRev").value="";$("sgInfo").value="";$("sgSugList").innerHTML="";$("sgStat").textContent="";sgMat=new Set(["foto","clip"]);renderSg()}
+renderSg();
+const sgCli=()=>$("cName").value.trim();
+$("sgSug").onclick=async()=>{const cl=sgCli();if(!cl){$("sgStat").textContent="Salva prima il cliente.";return}const B=$("sgSug");B.disabled=true;$("sgStat").textContent="Cerco degli argomenti…";
+ const prev=store.get("notes",[]).filter(n=>n.client===cl&&n.sg).slice(0,10).map(n=>n.sg.arg);
+ const prompt=`Proponi 5 argomenti per una sequenza di storie Instagram di un giorno di questo cliente. Ogni argomento è un tema concreto e utile per chi lo segue (una scelta da fare, un dubbio frequente, un momento dell'anno vero, un prodotto o servizio reale), si può raccontare con dietro le quinte → prova → consiglio netto, e si fotografa facilmente. Massimo 7 parole ciascuno, parole semplici, niente inventato.${prev.length?"\nGià usati, non ripeterli: "+prev.join("; "):""}
+Rispondi solo con JSON: {"argomenti":["…"]}${ctxFor(cl)}${dritteCtx()}`;
+ try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,tier:"quick"})});const j=parseJSON(String(d.text||""))||{};const a=(j.argomenti||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,5);if(!a.length)throw new Error("Non ho trovato argomenti: riprova.");
+  const L=$("sgSugList");L.innerHTML="";a.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=()=>{$("sgArg").value=t;L.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b))};L.append(b)});$("sgStat").textContent="Tocca un argomento oppure scrivine uno tuo."}
+ catch(e){$("sgStat").textContent=errMsg(e)}finally{B.disabled=false}};
+$("sgGo").onclick=async()=>{const cl=sgCli(),arg=$("sgArg").value.trim();if(!cl){$("sgStat").textContent="Salva prima il cliente.";return}if(!arg){$("sgStat").textContent="Scrivi di cosa parli oggi (o tocca \"Suggeriscimi l'argomento\").";$("sgArg").focus();return}
+ const rev=sgMat.has("rev")?$("sgRev").value.trim():"",info=$("sgInfo").value.trim(),N=sgN,seq=SG_SEQ[N];
+ const MAT={foto:"foto dei prodotti già fatte",clip:"spezzoni dei reel o dello shooting già girati",oggi:"si può girare qualcosa di nuovo oggi col telefono (in negozio o al lavoro)"};const mat=[...sgMat].filter(m=>MAT[m]).map(m=>MAT[m]);
+ const B=$("sgGo");B.disabled=true;$("sgStat").textContent=`Sto creando le ${N} storie…`;
+ const prompt=`Crea una sequenza di ${N} STORIE Instagram per oggi. Tutte parlano di UN SOLO ARGOMENTO: ${arg}
+Le storie le vede chi segue già il profilo: devono aiutarlo a scegliere o a capire, e portarlo a fare una cosa sola alla fine.
+SCHEMA FISSO, in quest'ordine:
+${seq.map((k,i)=>(i+1)+". "+sgDesc(k,N)).join("\n")}
+MATERIALE A DISPOSIZIONE (la riga "📷 Cosa mostrare" usa solo questo): ${mat.length?mat.join("; "):"nessun materiale pronto: proponi cose facilissime da fotografare col telefono"}.${rev?"\nRECENSIONE VERA (usala nella storia ⭐ Prova, senza cambiarne il senso): "+rev:"\nNon c'è una recensione vera: la storia ⭐ Prova è una dimostrazione."}
+${info?"INFORMAZIONI CONFERMATE DAL CLIENTE (usale così, senza aggiungere altro): "+info:"Nessun prezzo, offerta, orario, disponibilità o scadenza confermati: non scriverne nessuno."}
+REGOLE: ogni frase deve avere senso nella vita reale; parole semplici e parlate, come le direbbe il titolare a un cliente in negozio; niente frasi da pubblicità, niente hashtag; non inventare arrivi, clienti, recensioni, "ultimi pezzi" o numeri. Le storie insieme devono sembrare una conversazione naturale sullo stesso argomento. Una sola azione in tutta la sequenza, alla fine. Nessuna parte tra parentesi quadre tranne [PAROLA] (scegli tu la parola e scrivila al posto di [PAROLA]).
+Scrivi ESATTAMENTE così, senza asterischi né markdown, con una riga vuota tra una storia e l'altra:
+STORIA 1 · <tipo>
+📷 Cosa mostrare: soggetto e inquadratura in verticale, massimo 15 parole
+📝 Testo: il testo da scrivere sopra, massimo 15 parole
+🎯 Sticker: tipo e testo, oppure "nessuno"
+
+Dopo le storie aggiungi:
+📋 DA CHIEDERE AL CLIENTE: le cose da farsi confermare prima di pubblicare (una per riga), oppure "niente"
+🎬 DA GIRARE AL PROSSIMO SHOOTING: 2-3 cose brevi da riprendere per fare altre storie su questo argomento (una per riga)
+Formato che stai scrivendo: Storie.${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}${langRule()}`;
+ try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,tier:"default"})});const t=String(d.text||"").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").trim();if(!t)throw new Error("Non sono riuscito a creare le storie: riprova.");
+  const A=arg.charAt(0).toUpperCase()+arg.slice(1);
+  const n={id:"n"+Date.now(),at:Date.now(),tr:["Argomento: "+arg,"Schema: "+seq.map(k=>SG_LBL[k]).join(" → "),mat.length&&"Materiale: "+mat.join(", "),rev&&"Recensione: "+rev,info&&"Confermato: "+info].filter(Boolean).join("\n"),out:{storie:t},type:"contenuto",client:cl,st:"lavoro",title:"📱 "+A+" · "+N+" storie",tags:["Storie","Schema "+N],sg:{arg,n:N,mat:[...sgMat]},phN:0};
+  saveNote(n);$("sgArg").value="";$("sgRev").value="";$("sgSugList").innerHTML="";$("sgStat").textContent="";renderList();openNote(n)}
+ catch(e){$("sgStat").textContent=errMsg(e)}finally{B.disabled=false}};
 
 /* 📱 Storie: oggetto, obiettivo e consigli del metodo ManuLab */
 let stObV="";
