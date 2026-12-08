@@ -715,6 +715,11 @@ body.recOn #composer #dkMic{display:none}
 .sfRow:last-of-type{border-bottom:0}.sfRow .fThumb{flex:none}.sfTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .sfTx b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfTx small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .sfTx em{font-style:normal;color:#d93a3a;font-weight:700}.sfAr{color:var(--muted);font-size:22px}.sfList>.btn{margin-top:8px;align-self:flex-start}.sfNone{margin:0}
+/* Clienti in note e link (8 dic) */
+.cfChips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cfChips::-webkit-scrollbar{display:none}
+.cfChip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px Figtree,sans-serif;color:var(--fg);cursor:pointer;white-space:nowrap}
+.cfChip .cIni{width:18px;height:18px;font-size:10px}.cfChip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+.sbRow .rowCli{flex:none;max-width:140px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--muted);padding:0 8px;align-self:center}
 </style>
 </head>
 <body>
@@ -965,7 +970,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · calendario per stato semplice</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · clienti nelle note e nei link</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2804,7 +2809,7 @@ function noteCard(n,el){
   (n.tags||[]).forEach(t=>{const s=document.createElement("span");s.className="pill tagLink";s.textContent="#"+faseLbl(t);s.title="Mostra le note con #"+t;s.onclick=e=>{if(el.id==="dHead")return;e.stopPropagation();e.preventDefault();setTag(t);$("tagChip").scrollIntoView({block:"center",behavior:"smooth"})};el.querySelector(".pills").append(s)});
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
-function renderList(){const cOnly=tfilter==="contenuto";try{renderBand()}catch(e){console.warn(e)}try{if(cfilter||(dfilter&&dfilter!=="")||query||gfilter){document.body.classList.add("fltOn");$("fltTog").setAttribute("aria-expanded",true)}}catch(e){}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
+function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(X)X.remove();if(!isDesk()&&(tfilter==="nota"||tfilter==="link")&&clientsOn()&&clients().length){X=cliPickRow(cfilter,v=>{cfilter=v;const F=$("clientFilter");if(F)F.value=v;renderList()});X.id="ntCli";$("list").before(X)}}catch(e){console.warn(e)}try{renderBand()}catch(e){console.warn(e)}try{if(cfilter||(dfilter&&dfilter!=="")||query||gfilter){document.body.classList.add("fltOn");$("fltTog").setAttribute("aria-expanded",true)}}catch(e){}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
   const tfR=isDesk()&&!showArch?"contenuto":tfilter,base=visNotes().filter(n=>(tfR==="tutte"||typeOf(n)===tfR)&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
@@ -3584,6 +3589,11 @@ function rowBits(n,el){const t=typeOf(n),td=today(),mk=(c,x)=>{const e=document.
   if(n.rem&&!n.rem.done)sub.append(document.createTextNode(" · 🔔 "+remLbl(n.rem.at)));
   const c=mk("rCli");if(n.client){c.append(cliIni(n.client));c.append(document.createTextNode(n.client))}else c.textContent="—";
   const dd=mk("rDate",n.pub?dl(n.pub):fmtDate(n.at));if(late)dd.classList.add("late")}
+function cliPickRow(cur,onPick){const W=document.createElement("div");W.className="cfChips cliOpt";const add=(v,lbl,ini)=>{const b=document.createElement("button");b.type="button";b.className="cfChip";b.setAttribute("aria-pressed",v===cur);if(ini)b.append(cliIni(v));b.append(document.createTextNode(lbl));b.onclick=()=>onPick(v);W.append(b)};
+  add("","Tutti");add("__pers","🙋 Personali");clients().forEach(c=>add(c,c,true));return W}
+function cliSel(n,after){const S=document.createElement("select");S.className="rowCli cliOpt";S.setAttribute("aria-label","Cliente");S.innerHTML='<option value="">👤 Nessun cliente</option>';clients().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;S.append(o)});S.value=n.client||"";
+  S.onclick=e=>e.stopPropagation();S.onchange=()=>{n.client=S.value;n.up=Date.now();saveNote(n);after&&after()};return S}
+var sideCli=raw.get("sideCli","");
 function renderSide(){const B=$("sideBox");if(!B)return;{const l=document.querySelector('label[for="transcript"]');if(l)l.textContent="Scrivi, incolla o detta"}
   if(!isDesk()){B.hidden=true;const o=$("oggiBox");if(o&&o.parentNode===B)$("remBox").after(o);return}
   B.hidden=false;const td=today(),now=new Date(),d7=new Date();d7.setDate(d7.getDate()+7);d7.setHours(23,59,59);
@@ -3592,17 +3602,17 @@ function renderSide(){const B=$("sideBox");if(!B)return;{const l=document.queryS
   const rems=visNotes().filter(n=>n.rem&&!n.rem.done&&new Date(n.rem.at)<=d7).sort((a,b)=>a.rem.at.localeCompare(b.rem.at));
   const lim=isoD(d7),tasks=[];visNotes().forEach(n=>(Array.isArray(n.tasks)?n.tasks:[]).forEach((x,i)=>{if(!x.done&&x.due&&x.due<=lim)tasks.push({n,x,i})}));tasks.sort((a,b)=>a.x.due.localeCompare(b.x.due));
   const nR=rems.length+tasks.length,nC=oOn?o.querySelectorAll(".rbRow").length:0;
-  const sideOk=n=>!n.arch&&!n.ex&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!query||haystack(n).includes(query)),sNotes=visNotes().filter(n=>typeOf(n)==="nota"&&sideOk(n)),sLinks=visNotes().filter(n=>typeOf(n)==="link"&&sideOk(n));
+  if(sideCli&&sideCli!=="__pers"&&!clients().includes(sideCli))sideCli="";const sideOk=n=>!n.arch&&!n.ex&&(!sideCli||(sideCli==="__pers"?!n.client:n.client===sideCli))&&(!query||haystack(n).includes(query)),sNotes=visNotes().filter(n=>typeOf(n)==="nota"&&sideOk(n)),sLinks=visNotes().filter(n=>typeOf(n)==="link"&&sideOk(n));
   B.innerHTML='<div class="sbTabs three"><button type="button" data-t="rem"></button><button type="button" data-t="note"></button><button type="button" data-t="link"></button></div>';
   {const[a,b,c]=B.querySelectorAll(".sbTabs button");a.textContent="🔔 Promemoria"+(nR?" ("+nR+")":"");b.textContent="📝 Note"+(sNotes.length?" ("+sNotes.length+")":"");c.textContent="🔗 Link"+(sLinks.length?" ("+sLinks.length+")":"");
     B.querySelectorAll(".sbTabs button").forEach(x=>{x.setAttribute("aria-pressed",x.dataset.t===sideTab);x.onclick=()=>{sideTab=x.dataset.t;try{localStorage.setItem("dx1_sideTab",sideTab)}catch{}renderSide()}})}
   const sec=(t)=>{const d=document.createElement("div");d.className="sbSec";d.innerHTML='<span class="lbl"></span>';d.querySelector(".lbl").textContent=t;B.append(d);return d};
   const row=(par,t,sub,late,open,act)=>{const r=document.createElement("div");r.className="sbRow"+(late?" late":"");r.innerHTML='<button type="button" class="sbOk" aria-label="Fatto"></button><button type="button" class="sbTx"><b></b><small></small></button>';
     r.querySelector("b").textContent=t;r.querySelector("small").textContent=sub;r.querySelector(".sbTx").onclick=open;r.querySelector(".sbOk").onclick=act;par.append(r)};
-  if(sideTab==="note"||sideTab==="link"){const L=(sideTab==="note"?sNotes:sLinks).sort((a,b)=>(b.at||0)-(a.at||0)),S=document.createElement("div");S.className="sbSec sbList";B.append(S);
+  if(sideTab==="note"||sideTab==="link"){const L=(sideTab==="note"?sNotes:sLinks).sort((a,b)=>(b.at||0)-(a.at||0)),S=document.createElement("div");S.className="sbSec sbList";if(clientsOn()&&clients().length)B.append(cliPickRow(sideCli,v=>{sideCli=v;raw.set("sideCli",v);sideAll=false;renderSide()}));B.append(S);
     if(!L.length){S.innerHTML='<p class="help" style="margin:0"></p>';S.firstChild.textContent=sideTab==="note"?"Nessuna nota. Scrivi o detta qui sopra e scegli \"Nota\".":"Nessun link. Incolla un link qui sopra e tocca Crea nota.";return}
-    const max=sideAll?L.length:30;L.slice(0,max).forEach(n=>{let sub=fmtDate(n.at);if(sideTab==="link"){try{sub=new URL(n.out.link).hostname.replace(/^www\./,"")+" · "+sub}catch{}}if(n.client)sub+=" · "+n.client;if(hasTodo(n)){const ts=ensureTasks(n);if(ts.length)sub+=" · ☐ "+ts.filter(x=>x.done).length+"/"+ts.length}
-      row(S,n.title||"Senza titolo",sub,false,()=>openNote(n),()=>setArch(n,true))});
+    const max=sideAll?L.length:30;L.slice(0,max).forEach(n=>{let sub=fmtDate(n.at);if(sideTab==="link"){try{sub=new URL(n.out.link).hostname.replace(/^www\./,"")+" · "+sub}catch{}}if(n.client&&!(clientsOn()&&clients().length))sub+=" · "+n.client;if(hasTodo(n)){const ts=ensureTasks(n);if(ts.length)sub+=" · ☐ "+ts.filter(x=>x.done).length+"/"+ts.length}
+      row(S,n.title||"Senza titolo",sub,false,()=>openNote(n),()=>setArch(n,true));if(clientsOn()&&clients().length)S.lastChild.append(cliSel(n,()=>{renderSide();renderList()}))});
     if(L.length>max){const m=document.createElement("button");m.type="button";m.className="btn ghost";m.textContent="Mostra tutte ("+L.length+")";m.onclick=()=>{sideAll=true;renderSide()};S.append(m)}
     const fa=visNotes().filter(n=>n.arch&&typeOf(n)===(sideTab==="note"?"nota":"link")).length;if(fa){const f=document.createElement("button");f.type="button";f.className="linkBtn sbArch";f.textContent="✓ Fatte ("+fa+")";f.onclick=()=>{showArch=true;tfilter=sideTab==="note"?"nota":"link";renderTabs();renderList()};S.append(f)}
     return}
