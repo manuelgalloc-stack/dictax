@@ -123,6 +123,9 @@ Voice-to-text web app (PWA) in Italian. The owner (non-technical) asks for chang
 - **C · one "📅 Da fare: oggi e prossimi 7 giorni" box** on the home under Contenuti (`#oggiBox`, `renderOggi(on,cl)`, replaces the home "Già pronti", "Storie di oggi" and "Da scrivere" boxes; follows the client filter): summary line, then 📱 Storie di oggi, ✍️ Da scrivere, 🎥 Da girare, ✎ Da rifinire, 📣 Da pubblicare (items dated up to 7 days ahead or late; Da girare/Da pubblicare also without a date), max 4 per group + "+ altri N nel calendario". The calendar keeps its folded "Già pronti".
 - **"⚡ Prepara tutta la settimana" only for Creator singolo** (`isSolo()`): in agency mode `#autoBox` shows only "📱 Storie di questa settimana: preparale (N clienti)" (`autoWeek(true)` = stories only) when some client lacks the week's story track; contents are added from the calendar day card (`#calAdd`, method suggestion).
 
+## Home without "Da fare" list (8 dic, owner: "i contenuti da fare in lista in home sono confusi… si crea una fila enorme")
+- `#oggiBox` is no longer shown anywhere on the home (`renderOggi(false&&…)` in `renderList`), and the desktop side box has no "📅 Contenuti da fare" tab (`cr=false` in `renderSide`: only 🔔 Promemoria). The calendar is the place for contents to do. Code kept.
+
 ## Simplicity pass (24 nov)
 - Calendar: the per-client "✨ Riempi la settimana" buttons are hidden (`if(false&&…)` in `renderCalWk`; `fillWeek` stays, used by "⚡ Prepara tutta la settimana", whose help line is one short sentence). `#calReady` ("🎬 Già pronti") and `#calNoDateBox` ("📌 Senza giorno (N)") are folded to one line by default (`foldify(B,header)`: `.fold`/`.open`/`.foldH`, open state kept in `foldOpen` for the session); the home "Già pronti" stays open.
 - Content detail: the fix box `#fixBoxF` is folded behind "✨ Sistemalo con le mie dritte" (`.fixOpen`); it opens by itself when the vote is under 8 and when "miglioralo" is tapped.

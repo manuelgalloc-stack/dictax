@@ -768,7 +768,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 7 dic · giorni di uscita bastano</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · home senza lista contenuti da fare</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2489,7 +2489,7 @@ function noteCard(n,el){
   (n.tags||[]).forEach(t=>{const s=document.createElement("span");s.className="pill tagLink";s.textContent="#"+faseLbl(t);s.title="Mostra le note con #"+t;s.onclick=e=>{if(el.id==="dHead")return;e.stopPropagation();e.preventDefault();setTag(t);$("tagChip").scrollIntoView({block:"center",behavior:"smooth"})};el.querySelector(".pills").append(s)});
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
-function renderList(){const cOnly=tfilter==="contenuto";try{renderOggi(cOnly||isDesk(),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
+function renderList(){const cOnly=tfilter==="contenuto";try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
   const base=visNotes().filter(n=>(tfilter==="tutte"||typeOf(n)===tfilter)&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
@@ -3232,7 +3232,7 @@ function renderSide(){const B=$("sideBox");if(!B)return;{const l=document.queryS
   if(!isDesk()){B.hidden=true;const o=$("oggiBox");if(o&&o.parentNode===B)$("remBox").after(o);return}
   B.hidden=false;const td=today(),now=new Date(),d7=new Date();d7.setDate(d7.getDate()+7);d7.setHours(23,59,59);
   {const o=$("oggiBox");if(o&&o.parentNode===B)$("remBox").after(o)}
-  const cr=mode==="creator",o=$("oggiBox"),oOn=cr&&o&&!o.hidden;
+  const cr=false,o=$("oggiBox"),oOn=false;
   const rems=visNotes().filter(n=>n.rem&&!n.rem.done&&new Date(n.rem.at)<=d7).sort((a,b)=>a.rem.at.localeCompare(b.rem.at));
   const lim=isoD(d7),tasks=[];visNotes().forEach(n=>(Array.isArray(n.tasks)?n.tasks:[]).forEach((x,i)=>{if(!x.done&&x.due&&x.due<=lim)tasks.push({n,x,i})}));tasks.sort((a,b)=>a.x.due.localeCompare(b.x.due));
   const nR=rems.length+tasks.length,nC=oOn?o.querySelectorAll(".rbRow").length:0;
