@@ -632,6 +632,49 @@ body.recOn .composer #dkMic{display:none}
   .homeRight .list .note .rDate.late{color:#c2362b}
   .composer>#go{display:block}
 }
+
+/* Nuova grafica 4 (8 dic): home identica alla prova */
+#fltTog{display:none}
+@media(max-width:979px){
+  .filters{grid-template-columns:minmax(0,1fr) auto!important;column-gap:0!important;row-gap:10px!important}
+  .filters>#tabs{grid-column:1!important}
+  #fltTog{display:flex;align-items:center;justify-content:center;grid-column:2;grid-row:1;border:0;border-bottom:1px solid #eef1ef;background:none;color:#3d4742;width:44px;align-self:stretch;cursor:pointer}
+  body.fltOn #fltTog{color:var(--accent-strong)}
+  .filters>select{grid-column:auto!important}
+  body:not(.fltOn) .filters>select,body:not(.fltOn) .searchRow{display:none!important}
+  body.fltOn .filters>#clientFilter{grid-column:1/-1!important}
+  .composer:not(.has):not(:focus-within)>.lblRow{display:none!important}
+}
+.dock{padding:0!important;background:#fff;border-top:1px solid var(--line);display:block!important;pointer-events:auto}
+.dock nav{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));max-width:560px;margin:0 auto;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))!important;gap:0!important}
+.dock button{background:none!important;color:var(--muted)!important;border-radius:0!important;min-width:0!important;padding:6px 4px!important;font-weight:500!important}
+.dock button svg{width:22px!important;height:22px!important}
+.dock button[aria-current="true"]{color:#167f45!important;font-weight:700!important}
+@media(min-width:980px){
+  .dock{top:16px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;border:0!important;background:none!important;width:auto}
+  .dock nav{display:flex!important;gap:6px!important;padding:0!important;max-width:none}
+  .dock button{flex-direction:row!important;padding:9px 16px!important;border-radius:10px!important;font-size:15px!important;color:#5a6560!important}
+  .dock button svg{display:none!important}
+  .dock button[aria-current="true"]{background:#f3f6f4!important;color:#111714!important}
+  body{padding-bottom:40px!important}
+}
+@media(max-width:979px){
+  body:not(.fltOn) .filters>#search,body:not(.fltOn) .filters>#askOpen{display:none!important}
+  body.fltOn .filters>#search{grid-column:1/-1!important;height:40px}
+  body.fltOn .filters>#askOpen{grid-column:1/-1!important;justify-self:start}
+  #list .note .tick{border-color:#9aa39e!important}
+}
+@media(min-width:980px){
+  .homeRight .filters{display:flex!important;flex-wrap:nowrap;align-items:center;gap:10px}
+  .homeRight .filters::before{content:"Contenuti";font-size:22px;font-weight:700;flex:1;color:var(--fg)}
+  .homeRight .filters>select{width:auto!important;flex:none;height:38px!important;padding:0 12px!important;font-size:14px!important;border-radius:10px!important}
+  .homeRight .filters>#search{background:#fff!important;width:200px;flex:none;height:38px;font-size:14px;border-radius:10px}
+  .homeRight .filters>#askOpen{flex:none}
+  .sideBox:not([hidden]){border:0!important;padding:0!important;background:none!important}
+  .sbTabs,.sbTabs.three{display:flex!important;gap:18px!important;background:none!important;border:0!important;border-bottom:1px solid #eef1ef!important;border-radius:0!important;padding:0!important}
+  .sbTabs button{padding:0 0 9px!important;border-radius:0!important;border-bottom:2px solid transparent!important;background:none!important;box-shadow:none!important;font-weight:500!important;font-size:14px!important;color:var(--muted)!important}
+  .sbTabs button[aria-pressed="true"]{color:var(--fg)!important;font-weight:700!important;border-bottom-color:var(--accent)!important}
+}
 </style>
 </head>
 <body>
@@ -679,12 +722,12 @@ body.recOn .composer #dkMic{display:none}
     <div class="homeRight">
     <button class="calBtn" id="calOpen" hidden>📅 Calendario contenuti</button>
     <div class="filters">
-      <div class="typeTabs" id="tabs" role="toolbar" aria-label="Tipo di nota"></div>
+      <div class="typeTabs" id="tabs" role="toolbar" aria-label="Tipo di nota"></div><button type="button" id="fltTog" aria-label="Cerca e filtra" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <select id="clientFilter" class="cliOpt" aria-label="Filtra per cliente"></select>
       <select id="dateFilter" aria-label="Filtra per data"><option value="">📅 Più recenti</option><option value="old">📅 Più vecchie</option><option value="oggi">📅 Oggi</option><option value="7">📅 Ultimi 7 giorni</option><option value="mese">📅 Questo mese</option><option value="prec">📅 Mese scorso</option></select>
       <button id="tagChip" type="button" hidden aria-label="Togli il filtro per tag"></button>
     </div>
-    <div class="row tight searchRow"><input type="search" id="search" placeholder="Cerca nelle note…" aria-label="Cerca nelle note" style="flex:1;min-width:0"><button class="btn ghost sm" id="askOpen" type="button" hidden>💬 Chiedi</button></div>
+    <div class="row tight searchRow"><input type="search" id="search" placeholder="Cerca…" aria-label="Cerca nelle note" style="flex:1;min-width:0"><button class="btn ghost sm" id="askOpen" type="button" hidden>💬 Chiedi</button></div>
     <div class="pendBox" id="pendBox" hidden><b id="pendTxt"></b><p class="help" style="margin:0">L'audio è salvato su questo telefono: non si perde.</p><div class="row"><button class="btn sm ghost" id="pendDel">Elimina</button><button class="btn sm" id="pendGo">🔁 Trascrivi ora</button></div></div>
     <div class="remBox" id="remBox" hidden><b>🔔 Promemoria</b><div id="remList"></div></div>
     <div class="todayBox" id="todayBox" hidden><h3>Oggi</h3><div id="todayList"></div></div>
@@ -882,7 +925,7 @@ body.recOn .composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · nuova grafica 3: home a righe</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · nuova grafica 4: home come la prova</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1298,7 +1341,7 @@ const MODES={
     ph:"Parla con il pulsante verde, oppure scrivi o incolla qui un testo da riordinare.",mergeLead:"Scegli più note e Dictax le unisce in un unico riassunto con punti chiave e prossime azioni.",mergeHow:"Es. resoconto per il mio socio",
     qph:"Es. Cosa devo fare questa settimana?",sugg:["Unisci in un riassunto le note di questa settimana","Cosa devo fare questa settimana?","Quali scadenze ho annotato?","Riassumi le mie ultime note"]},
   creator:{badge:"Creator · gratis",formats:["pulito","email","todo","verbale","riassunto","diario","linkedin","facebook","instagram","carosello","caso","reel","tiktok","storie","ganci","newsletter","idee","piano"],def:["pulito"],styles:["chiaro","descrittivo","elenco","professionale","amichevole","mio","diretto","ironico","ispirazionale"],folders:["Idee","Lavoro","Personale","Diario","Contenuti","Clienti","Pubblicati"],
-    tabs:[["home","Note"],["cal","Calendario"],["voice","Clienti"],["conti","Conti"]],writer:"Sei un assistente di scrittura e social media manager italiano.",fmtLabel:"Trasforma in",
+    tabs:[["home","Home"],["cal","Calendario"],["voice","Clienti"],["conti","Conti"]],writer:"Sei un assistente di scrittura e social media manager italiano.",fmtLabel:"Trasforma in",
     ph:"Racconta l'idea del contenuto a voce, oppure incolla appunti, un vecchio post o un brief.",mergeLead:"Scegli più note e Dictax le unisce in un piano: riassunto, messaggi chiave e contenuti da pubblicare.",mergeHow:"Es. piano editoriale della settimana per il cliente",
     qph:"Es. Quali idee non ho ancora pubblicato?",sugg:["Quali idee non ho ancora pubblicato?","Fammi un piano per la prossima settimana","Cosa ho detto sul cliente del ristorante?"]}
 };
@@ -2637,7 +2680,7 @@ const ICONS_SPARK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 
 /* Cartelle, ricerca, lista */
 function renderTabs(){const T=$("tabs");T.innerHTML="";
-  const opts=[["tutte","Tutte",""],["contenuto","Contenuti",TYPES.contenuto.color],["nota","Note",TYPES.nota.color],["link","Link",TYPES.link.color]];
+  const opts=[["tutte","Tutti",""],["contenuto","Contenuti",TYPES.contenuto.color],["nota","Note",TYPES.nota.color],["link","Link",TYPES.link.color]];
   if(!opts.some(o=>o[0]===tfilter))tfilter="tutte";
   opts.forEach(([v,t,c])=>{const b=document.createElement("button");b.setAttribute("aria-pressed",!showArch&&v===tfilter);if(c){const d=document.createElement("span");d.className="dot";d.style.background=c;b.append(d)}b.append(t);b.onclick=()=>{tfilter=v;showArch=false;renderTabs();renderList()};T.append(b)});
 
@@ -2704,7 +2747,7 @@ function noteCard(n,el){
   (n.tags||[]).forEach(t=>{const s=document.createElement("span");s.className="pill tagLink";s.textContent="#"+faseLbl(t);s.title="Mostra le note con #"+t;s.onclick=e=>{if(el.id==="dHead")return;e.stopPropagation();e.preventDefault();setTag(t);$("tagChip").scrollIntoView({block:"center",behavior:"smooth"})};el.querySelector(".pills").append(s)});
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
-function renderList(){const cOnly=tfilter==="contenuto";try{renderBand()}catch(e){console.warn(e)}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
+function renderList(){const cOnly=tfilter==="contenuto";try{renderBand()}catch(e){console.warn(e)}try{if(cfilter||(dfilter&&dfilter!=="")||query||gfilter){document.body.classList.add("fltOn");$("fltTog").setAttribute("aria-expanded",true)}}catch(e){}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
   const tfR=isDesk()&&!showArch?"contenuto":tfilter,base=visNotes().filter(n=>(tfR==="tutte"||typeOf(n)===tfR)&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
@@ -3442,6 +3485,8 @@ function mtdFold(){$("cPaneMetodo").querySelectorAll(".card.mtd").forEach((c,i)=
 /* 🖥 Computer: colonna sinistra con scrittura in alto, microfono piccolo e promemoria */
 function isDesk(){return matchMedia("(min-width:980px)").matches}
 try{matchMedia("(min-width:980px)").addEventListener("change",()=>{try{renderTabs();renderList()}catch{}})}catch{}
+try{const F=document.querySelector(".filters");F.insertBefore($("search"),$("tagChip"));F.insertBefore($("askOpen"),$("tagChip"));document.querySelector(".searchRow").hidden=true}catch(e){console.warn(e)}
+try{$("fltTog").onclick=()=>{const on=!document.body.classList.contains("fltOn");document.body.classList.toggle("fltOn",on);$("fltTog").setAttribute("aria-expanded",on);if(on)setTimeout(()=>$("search").focus(),50)}}catch(e){}
 try{const C=$("composer");C.querySelector(".lblRow").append($("dkUp"));$("dkUp").textContent="⬆ Carica audio";$("dkUp").className="photoBtn";$("dkMic").innerHTML=micIcon;$("dkMic").setAttribute("aria-label","Detta");const up=()=>C.classList.toggle("has",!!$("transcript").value.trim());$("transcript").addEventListener("input",up);setInterval(up,800)}catch(e){console.warn(e)}
 $("dkMic").onclick=()=>$("mic").click();$("dkUp").onclick=()=>$("uploadBtn").click();
 matchMedia("(min-width:980px)").addEventListener?.("change",()=>{try{renderList()}catch(e){}});
