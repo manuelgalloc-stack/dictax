@@ -719,6 +719,7 @@ body.recOn #composer #dkMic{display:none}
 .cfSel{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 15px Figtree,sans-serif;color:var(--fg);padding:0 12px;margin:2px 0 6px}
 .cfChip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px Figtree,sans-serif;color:var(--fg);cursor:pointer;white-space:nowrap}
 .cfChip .cIni{width:18px;height:18px;font-size:10px}.cfChip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+.rowCliM{height:28px;max-width:150px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--fg);padding:0 6px;margin-right:6px}
 .sbRow .rowCli{flex:none;max-width:140px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--muted);padding:0 8px;align-self:center}
 </style>
 </head>
@@ -970,7 +971,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · cliente a tendina in note e link</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · cliente nelle righe anche sul telefono</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3580,7 +3581,7 @@ function renderBand(){const B=$("oggiBand");if(!B)return;const td=today(),cl=cfi
   const R=B.querySelector(".obRing");if(tot){const c=150.8,f=Math.min(1,done/tot);const A=B.querySelector(".obArc");if(f>0)A.setAttribute("stroke-dasharray",(f*c).toFixed(1)+" "+c);else A.remove();B.querySelector(".obN").innerHTML=done+"/"+tot+"<i>settimana</i>";R.setAttribute("aria-label",done+" contenuti fatti su "+tot+" questa settimana");R.onclick=()=>show("cal")}else R.hidden=true}
 function rowBits(n,el){const t=typeOf(n),td=today(),mk=(c,x)=>{const e=document.createElement("span");e.className=c;if(x!=null)e.textContent=x;el.append(e);return e};
   const dl=ds=>new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}).replace(".","");
-  const sub=mk("rSub");if(n.client){sub.append(cliIni(n.client));sub.append(document.createTextNode(n.client+" · "))}
+  const sub=mk("rSub"),pick=t!=="contenuto"&&!isDesk()&&clientsOn()&&clients().length>0;if(pick){const S=cliSel(n,()=>renderList());S.classList.add("rowCliM");["pointerdown","touchstart","mousedown"].forEach(ev=>S.addEventListener(ev,e=>e.stopPropagation()));sub.append(S)}else if(n.client){sub.append(cliIni(n.client));sub.append(document.createTextNode(n.client+" · "))}
   let late=false;
   if(t==="contenuto"){const stt=stOf(n);late=!!(n.pub&&n.pub<td&&!isFatto(n)&&!n.memo);sub.append(document.createTextNode(n.pub?dl(n.pub):fmtDate(n.at)));
     const st=mk("rSt");const d=document.createElement("i");d.className="dot";d.style.background=late?"#c2362b":({plan:"#9aa39e",idea:"#9aa39e",gir:"#e0a100",lavoro:"#e0a100",fatto:"#1e9a55",pubblicato:"#2f6fdb",memo:"#c4cac7"}[stt]||"#9aa39e");st.append(d,document.createTextNode(late?"In ritardo":(ST[stt]||"").replace(/^[^A-Za-zÀ-ú]+/,"")));
