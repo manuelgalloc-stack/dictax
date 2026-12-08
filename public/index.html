@@ -704,6 +704,17 @@ body.recOn #composer #dkMic{display:none}
 .cliAdd .ctPlus{width:44px;height:44px;border-radius:50%;background:#eaf6ef;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600}
 .cliAdd b{font-size:15px}
 @media(min-width:980px){#cliList.cliGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+/* Per stato semplice (8 dic) */
+.sfChips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.sfChips::-webkit-scrollbar{display:none}
+.sfChip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:600 14px Figtree,sans-serif;color:var(--fg);cursor:pointer}
+.sfChip i{width:8px;height:8px;border-radius:50%;background:var(--dot)}.sfChip b{font-weight:800;color:var(--muted)}
+.sfChip[aria-pressed="true"]{background:var(--fg);color:#fff;border-color:var(--fg)}.sfChip[aria-pressed="true"] b{color:#fff}
+.sfChip.late{border-color:#f1c4c4;color:#b42828}.sfChip.late[aria-pressed="true"]{background:#d93a3a;border-color:#d93a3a;color:#fff}
+.sfList{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px}
+.sfRow{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.sfRow:last-of-type{border-bottom:0}.sfRow .fThumb{flex:none}.sfTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sfTx b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfTx small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sfTx em{font-style:normal;color:#d93a3a;font-weight:700}.sfAr{color:var(--muted);font-size:22px}.sfList>.btn{margin-top:8px;align-self:flex-start}.sfNone{margin:0}
 </style>
 </head>
 <body>
@@ -954,7 +965,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · clienti a riquadri</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · calendario per stato semplice</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1949,13 +1960,13 @@ function calViewApply(){const V=calView,PERS=calCli==="__pers";if(!calWkS)calWkS
   $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;$("wkNav").hidden=V!=="week";document.querySelector("#v-cal .mMonth").hidden=V==="week";
   $("calWeekV").hidden=V!=="week";$("calStatoV").hidden=V!=="stato";$("calIdeeV").hidden=V!=="nodate";
   const lb=$("calLateBox"),nb=$("calNoDateBox");
-  if(V==="stato"){$("calStatoV").prepend(lb);lb.classList.add("open")}else{$("calGrid").before(lb)}
+  $("calGrid").before(lb)
   if(V==="nodate"){$("calIdeeV").prepend(nb);nb.classList.add("open")}else{$("calGrid").before(nb)}
-  if(!M&&V!=="stato")lb.hidden=true;if(!M&&V!=="nodate")nb.hidden=true;if(M){lb.hidden=true;nb.hidden=true}
+  if(!M)lb.hidden=true;if(!M&&V!=="nodate")nb.hidden=true;if(M){lb.hidden=true;nb.hidden=true}
   $("calList").hidden=V==="week";
   renderCalObj();renderPlanBox();
   if(V==="week")renderWeekV(card);else{$("calGrid").after(card)}
-  if(V==="stato")renderStatoV();if(V==="nodate")renderIdeeV();
+  if(V==="stato"){renderStatoV();$("planBox").hidden=true;$("calObj").hidden=true}if(V==="nodate")renderIdeeV();
   if(V!=="week"&&V!=="month")card.hidden=true}
 function calByC(n){const PERS=calCli==="__pers";return !calCli||(PERS?!n.client:(n.client||"")===calCli)}
 function renderCalObj(){const B=$("calObj"),inM=contents().filter(n=>calByC(n)&&!n.stw&&!n.memo&&n.pub&&n.pub.slice(0,7)===calM&&(n.st||"idea")!=="idea");
@@ -1976,12 +1987,21 @@ function renderWeekV(card){const W=$("calWeekV");W.innerHTML="";const td=today()
     if(ds>=td&&!PERS){const ad=document.createElement("button");ad.type="button";ad.className="wkAdd";const on=calDay===ds;ad.setAttribute("aria-pressed",on);ad.textContent=on?"✕ Chiudi":its.length?"+ Aggiungi o cambia":"+ Aggiungi un contenuto";ad.onclick=()=>{calDay=calDay===ds?"":ds;calM=ds.slice(0,7);renderCal();if(calDay)setTimeout(()=>W.querySelector(`[data-ds="${ds}"]`)?.scrollIntoView({behavior:"smooth",block:"start"}),40)};D.append(ad)}
     W.append(D);if(calDay===ds){D.after(card);card.hidden=false;cardPlaced=true}}
   if(!cardPlaced){card.hidden=true;W.after(card)}}
-function renderStatoV(){const B=$("calStatoV");[...B.querySelectorAll(".stGrp,.stNone")].forEach(e=>e.remove());
-  const inM=contents().filter(n=>calByC(n)&&!n.stw&&!n.memo&&(n.st||"idea")!=="idea"&&n.pub&&n.pub.slice(0,7)===calM).sort((x,y)=>x.pub.localeCompare(y.pub));
-  const G=[["plan","🗓 Da scrivere"],["gir","🎥 Da girare"],["lavoro","✎ Da rifinire"],["fatto","✓ Pronti da pubblicare"],["pubblicato","📣 Pubblicati"]];let any=false;
-  G.forEach(([k,t])=>{const L=inM.filter(n=>stOf(n)===k);if(!L.length)return;any=true;const g=k==="pubblicato"?document.createElement("details"):document.createElement("div");g.className="stGrp";
-    const h=document.createElement(k==="pubblicato"?"summary":"b");h.textContent=t+" ("+L.length+")";if(k==="pubblicato")h.style.cssText="font-weight:800;cursor:pointer";g.append(h);L.forEach(n=>g.append(calRow(n)));B.append(g)});
-  if(!any){const e=document.createElement("p");e.className="help stNone";e.style.margin="0";e.textContent="Nessun contenuto in "+monthLbl(calM)+". Crea il piano del mese qui sopra.";B.append(e)}}
+var statoSel="";
+function renderStatoV(){const B=$("calStatoV");B.innerHTML="";const td=today(),base=contents().filter(n=>calByC(n)&&!n.stw&&!n.memo&&(n.st||"idea")!=="idea");
+  const inM=base.filter(n=>n.pub&&n.pub.slice(0,7)===calM).sort((x,y)=>x.pub.localeCompare(y.pub)),isLate=n=>n.pub&&n.pub<td&&!isFatto(n),late=base.filter(isLate).sort((x,y)=>x.pub.localeCompare(y.pub));
+  const G=[["late","In ritardo","#d93a3a",late],["plan","Da scrivere","#9aa39e"],["gir","Da girare","#e0a100"],["lavoro","Da rifinire","#e0a100"],["fatto","Pronti","#1e9a55"],["pubblicato","Pubblicati","#2f6fdb"]].map(g=>(g[3]=g[3]||inM.filter(n=>stOf(n)===g[0]),g)).filter(g=>g[3].length);
+  if(!G.length){const e=document.createElement("p");e.className="help sfNone";e.textContent="Nessun contenuto in "+monthLbl(calM)+". Crea il piano del mese dalla vista Settimana.";B.append(e);return}
+  if(!G.some(g=>g[0]===statoSel))statoSel=(G.find(g=>g[0]!=="pubblicato")||G[0])[0];
+  const ch=document.createElement("div");ch.className="sfChips";G.forEach(([k,t,c,L])=>{const b=document.createElement("button");b.type="button";b.className="sfChip"+(k==="late"?" late":"");b.setAttribute("aria-pressed",k===statoSel);b.style.setProperty("--dot",c);b.innerHTML='<i></i><span></span><b></b>';b.querySelector("span").textContent=t;b.querySelector("b").textContent=L.length;b.onclick=()=>{statoSel=k;renderStatoV()};ch.append(b)});B.append(ch);
+  const g=G.find(x=>x[0]===statoSel),L=g[3],box=document.createElement("div");box.className="sfList";
+  if(statoSel==="late"){const h=document.createElement("p");h.className="help";h.style.margin="0 0 4px";h.textContent="Il giorno è passato e non sono ancora pronti. Aprili per finirli, oppure rimettili tra le idee.";box.append(h)}
+  L.forEach(n=>{const r=document.createElement("button");r.type="button";r.className="sfRow";const tx=document.createElement("div");tx.className="sfTx";const t=document.createElement("b");t.textContent=n.title||"Senza titolo";const sm=document.createElement("small");
+    if(n.client)sm.append(cliIni(n.client),document.createTextNode(n.client+" · "));sm.append(document.createTextNode(new Date(n.pub+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})));
+    if(isLate(n)&&statoSel!=="late"){const l=document.createElement("em");l.textContent=" · in ritardo";sm.append(l)}
+    tx.append(t,sm);r.append(ftThumb(n),tx);const ar=document.createElement("span");ar.className="sfAr";ar.textContent="›";r.append(ar);r.onclick=()=>openNote(n);box.append(r)});
+  if(statoSel==="late"){const b=document.createElement("button");b.type="button";b.className="btn ghost sm";b.textContent=L.length>1?"💡 Rimettili tutti tra le idee":"💡 Rimettilo tra le idee";b.onclick=()=>{if(!confirm("Rimetto tra le idee "+L.length+(L.length>1?" contenuti rimasti indietro?":" contenuto rimasto indietro?")+" Escono dal calendario; se avevano già il testo scritto, resta solo l'idea."))return;L.forEach(backToIdea);renderList();renderCal()};box.append(b)}
+  B.append(box)}
 function renderIdeeV(){const B=$("calIdeeV");[...B.querySelectorAll(".idBox")].forEach(e=>e.remove());const k=calKey(),box=document.createElement("div");box.className="idBox stGrp";B.append(box);
   if(!k){box.innerHTML='<p class="help" style="margin:0">Scegli un cliente qui in alto per vedere le sue idee e metterle nel calendario.</p>';return}
   const P=cliProfiles(),p=P[k]||{},ideas=(p.ideas||[]).filter(x=>x&&x.titolo&&!x.fatta);
