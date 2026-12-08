@@ -802,6 +802,44 @@ body.recOn #composer #dkMic{display:none}
   body.dnav .homeRight .filters>select{flex:none!important;width:auto!important}
   body.dnav .homeRight .filters>#search{flex:1!important;width:auto!important;max-width:320px}
 }
+/* Telefono come il computer (8 dic): Oggi · Contenuti · Note · Link · Promemoria, menu in basso */
+@media(max-width:979px){
+  .dvHead h1{margin:0;font-size:26px!important;letter-spacing:-.3px;flex-basis:100%;display:flex;align-items:center;gap:12px}
+  .dvHead h1 .cIni{width:34px;height:34px;font-size:16px;margin:0}
+  .dvHead p{margin:0;color:var(--muted);font-size:15px}
+  .dvHead p::first-letter{text-transform:uppercase}
+  .dvSecH{display:flex;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:15px}
+  .dvSecH b{font-weight:700}.dvSecH span{color:#8a948f}
+  .dvSec.late .dvSecH b{color:#c2362b}
+  .dvRow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eef1ef}
+  .dvRow .fThumb{width:36px;height:36px}
+  .dvOk{width:22px;height:22px;border-radius:50%;border:1.6px solid #9aa39e;background:#fff;flex:none;cursor:pointer;margin:0 7px;padding:0}
+  .dvOk:hover{border-color:var(--accent);background:#eaf6ef}
+  .dvTx{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .dvTx:focus-visible{outline:2px solid var(--accent)}
+  .dvTx b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dvTx:hover b{color:#167f45}
+  .dvTx small{display:flex;align-items:center;gap:4px;font-size:13px;color:#5a6560;white-space:nowrap;overflow:hidden}
+  .dvTx small .cIni{margin:0 2px 0 0}.dvTx small em{font-style:normal}.dvTx small em.late{color:#c2362b;font-weight:600}
+  .dvSt{display:flex;align-items:center;gap:7px;font-size:13px;color:#3d4742;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+  .dvSt i{width:8px;height:8px;border-radius:50%}
+  .dvEmpty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:28px;border:1px dashed #cfd6d2;border-radius:16px;color:var(--muted)}
+  .dvEmpty b{color:var(--fg);font-size:16px}.dvEmpty .btn{margin-top:6px}
+  body.dvm .dvHead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 12px;margin-top:4px}
+  body.dvm .dvHead p{font-size:14px}
+  body.dvm .dvBox{display:flex;flex-direction:column;gap:22px}
+  body.dvm .dvBox[hidden]{display:none}
+  body.dvm .dvSecH{font-size:14px}
+  body.dvm .dvRow{gap:10px}
+  body.dvm .dvSt{font-size:12px;padding:3px 8px}
+  body.dvm .dvOpenCli{margin-top:6px}
+  body.dvm #v-home>.oggiBand,body.dvm #remBox,body.dvm #todayBox,body.dvm .homeBtn{display:none!important}
+  body.dvm.dvNoList #list,body.dvm.dvNoList #ntCli,body.dvm.dvNoList .archBtn{display:none!important}
+  body.dvm .typeTabs{overflow-x:auto;scrollbar-width:none;gap:16px!important}
+  body.dvm .typeTabs button{font-size:15px}
+  body.dvm .typeTabs::-webkit-scrollbar{display:none}
+  body.dvm .typeTabs button{flex:none;white-space:nowrap}
+}
 /* Tag e Personale/Lavoro nelle liste (8 dic) */
 .rTag{display:inline-block;border:0;background:var(--accent-soft,#eaf6ef);color:var(--accent-strong,#167f45);font:600 12px/1.2 Figtree,sans-serif;padding:3px 8px;border-radius:999px;margin:0 4px 2px 0;cursor:pointer;white-space:nowrap}
 .rSub .rTag{margin-left:6px;font-size:11px;padding:2px 7px}
@@ -1069,7 +1107,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · tag e Personale/Lavoro nelle note</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · telefono con Oggi e Promemoria</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2841,9 +2879,10 @@ const ICONS_SPARK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 
 /* Cartelle, ricerca, lista */
 function renderTabs(){const T=$("tabs");T.innerHTML="";
-  const opts=[["tutte","Tutti",""],["contenuto","Contenuti",TYPES.contenuto.color],["nota","Note",TYPES.nota.color],["link","Link",TYPES.link.color]];
-  if(!opts.some(o=>o[0]===tfilter))tfilter="tutte";
-  opts.forEach(([v,t,c])=>{const b=document.createElement("button");b.setAttribute("aria-pressed",!showArch&&v===tfilter);if(c){const d=document.createElement("span");d.className="dot";d.style.background=c;b.append(d)}b.append(t);b.onclick=()=>{tfilter=v;showArch=false;renderTabs();renderList()};T.append(b)});
+  const opts=[["@oggi","Oggi"],["contenuto","Contenuti"],["nota","Note"],["link","Link"],["@rem","Promemoria"]];
+  if(!["tutte","contenuto","nota","link"].includes(tfilter))tfilter="tutte";
+  opts.forEach(([v,t])=>{const b=document.createElement("button");const on=v[0]==="@"?dview===v.slice(1):(dview==="list"&&!showArch&&v===tfilter);b.setAttribute("aria-pressed",on);b.append(t);
+    b.onclick=()=>{if(v[0]==="@")setDv(v.slice(1));else setDv("list",v);T.querySelector('[aria-pressed="true"]')?.scrollIntoView({block:"nearest",inline:"nearest"})};T.append(b)});
 
   const cl=clients(),S=$("clientFilter");S.innerHTML="";[["","Tutti i clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...cl.map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});
   if(!noCli(cfilter)&&!cl.includes(cfilter))cfilter="";S.value=cfilter;S.hidden=!cl.length;
@@ -3648,7 +3687,7 @@ function mtdFold(){$("cPaneMetodo").querySelectorAll(".card.mtd").forEach((c,i)=
 function isDesk(){return matchMedia("(min-width:980px)").matches}
 try{matchMedia("(min-width:980px)").addEventListener("change",()=>{try{renderTabs();renderList()}catch{}})}catch{}
 try{const F=document.querySelector(".filters");F.insertBefore($("search"),$("tagChip"));F.insertBefore($("askOpen"),$("tagChip"));document.querySelector(".searchRow").hidden=true}catch(e){console.warn(e)}
-try{$("fltTog").onclick=()=>{const on=!document.body.classList.contains("fltOn");document.body.classList.toggle("fltOn",on);$("fltTog").setAttribute("aria-expanded",on);if(on)setTimeout(()=>$("search").focus(),50)}}catch(e){}
+try{$("fltTog").onclick=()=>{const on=!document.body.classList.contains("fltOn");if(on&&dview!=="list")setDv("list","tutte");document.body.classList.toggle("fltOn",on);$("fltTog").setAttribute("aria-expanded",on);if(on)setTimeout(()=>$("search").focus(),50)}}catch(e){}
 try{const C=$("composer");C.querySelector(".lblRow").append($("dkUp"));$("dkUp").textContent="⬆ Carica audio";$("dkUp").className="photoBtn";$("dkMic").innerHTML=micIcon;$("dkMic").setAttribute("aria-label","Detta");const up=()=>C.classList.toggle("has",!!$("transcript").value.trim());$("transcript").addEventListener("input",up);setInterval(up,800)}catch(e){console.warn(e)}
 $("dkMic").onclick=()=>$("mic").click();$("dkUp").onclick=()=>$("uploadBtn").click();
 matchMedia("(min-width:980px)").addEventListener?.("change",()=>{try{renderList()}catch(e){}});
@@ -3746,8 +3785,8 @@ function dvRow(it){const n=it.n,td=today(),r=document.createElement("div");r.cla
   const S=document.createElement("span");S.className="dvSt";S.innerHTML="<i></i>";S.querySelector("i").style.background=col;S.append(st);r.append(S);return r}
 function dvGroups(X,G,names){let any=false;[["late","In ritardo"],["tod","Oggi"],["next",names.next],["later","Più avanti"]].forEach(([k,t])=>{const a=G[k];if(!a||!a.length)return;any=true;
     const S=document.createElement("section");S.className="dvSec"+(k==="late"?" late":"");S.innerHTML='<div class="dvSecH"><b></b><span></span></div>';S.querySelector("b").textContent=t;S.querySelector("span").textContent=a.length;a.forEach(it=>S.append(dvRow(it)));X.append(S)});return any}
-function renderDv(){const H=$("dvHead"),X=$("dvBox");if(!H||!X)return;const desk=isDesk();document.body.classList.toggle("dnav",desk);
-  if(!desk){document.body.classList.remove("dvNoList");X.hidden=true;return}
+function renderDv(){const H=$("dvHead"),X=$("dvBox");if(!H||!X)return;const desk=isDesk();document.body.classList.toggle("dnav",desk);document.body.classList.toggle("dvm",!desk);
+  {const R=document.querySelector("#v-home>.homeRight"),L=document.querySelector("#v-home>.homeLeft");if(!desk){const sr=R&&R.querySelector(".searchRow");if(sr&&H.previousElementSibling!==sr){sr.after(H);H.after(X)}}else if(L&&H.nextElementSibling!==L){L.before(H);R.before(X)}}
   if(!["oggi","list","rem"].includes(dview))dview="oggi";
   document.body.classList.toggle("dvNoList",dview!=="list");X.hidden=dview==="list";X.innerHTML="";H.innerHTML="";
   const h=document.createElement("h1"),p=document.createElement("p");H.append(h,p);const td=today(),dl=new Date(td+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
