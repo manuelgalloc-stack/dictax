@@ -722,7 +722,7 @@ body.recOn #composer #dkMic{display:none}
 .rowCliM{height:28px;max-width:150px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--fg);padding:0 6px;margin-right:6px}
 .sbRow .rowCli{flex:none;max-width:140px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--muted);padding:0 8px;align-self:center}
 /* Menu laterale su computer (8 dic) */
-#sideNav,.dvHead{display:none}
+#sideNav,.dvHead,#snShow{display:none}
 @media(min-width:980px){
   #sideNav{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:272px;box-sizing:border-box;background:#f6f8f7;border-right:1px solid #eef1ef;padding:18px 14px;overflow:auto;z-index:35}
   body{padding-left:272px!important}
@@ -731,6 +731,11 @@ body.recOn #composer #dkMic{display:none}
   .snTop .brand{font-size:26px}
   .snAcc{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fg);padding:0}
   .snAcc[aria-current=true]{border-color:var(--accent);color:#167f45}
+  .snBtns{display:flex;gap:6px}
+  body.snOff #sideNav{display:none}body.snOff{padding-left:0!important}
+  body.snOff #snShow{display:flex}
+  #snShow{position:fixed;left:14px;top:14px;z-index:35;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer;color:var(--fg);padding:0;box-shadow:0 2px 8px rgba(17,23,20,.08)}
+  #snShow:hover,#snHide:hover{border-color:var(--accent);color:#167f45}
   .snNew{display:flex;align-items:center;gap:10px;min-height:46px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:700 15px Figtree,sans-serif;padding:0 14px;margin-bottom:10px;cursor:pointer}
   .snNew:hover{background:#167f45}.snNew small{margin-left:auto;font-size:12px;font-weight:600;opacity:.85}
   #sideNav nav{display:flex;flex-direction:column;gap:2px}#sideNav nav[hidden],.snSec[hidden]{display:none!important}
@@ -746,6 +751,7 @@ body.recOn #composer #dkMic{display:none}
   .snSec button{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:#5a6560;letter-spacing:.04em;text-transform:uppercase}
   .snSec button:hover,.snSec button[aria-current=true]{color:#167f45}
   #snCliAdd{font-size:20px;font-weight:500;width:26px;text-align:center}
+  .snKeys{margin:10px 12px 0;font-size:12px;line-height:1.5;color:#8a948f}.snKeys b{display:inline-block;min-width:16px;text-align:center;border:1px solid var(--line);border-radius:5px;background:#fff;color:#3d4742;font-size:11px;padding:0 3px}
   #snFoot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
   body.dnav #v-home[hidden]{display:none!important}
   body.dnav .homeBtn{display:none!important}
@@ -798,13 +804,14 @@ body.recOn #composer #dkMic{display:none}
 
 
 <aside id="sideNav" aria-label="Menu">
-  <div class="snTop"><button type="button" class="brand" id="snBrand" aria-label="Dictax, vai a Oggi">Dict<span>ax</span></button><button type="button" class="snAcc" id="snAcc" aria-label="Il tuo profilo" title="Il tuo profilo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
-  <button type="button" class="snNew" id="snNew"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Nuova idea<small>detta o scrivi</small></button>
+  <div class="snTop"><button type="button" class="brand" id="snBrand" aria-label="Dictax, vai a Oggi">Dict<span>ax</span></button><span class="snBtns"><button type="button" class="snAcc" id="snHide" aria-label="Nascondi il menu" title="Nascondi il menu (tasto M)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button><button type="button" class="snAcc" id="snAcc" aria-label="Il tuo profilo" title="Il tuo profilo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></span></div>
+  <button type="button" class="snNew" id="snNew" title="Nuova idea (tasto N)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Nuova idea<small>detta o scrivi</small></button>
   <nav id="snMain"></nav>
   <div class="snSec cliOpt" id="snCliH"><button type="button" id="snCliAll">I miei clienti</button><button type="button" id="snCliAdd" aria-label="Nuovo cliente" title="Nuovo cliente">+</button></div>
   <nav id="snCli" class="cliOpt"></nav>
   <nav id="snFoot"></nav>
 </aside>
+<button type="button" id="snShow" aria-label="Mostra il menu" title="Mostra il menu (tasto M)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button>
 <div class="app">
   <div class="top">
     <button class="brand" id="brandHome" aria-label="Dictax, torna a tutte le note">Dict<span>ax</span></button>
@@ -1052,7 +1059,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · menu laterale sul computer</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · menu che si nasconde e tasti rapidi</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3764,9 +3771,16 @@ function renderNav(){const M=$("snMain");if(!M||!isDesk())return;const k=navKey(
   const C=$("snCli");C.innerHTML="";const on=clientsOn();$("snCliH").hidden=!on;C.hidden=!on;
   if(on){$("snCliAll").setAttribute("aria-current",act("cliAll"));clients().forEach(c=>it(C,"cli:"+c,cliIni(c),c,vis.filter(n=>n.client===c).length,()=>setDv("list","tutte",c)));
     if(!clients().length)it(C,"cliNew","＋","Aggiungi il primo cliente","",()=>{show("voice");$("cliNew").click()})}
-  const F=$("snFoot");F.innerHTML="";it(F,"conti","💶","Conti","",()=>show("conti"));it(F,"account","⚙️","Impostazioni","",()=>show("account"));
-  $("snAcc").setAttribute("aria-current",act("account"))}
-try{$("snBrand").onclick=()=>setDv("oggi");$("snAcc").onclick=()=>show("account");
+  const F=$("snFoot");F.innerHTML="";it(F,"conti","💶","Conti","",()=>show("conti"));it(F,"account","⚙️","Impostazioni","",()=>show("account"));F.insertAdjacentHTML("beforeend",'<p class="snKeys">Tasti rapidi: <b>N</b> nuova idea · <b>/</b> cerca · <b>O</b> oggi · <b>C</b> calendario · <b>M</b> menu</p>');
+  $("snAcc").setAttribute("aria-current",act("account"));
+  try{const nm={oggi:"Oggi",rem:"Promemoria",cal:"Calendario",cont:"Contenuti",note:"Note",link:"Link",cerca:"Cerca",conti:"Conti",account:"Impostazioni",cliAll:"Clienti",brand:"Il mio brand",detail:cur&&cur.title||"Nota"}[k]||(k.startsWith("cli:")?k.slice(4):""),nT=G.late.length+G.tod.length;document.title=(nT?"("+nT+") ":"")+(nm?nm+" · ":"")+"Dictax"}catch{}}
+function snSet(off){document.body.classList.toggle("snOff",!!off);try{localStorage.setItem("dx1_snOff",off?"1":"")}catch{}}
+try{snSet(localStorage.getItem("dx1_snOff")==="1")}catch{}
+document.addEventListener("keydown",e=>{if(!isDesk()||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tag=(t&&t.tagName)||"";if(/INPUT|TEXTAREA|SELECT/.test(tag)||t.isContentEditable)return;
+  if(document.querySelector(".sheetWrap:not([hidden]),#gobbo:not([hidden]),#imgEd:not([hidden]),#docView:not([hidden]),#authGate:not([hidden])"))return;
+  const k=e.key.toLowerCase(),go={n:()=>$("snNew").click(),"/":()=>{setDv("list","tutte","");setTimeout(()=>$("search").focus(),50)},o:()=>setDv("oggi"),c:()=>show("cal"),m:()=>snSet(!document.body.classList.contains("snOff"))}[k];
+  if(go){e.preventDefault();go()}});
+try{$("snHide").onclick=()=>snSet(true);$("snShow").onclick=()=>snSet(false);$("snBrand").onclick=()=>setDv("oggi");$("snAcc").onclick=()=>show("account");
   $("snNew").onclick=()=>{show("home");if(!isDesk())return;scrollTo(0,0);setTimeout(()=>$("transcript").focus(),50)};
   $("snCliAll").onclick=()=>{show("voice");if(!$("cliEdit").hidden)$("cliBack").click();renderNav()};
   $("snCliAdd").onclick=()=>{show("voice");$("cliNew").click();renderNav()}}catch(e){console.warn(e)}
