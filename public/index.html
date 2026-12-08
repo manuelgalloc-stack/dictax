@@ -716,7 +716,7 @@ body.recOn #composer #dkMic{display:none}
 .sfTx b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfTx small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .sfTx em{font-style:normal;color:#d93a3a;font-weight:700}.sfAr{color:var(--muted);font-size:22px}.sfList>.btn{margin-top:8px;align-self:flex-start}.sfNone{margin:0}
 /* Clienti in note e link (8 dic) */
-.cfChips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.cfChips::-webkit-scrollbar{display:none}
+.cfSel{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 15px Figtree,sans-serif;color:var(--fg);padding:0 12px;margin:2px 0 6px}
 .cfChip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px Figtree,sans-serif;color:var(--fg);cursor:pointer;white-space:nowrap}
 .cfChip .cIni{width:18px;height:18px;font-size:10px}.cfChip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
 .sbRow .rowCli{flex:none;max-width:140px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--muted);padding:0 8px;align-self:center}
@@ -970,7 +970,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · clienti nelle note e nei link</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · cliente a tendina in note e link</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3589,8 +3589,8 @@ function rowBits(n,el){const t=typeOf(n),td=today(),mk=(c,x)=>{const e=document.
   if(n.rem&&!n.rem.done)sub.append(document.createTextNode(" · 🔔 "+remLbl(n.rem.at)));
   const c=mk("rCli");if(n.client){c.append(cliIni(n.client));c.append(document.createTextNode(n.client))}else c.textContent="—";
   const dd=mk("rDate",n.pub?dl(n.pub):fmtDate(n.at));if(late)dd.classList.add("late")}
-function cliPickRow(cur,onPick){const W=document.createElement("div");W.className="cfChips cliOpt";const add=(v,lbl,ini)=>{const b=document.createElement("button");b.type="button";b.className="cfChip";b.setAttribute("aria-pressed",v===cur);if(ini)b.append(cliIni(v));b.append(document.createTextNode(lbl));b.onclick=()=>onPick(v);W.append(b)};
-  add("","Tutti");add("__pers","🙋 Personali");clients().forEach(c=>add(c,c,true));return W}
+function cliPickRow(cur,onPick){const S=document.createElement("select");S.className="cfSel cliOpt";S.setAttribute("aria-label","Filtra per cliente");
+  [["","👥 Tutti i clienti"],["__pers","🙋 Personali (senza cliente)"],...clients().map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});S.value=cur||"";S.onchange=()=>onPick(S.value);return S}
 function cliSel(n,after){const S=document.createElement("select");S.className="rowCli cliOpt";S.setAttribute("aria-label","Cliente");S.innerHTML='<option value="">👤 Nessun cliente</option>';clients().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;S.append(o)});S.value=n.client||"";
   S.onclick=e=>e.stopPropagation();S.onchange=()=>{n.client=S.value;n.up=Date.now();saveNote(n);after&&after()};return S}
 var sideCli=raw.get("sideCli","");
