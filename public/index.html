@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e9a55">
-<meta name="description" content="Dictax è il quaderno vocale per partite IVA e creator: parli, e ti ritrovi note pulite, cose da fare, verbali, conti e contenuti social.">
+<meta name="description" content="Dictax è l'assistente per creator e social media manager: detti un'idea e ti ritrovi reel, caroselli e post, il calendario dei contenuti, i clienti, i promemoria e i conti.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -32,6 +32,7 @@ body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);
 .brand{font:400 30px/1 var(--serif);letter-spacing:-.01em;background:none;border:0;padding:0;color:inherit;cursor:pointer}
 .brand span{color:var(--accent)}
 .creatorSw{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer}
+.creatorSw[hidden]{display:none!important}
 .creatorSw[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .creatorSw .knob{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;flex:none}
 .creatorSw .knob::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
@@ -540,7 +541,7 @@ body:not(.solo) .soloOnly{display:none!important}
 <div class="app">
   <div class="top">
     <button class="brand" id="brandHome" aria-label="Dictax, torna a tutte le note">Dict<span>ax</span></button>
-    <div class="topR"><button class="creatorSw" id="creatorSw" aria-pressed="false" title="Aggiunge formati social, voce di brand e cartelle per i contenuti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg> Creator <span class="knob" aria-hidden="true"></span></button><button class="accBtn" id="accBtn" aria-label="Il tuo profilo" title="Il tuo profilo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
+    <div class="topR"><button class="creatorSw" id="creatorSw" hidden aria-pressed="false" title="Aggiunge formati social, voce di brand e cartelle per i contenuti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg> Creator <span class="knob" aria-hidden="true"></span></button><button class="accBtn" id="accBtn" aria-label="Il tuo profilo" title="Il tuo profilo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
   </div>
 
   <!-- CODICE DI ACCESSO -->
@@ -710,7 +711,7 @@ body:not(.solo) .soloOnly{display:none!important}
     <div class="shareApp"><div><b>📣 Fai conoscere Dictax</b><small>Manda il link a un amico o a un collega: entra con la sua email e prova subito.</small></div><div class="row tight"><button class="btn" id="shareApp" type="button">Condividi Dictax</button><button class="btn ghost" id="shareWa" type="button">WhatsApp</button></div><p class="status" id="shareStat" aria-live="polite" style="margin:0"></p></div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <span class="lbl">Come usi Dictax?</span>
-      <div class="kindSeg" id="kindSeg" role="group" aria-label="Come usi Dictax"><button data-k="personale">📝 Per il mio lavoro</button><button data-k="solo">👤 Creator singolo</button><button data-k="agency">👥 Creator con clienti</button></div>
+      <div class="kindSeg" id="kindSeg" role="group" aria-label="Come usi Dictax"><button data-k="solo">👤 Creator singolo</button><button data-k="agency">👥 Creator con clienti</button></div>
       <p class="help" id="kindHelp"></p>
     </div>
       <details class="style" id="styleBox">
@@ -781,7 +782,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · nuovo calendario</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · Dictax per creator</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1064,10 +1065,9 @@ body:not(.solo) .soloOnly{display:none!important}
 <div class="sheetWrap" id="welcome" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
     <h2 id="wTitle">Benvenuto in Dictax</h2>
-    <p class="lead" style="margin:0">Come userai Dictax? Potrai cambiarlo quando vuoi dal profilo, in alto a destra.</p>
+    <p class="lead" style="margin:0">Crei contenuti per te o per i tuoi clienti? Potrai cambiarlo quando vuoi dal profilo, in alto a destra.</p>
     <div class="typeBtns">
-      <button class="typeBtn t-nota" data-u="personale"><span style="grid-row:1/3;font-size:30px">📝</span><b>Per il mio lavoro</b><small>Partita IVA: note vocali, cose da fare, verbali e quanto mettere da parte per le tasse</small></button>
-      <button class="typeBtn t-contenuto" data-u="solo"><span style="grid-row:1/3;font-size:30px">👤</span><b>Creator singolo</b><small>Creo contenuti social per me</small></button>
+            <button class="typeBtn t-contenuto" data-u="solo"><span style="grid-row:1/3;font-size:30px">👤</span><b>Creator singolo</b><small>Creo contenuti social per me</small></button>
       <button class="typeBtn t-attivita" data-u="agency"><span style="grid-row:1/3;font-size:30px">👥</span><b>Creator con clienti</b><small>Creo contenuti per i miei clienti</small></button>
     </div>
   </div>
@@ -1228,7 +1228,7 @@ const EX_VOICE={tono:"Diretto, pratico, da pari a pari",lessico:"Parole semplici
 
 const $=id=>document.getElementById(id);
 const raw={get(k,d){try{const v=localStorage.getItem("dx1_"+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem("dx1_"+k,JSON.stringify(v))}catch{}}};
-let mode=raw.get("mode","note");if(!["note","creator"].includes(mode))mode="note";
+let mode="creator";raw.set("mode","creator");if(raw.get("uso","")==="personale"){raw.set("uso","solo");raw.set("ckind",raw.get("ckind","")||"solo")}
 const store={get:(k,d)=>raw.get("main_"+k,d),set:(k,v)=>raw.set("main_"+k,v)};
 if(!raw.get("main_merged",false)){const byId=new Map();["note","creator"].forEach(m=>raw.get(m+"_notes",[]).forEach(n=>{if(!byId.has(n.id))byId.set(n.id,n)}));
   if(byId.size)raw.set("main_notes",[...byId.values()].sort((a,b)=>b.at-a.at));
@@ -1304,7 +1304,7 @@ function setMode(m){mode=m;raw.set("mode",m);loadMode();applyMode()}
 function applyMode(){
   $("dock").hidden=false;$("creatorSw").setAttribute("aria-pressed",mode==="creator");applyKind();$("calOpen").hidden=true;$("askOpen").hidden=mode!=="creator";try{$("admBox").hidden=!isAdm||mode!=="creator";$("admVir").hidden=!isAdm||mode!=="creator"}catch{}
   document.querySelectorAll(".planBadge").forEach(s=>s.textContent=M().badge);
-  $("transcript").placeholder="Es. domani chiamare il commercialista per l'IVA…";$("mLead").textContent=M().mergeLead;$("mHow").placeholder=M().mergeHow;$("q").placeholder=M().qph;
+  $("transcript").placeholder="Es. idea per un reel: i 3 errori che vedo fare ai miei clienti…";$("mLead").textContent=M().mergeLead;$("mHow").placeholder=M().mergeHow;$("q").placeholder=M().qph;
   $("voiceToggle").hidden=true;$("useVoice").checked=mode==="creator"&&st.ws==="mio";
   $("dockNav").innerHTML="";M().tabs.forEach(([v,n])=>{const b=document.createElement("button");b.dataset.view=v;b.innerHTML=(ICONS[v==="home"?"note":v]||"")+"<span></span>";b.querySelector("span").textContent=v==="voice"&&isSolo()?"Brand":n;b.onclick=()=>show(v);$("dockNav").append(b)});
   renderStyle();renderChips();renderTabs();renderList();renderVoice();
@@ -2233,8 +2233,8 @@ async function ideaToContent(x){const nm0=$("cName").value.trim(),nm=nm0==="__me
 
 /* Creator: singolo o gestione clienti */
 const qClientOn=()=>mode==="creator"&&!isSolo()&&useClients&&clients().length>0;
-const usoNow=()=>mode==="creator"?ckind:"personale";
-function setUso(u){raw.set("uso",u);if(u!=="personale"){ckind=u;raw.set("ckind",u)}const m=u==="personale"?"note":"creator";if(m!==mode)setMode(m);else applyKind();renderList()}
+const usoNow=()=>ckind;
+function setUso(u){if(u==="personale")u="solo";raw.set("uso",u);if(u!=="personale"){ckind=u;raw.set("ckind",u)}const m=u==="personale"?"note":"creator";if(m!==mode)setMode(m);else applyKind();renderList()}
 document.querySelectorAll("#welcome .typeBtn").forEach(b=>b.onclick=()=>{$("welcome").hidden=true;setUso(b.dataset.u);show("home");if(!raw.get("guideDone",false))guideShow(0);setTimeout(gateLater,0)});
 function applyKind(){const u=usoNow();$("kindHelp").textContent=u==="personale"?"Note, liste e conti. Accendi Creator in alto quando vuoi creare contenuti social.":u==="solo"?"Crei contenuti per te: niente clienti, il tuo posizionamento vale per tutti i contenuti.":"Crei contenuti per i clienti: ognuno ha il suo posizionamento e in Chiedi scegli per chi.";document.body.classList.toggle("solo",isSolo());document.body.classList.toggle("noClients",!clientsOn());
   if(!clientsOn())cfilter="";document.querySelectorAll("#kindSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===u));
@@ -2419,7 +2419,7 @@ $("calMemoGo").onclick=()=>{const t=$("calMemoT").value.trim();if(!t){$("calMemo
 /* Guida al primo uso */
 const GUIDE_P=[["🎙","Parla, anche in macchina","Dopo una chiamata o un sopralluogo, tocca il microfono verde e racconta. Dictax scrive la nota pulita e corretta."],["☑️","Cose da fare e scadenze","Dentro la nota tocca \"Crea la lista delle cose da fare\": Dictax trova i compiti e le date (\"entro venerdì\")."],["📤","Pronto da mandare","Dalla stessa nota crei l'email, il verbale o il riassunto da mandare al cliente, con un tocco."],["💶","Conti e tasse","In Conti segni entrate e spese. Se sei in forfettario, Dictax ti dice quanto mettere da parte per tasse e contributi a ogni fattura."]];
 let GUIDE=[["🎙","Parla","Tocca il microfono verde e dì quello che hai in mente. Oppure scrivi nella casella sotto."],["☑️","Nota e lista","Dictax scrive la nota pulita. Dentro la nota puoi creare la lista delle cose da fare, da spuntare."],["👆","Tutto a portata di dito","Tocca una nota per aprirla. Tienila premuta per segnarla Fatta o eliminarla. In alto a destra trovi profilo e impostazioni."]];
-const GUIDE_W=[["👋","Benvenuto in Dictax","Il quaderno vocale: tu parli, Dictax scrive. Ti mostro in 4 passi cosa puoi fare."],["🎙","Parla, Dictax scrive","Tocca il microfono verde e racconta, anche in macchina. Ti ritrovi la nota pulita e corretta, senza esitazioni."],["✨","Dalla voce a tutto il resto","Da una nota crei email, verbali, liste di cose da fare. Se fai contenuti: script dei reel, caroselli, calendario e clienti."],["💶","Conti e tasse","Segni entrate e spese: se sei in forfettario Dictax ti dice quanto mettere da parte per le tasse."],["🔒","Le tue note al sicuro","Entri con la tua email, senza password: ritrovi tutto sul telefono e sul computer."]];
+const GUIDE_W=[["👋","Benvenuto in Dictax","Il tuo assistente per i contenuti social: idee, calendario, testi pronti. Ti mostro in 4 passi cosa puoi fare."],["🎙","Parla, Dictax scrive","Tocca il microfono verde e racconta un'idea, anche in macchina. Dictax la trasforma in reel, carosello o post."],["📅","Il calendario dei contenuti","Crei il piano del mese con un tocco: ogni giorno sa che formato e che obiettivo gli serve. Promemoria e note restano sempre a portata."],["💶","Conti e tasse","Segni entrate e spese: se sei in forfettario Dictax ti dice quanto mettere da parte per le tasse."],["🔒","Le tue note al sicuro","Entri con la tua email, senza password: ritrovi tutto sul telefono e sul computer."]];
 let gi=0,gWel=false;const GUIDE_C=GUIDE;function guideShow(i,wel){if(i===0){gWel=!!wel;GUIDE=wel?GUIDE_W:raw.get("uso","")==="personale"?GUIDE_P:GUIDE_C}gi=i;const[g,t,x]=GUIDE[i];$("guideIcon").textContent=g;$("guideTitle").textContent=t;$("guideText").textContent=x;$("guideDots").innerHTML=GUIDE.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("");$("guideNext").textContent=i===GUIDE.length-1?(gWel?"Iniziamo":"Inizia"):"Avanti";$("guide").hidden=false}
 const guideEnd=()=>{$("guide").hidden=true;raw.set("guideDone",true);if(gWel&&!raw.get("uso","")){gWel=false;$("welcome").hidden=false;return}gWel=false;gateLater()};
 $("guideNext").onclick=()=>gi<GUIDE.length-1?guideShow(gi+1):guideEnd();$("guideSkip").onclick=guideEnd;
@@ -2537,7 +2537,7 @@ const ICONS_SPARK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 
 /* Cartelle, ricerca, lista */
 function renderTabs(){const T=$("tabs");T.innerHTML="";
-  const opts=[["tutte","Tutte",""],["nota","Note",TYPES.nota.color]];if(mode==="creator")opts.push(["contenuto","Contenuti",TYPES.contenuto.color]);if(allNotes().some(n=>typeOf(n)==="link"))opts.push(["link","Link",TYPES.link.color]);
+  const opts=[["tutte","Tutte",""],["contenuto","Contenuti",TYPES.contenuto.color],["nota","Note e link",TYPES.nota.color]];
   if(!opts.some(o=>o[0]===tfilter))tfilter="tutte";
   opts.forEach(([v,t,c])=>{const b=document.createElement("button");b.setAttribute("aria-pressed",!showArch&&v===tfilter);if(c){const d=document.createElement("span");d.className="dot";d.style.background=c;b.append(d)}b.append(t);b.onclick=()=>{tfilter=v;showArch=false;renderTabs();renderList()};T.append(b)});
 
@@ -2604,7 +2604,7 @@ function noteCard(n,el){
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
 function renderList(){const cOnly=tfilter==="contenuto";try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
-  const base=visNotes().filter(n=>(tfilter==="tutte"||typeOf(n)===tfilter)&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
+  const base=visNotes().filter(n=>(tfilter==="tutte"||typeOf(n)===tfilter||(tfilter==="nota"&&typeOf(n)==="link"))&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
   if(showArch&&!query){const h=document.createElement("div");h.className="archHead";h.textContent="✓ Note fatte";L.append(h)}

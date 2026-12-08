@@ -126,6 +126,12 @@ Voice-to-text web app (PWA) in Italian. The owner (non-technical) asks for chang
 ## Home without "Da fare" list (8 dic, owner: "i contenuti da fare in lista in home sono confusi… si crea una fila enorme")
 - `#oggiBox` is no longer shown anywhere on the home (`renderOggi(false&&…)` in `renderList`), and the desktop side box has no "📅 Contenuti da fare" tab (`cr=false` in `renderSide`: only 🔔 Promemoria). The calendar is the place for contents to do. Code kept.
 
+## Dictax only for creators (8 dic, owner: "sembrano due prodotti separati")
+- One product for creators and social media managers. `mode` is always `"creator"` (set at startup); the Creator switch `#creatorSw` is hidden; the "Per il mio lavoro" choice is gone from `#welcome` and `#kindSeg` (old `uso:"personale"` becomes `solo`, `setUso("personale")` maps to solo). Kept on purpose: notes, links, promemoria and Conti. The rules above that talk about Note mode / the Creator switch / `GUIDE_P` describe code that is no longer reachable.
+- Home type chips: "Tutte · Contenuti · Note e link" (`tfilter="nota"` also shows links; no separate Link chip).
+- Welcome guide `GUIDE_W`, meta description, manifest and the home placeholder speak to creators.
+- Next step discussed (not built yet): free vs paid. Proposal to the owner: free = dictation, calendar, 1 brand/client, ~10 AI contents a month with vote; paid = unlimited clients and contents, "Crea il piano del mese", storie, ads, area cliente/approvazioni, PDF export. Payments need the owner's Stripe account.
+
 ## New calendar (8 dic, owner liked stratego.social's calendar; own wording and look)
 - `#v-cal` has 4 tabs `#calViews` (`calView`, `dx1_calView`, default `week`): **📅 Settimana** (`renderWeekV`: `#wkNav` ‹ 7–13 dicembre ›, `calWkS`; 7 day blocks `.wkDay` with `calRow` items, "◇ Da fare: <Formato> per <obiettivo>" from `suggestFor` on free slots, "+ Aggiungi un contenuto" sets `calDay` and moves the day card `#calAdd` right under that day; month nav and `#calList` hidden), **🗓 Mese** (old grid), **📋 Per stato** (`renderStatoV`: Da scrivere / Da girare / Da rifinire / Pronti / Pubblicati folded, plus `#calLateBox`), **💡 Senza data** (`#calNoDateBox` + `renderIdeeV`: client's unused ideas with "📅 Mettila nel giorno" → `planIdea`). `calViewApply()` runs at the end of `renderCal`.
 - `#calObj` (`renderCalObj`): month counts per objective at the top.

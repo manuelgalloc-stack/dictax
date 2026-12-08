@@ -1,7 +1,7 @@
 {
   "name": "Dictax",
   "short_name": "Dictax",
-  "description": "Dalla voce a testi pronti: note, email, verbali e contenuti social.",
+  "description": "Dalla voce ai contenuti social: idee, calendario, clienti, promemoria e conti.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
