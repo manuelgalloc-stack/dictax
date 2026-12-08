@@ -682,6 +682,28 @@ body.recOn #composer #dkMic{display:none}
   #v-home{grid-template-columns:minmax(360px,440px) minmax(0,1fr)!important;gap:40px!important}
   .top{width:100%;max-width:1560px;margin-inline:auto}
 }
+
+/* Clienti a riquadri (8 dic) */
+#cliNew{display:none!important}
+#cliList.cliGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.cliTile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;min-width:0;transition:box-shadow .15s,transform .15s}
+.cliTile:hover{box-shadow:0 6px 18px rgba(17,23,20,.08);transform:translateY(-1px)}
+.cliTile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctTop{position:relative;height:56px;background:linear-gradient(135deg,var(--cb),color-mix(in srgb,var(--cb) 55%,#fff))}
+.ctIni{position:absolute;left:14px;bottom:-22px;width:50px;height:50px;border-radius:50%;background:var(--cb);color:var(--cf);border:3px solid #fff;box-shadow:0 2px 6px rgba(17,23,20,.12);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.ctNew{position:absolute;right:10px;top:10px;background:#fff;color:#167f45;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.ctBody{display:flex;flex-direction:column;gap:6px;padding:30px 14px 14px}
+.ctBody b{font-size:16px;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctBody small{font-size:13px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.ctWk{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.ctBar{height:6px;border-radius:999px;background:#eef1ef;overflow:hidden}.ctBar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.wkLate .ctBar i{background:#e0a100}
+.ctWt{font-size:12px;color:#3d4742}.wkFull .ctWt{color:#167f45;font-weight:700}.wkLate .ctWt{color:#9a6a00}
+.ctPos{font-size:12px;color:#167f45;font-weight:600}.ctPos.no{color:var(--muted);font-weight:500}
+.cliAdd{border:1.5px dashed #b9c2bd;align-items:center;justify-content:center;gap:8px;min-height:180px;background:#fafbfa;color:#167f45}
+.cliAdd .ctPlus{width:44px;height:44px;border-radius:50%;background:#eaf6ef;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600}
+.cliAdd b{font-size:15px}
+@media(min-width:980px){#cliList.cliGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
 </style>
 </head>
 <body>
@@ -932,7 +954,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · nuova grafica 6: tolto riquadro codice</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · clienti a riquadri</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2058,10 +2080,18 @@ function weekCount(nm){const[a,b]=weekRange();let done=0,todo=0;contents().forEa
 function wkEl(nm,p){const w=weekCount(nm),wk=document.createElement("span");wk.className="wk";wk.innerHTML='<span class="t">Questa settimana</span><span class="ok"></span><span class="todo"></span>';const W=wkOf(p),ok=wk.querySelector(".ok"),td=wk.querySelector(".todo");
   if(W){ok.textContent="✓ "+w.done+" di "+W+" fatti";const miss=W-w.done;if(miss<=0){td.remove();wk.classList.add("full");ok.textContent="✓ Fatti tutti ("+w.done+" di "+W+")"}else{td.textContent=miss===1?"ne manca 1":"ne mancano "+miss;const wd=(new Date(today()+"T12:00").getDay()+6)%7;if(w.done<W*(wd+1)/7-.5)wk.classList.add("late")}}
   else{ok.textContent="✓ "+w.done+(w.done===1?" fatto":" fatti");td.textContent=w.todo+" da fare"}return wk}
-function renderClients(){const L=$("cliList");L.innerHTML="";const P=cliProfiles(),names=clients();
+function renderClients(){const L=$("cliList");L.innerHTML="";L.classList.add("cliGrid");const P=cliProfiles(),names=clients();
   if(!names.length)L.innerHTML='<div class="empty">Ancora nessun cliente. Aggiungine uno qui sotto.</div>';
-  names.forEach(nm=>{const p=P[nm]||{};const c=document.createElement("article");c.className="card cliCard";c.innerHTML='<div><b></b><small></small></div><span class="pill"></span>';c.querySelector("b").textContent=nm;
-    c.querySelector("small").textContent=p.niche||"Nicchia non ancora indicata";c.querySelector("div").append(wkEl(nm,p));{const k=newOf(nm);if(k){const ib=document.createElement("span");ib.className="inbNew";ib.textContent="📥 "+k+(k>1?" nuovi materiali":" nuovo materiale");c.querySelector("div").append(ib)}}const pl=c.querySelector(".pill");pl.textContent=p.pos?"✓ Posizionamento":"Da creare";if(!p.pos)pl.className="pill st-idea";c.onclick=()=>editClient(nm);L.append(c)})}
+  names.forEach(nm=>{const p=P[nm]||{};const[cb,cf]=cliCol(nm);const c=document.createElement("button");c.type="button";c.className="cliTile";c.style.setProperty("--cb",cb);c.style.setProperty("--cf",cf);
+    c.innerHTML='<span class="ctTop"><span class="ctIni"></span><span class="ctNew" hidden></span></span><span class="ctBody"><b></b><small></small><span class="ctWk"><span class="ctBar"><i></i></span><span class="ctWt"></span></span><span class="ctPos"></span></span>';
+    c.querySelector(".ctIni").textContent=(nm.trim()[0]||"?").toUpperCase();c.querySelector("b").textContent=nm;c.querySelector("small").textContent=p.niche||"Di cosa si occupa: da scrivere";
+    const w=weekCount(nm),W=wkOf(p),bar=c.querySelector(".ctBar i"),wt=c.querySelector(".ctWt");
+    if(W){const f=Math.min(1,w.done/W);bar.style.width=Math.round(f*100)+"%";wt.textContent=w.done>=W?"Settimana fatta ("+w.done+" di "+W+")":w.done+" di "+W+" fatti questa settimana";if(w.done>=W)c.classList.add("wkFull");else{const wd=(new Date(today()+"T12:00").getDay()+6)%7;if(w.done<W*(wd+1)/7-.5)c.classList.add("wkLate")}}
+    else{c.querySelector(".ctBar").remove();wt.textContent=w.done+(w.done===1?" fatto":" fatti")+" · "+w.todo+" da fare questa settimana"}
+    const ps=c.querySelector(".ctPos");ps.textContent=p.pos?"✓ Posizionamento pronto":"Posizionamento da creare";if(!p.pos)ps.classList.add("no");
+    {const k=newOf(nm);if(k){const ib=c.querySelector(".ctNew");ib.hidden=false;ib.textContent=k+(k>1?" nuovi materiali":" nuovo materiale")}}
+    c.setAttribute("aria-label","Apri "+nm);c.onclick=()=>editClient(nm);L.append(c)});
+  const add=document.createElement("button");add.type="button";add.className="cliTile cliAdd";add.innerHTML='<span class="ctPlus">+</span><b>Nuovo cliente</b>';add.onclick=()=>$("cliNew").click();L.append(add)}
 function editClient(nm,pane){cliCur=nm||null;const p=(nm&&cliProfiles()[nm])||{};setTimeout(renderCliLinks,0);setTimeout(renderInbox,0);$("cliEdit").hidden=false;$("cliHome").hidden=true;$("cliEdit").classList.toggle("isNew",!nm);renderIdeas(p);$("cName").value=nm||"";$("cNiche").value=p.niche||"";$("cWk").value=p.wk||"";$("cReq").value=p.req||"";$("cCall").value=p.call||"";$("cCallStat").textContent="";$("cServ").value=p.serv||"";$("cFocus").value=p.focus||"";$("cDiary").value="";$("cDiaryStat").textContent="";cVid=new Set(p.vid||[]);renderVid();cComp=(p.comp||[]).map(c=>({...c}));renderComp();cTop=(p.top||[]).map(c=>({...c}));renderTop();stImgs=[];renderSt();$("stStat").textContent="";try{sgReset()}catch{}$("cTarget").value=p.target||"";$("cOffer").value=p.offer||"";$("cZone").value=p.zone||"";$("cAvoid").value=p.avoid||"";$("cPos").value=p.pos||"";$("cDr").value=p.dritte||(p.fissi||[]).map(f=>`${f.cosa} (${f.n} volte al mese)`).join("\n");$("cliMore").open=false;$("cReqWrap").style.display=p.req?"contents":"none";if(!p.serv&&p.offer)$("cServ").value=p.offer;cDays=new Set(p.days||[]);renderDays();$("cStat").textContent="";$("cDel").hidden=!nm;$("posMore").open=false;renderMetodo(p);setCPane(nm?(pane||"crea"):"scheda");refreshCrea();scrollTo(0,0);if(!nm)$("cName").focus()}
 function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cTabs").hidden=!cliCur}
 $("cTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.p==="crea")refreshCrea();setCPane(b.dataset.p)});
@@ -3498,8 +3528,8 @@ try{const C=$("composer");C.querySelector(".lblRow").append($("dkUp"));$("dkUp")
 $("dkMic").onclick=()=>$("mic").click();$("dkUp").onclick=()=>$("uploadBtn").click();
 matchMedia("(min-width:980px)").addEventListener?.("change",()=>{try{renderList()}catch(e){}});
 let sideAll=false;let sideTab=(()=>{try{return localStorage.getItem("dx1_sideTab")||"rem"}catch{return "rem"}})();
-const CLI_PAL=[["#f6e4d2","#7a4a1c"],["#dce8f7","#1f4f8a"],["#f5ecc8","#6b5300"],["#eadcf3","#5b2d7a"],["#d9efe6","#1d6048"],["#f8dcdc","#8a2a2a"],["#e2e6f9","#33408f"],["#efe3d6","#5e4630"]];
-function cliCol(nm){let h=0;for(const c of String(nm))h=(h*31+c.charCodeAt(0))>>>0;return CLI_PAL[h%CLI_PAL.length]}
+const CLI_PAL=[["#f6e4d2","#7a4a1c"],["#dce8f7","#1f4f8a"],["#f5ecc8","#6b5300"],["#dcefee","#1f5e5b"],["#d9efe6","#1d6048"],["#f8dcdc","#8a2a2a"],["#e2e6f9","#33408f"],["#efe3d6","#5e4630"]];
+function cliCol(nm){try{const L=clients();const i=L.indexOf(nm);if(i>=0)return CLI_PAL[i%CLI_PAL.length]}catch(e){}let h=0;for(const c of String(nm))h=(h*31+c.charCodeAt(0))>>>0;return CLI_PAL[h%CLI_PAL.length]}
 function cliIni(nm){const s=document.createElement("span");s.className="cIni";const[b,f]=cliCol(nm);s.style.background=b;s.style.color=f;s.textContent=(String(nm).trim()[0]||"?").toUpperCase();s.setAttribute("aria-hidden","true");return s}
 const FT_SVG={reel:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="#bfe3cd" stroke="#167f45" stroke-width="1.5"/><path d="M10.5 9.5v5l4-2.5z" fill="#167f45"/></svg>',
 car:'<svg viewBox="0 0 24 24"><rect x="8" y="4" width="13" height="13" rx="2.5" fill="#dff1e6" stroke="#167f45" stroke-width="1.3"/><rect x="3" y="7.5" width="13" height="13" rx="2.5" fill="#bfe3cd" stroke="#167f45" stroke-width="1.5"/></svg>',
