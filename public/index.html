@@ -528,10 +528,12 @@ body:not(.solo) .soloOnly{display:none!important}
   #v-home{display:grid;grid-template-columns:minmax(360px,420px) minmax(0,1fr);gap:36px;align-items:start}
   .homeLeft{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
   .homeRight .list{display:flex;flex-direction:column;gap:8px}
-  .homeRight .list .note{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) auto;grid-template-areas:"h p m" "pl pl pr";align-items:center;gap:6px 18px;padding:12px 16px;border-radius:14px}
-  .homeRight .list .note h3{grid-area:h;margin:0;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .homeRight .list .note{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 150px;grid-template-areas:"h p m" "pl pl pr";align-items:center;gap:6px 18px;padding:12px 16px;border-radius:14px}
+  .homeRight .list .note h3,.homeRight .list .note.hasTick h3{grid-area:h;display:block;margin:0;font-size:16px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+  .homeRight .list .note .tick{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-5px;display:inline-flex}
+  .homeRight .list .note[data-type="contenuto"] h3{padding-left:32px;position:relative}.homeRight .list .note[data-type="contenuto"] h3::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:3px;background:var(--t-contenuto);transform:rotate(45deg)}
   .homeRight .list .note p{grid-area:p;margin:0;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset}
-  .homeRight .list .note .meta{grid-area:m;justify-self:end;white-space:nowrap}.homeRight .list .note .meta .cat{display:none}
+  .homeRight .list .note .meta{grid-area:m;justify-self:end;white-space:nowrap;overflow:hidden;max-width:150px}.homeRight .list .note .meta .cat{display:none}
   .homeRight .list .note .pills{grid-area:pl}.homeRight .list .note .pills:empty{display:none}
   .homeRight .list .note .prog{grid-area:pr;justify-self:end;white-space:nowrap}
   .homeRight .empty{grid-column:1/-1}
@@ -788,7 +790,7 @@ body:not(.solo) .soloOnly{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · lista su computer</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · lista allineata</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2543,7 +2545,7 @@ const ICONS_SPARK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 
 /* Cartelle, ricerca, lista */
 function renderTabs(){const T=$("tabs");T.innerHTML="";
-  const opts=[["tutte","Tutte",""],["contenuto","Contenuti",TYPES.contenuto.color],["nota","Note e link",TYPES.nota.color]];
+  const opts=[["tutte","Tutte",""],["contenuto","Contenuti",TYPES.contenuto.color],["nota","Note",TYPES.nota.color],["link","Link",TYPES.link.color]];
   if(!opts.some(o=>o[0]===tfilter))tfilter="tutte";
   opts.forEach(([v,t,c])=>{const b=document.createElement("button");b.setAttribute("aria-pressed",!showArch&&v===tfilter);if(c){const d=document.createElement("span");d.className="dot";d.style.background=c;b.append(d)}b.append(t);b.onclick=()=>{tfilter=v;showArch=false;renderTabs();renderList()};T.append(b)});
 
@@ -2610,7 +2612,7 @@ function noteCard(n,el){
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
 function renderList(){const cOnly=tfilter==="contenuto";try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
-  const base=visNotes().filter(n=>(tfilter==="tutte"||typeOf(n)===tfilter||(tfilter==="nota"&&typeOf(n)==="link"))&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
+  const base=visNotes().filter(n=>(tfilter==="tutte"||typeOf(n)===tfilter)&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
   if(showArch&&!query){const h=document.createElement("div");h.className="archHead";h.textContent="✓ Note fatte";L.append(h)}
