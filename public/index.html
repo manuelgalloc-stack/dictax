@@ -719,7 +719,7 @@ body.recOn #composer #dkMic{display:none}
 .cfSel{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 15px Figtree,sans-serif;color:var(--fg);padding:0 12px;margin:2px 0 6px}
 .cfChip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px Figtree,sans-serif;color:var(--fg);cursor:pointer;white-space:nowrap}
 .cfChip .cIni{width:18px;height:18px;font-size:10px}.cfChip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
-.rowCliM{height:28px;max-width:150px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--fg);padding:0 6px;margin-right:6px}
+.rowCliM{height:28px;max-width:150px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--fg);padding:0 6px;margin-right:6px;flex-shrink:0}
 .sbRow .rowCli{flex:none;max-width:140px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--muted);padding:0 8px;align-self:center}
 /* Casella di scrittura senza bordo verde interno e senza barra di scorrimento (8 dic) */
 #composer>#transcript,#composer>#transcript:focus,#composer>#transcript:focus-visible{outline:none!important;box-shadow:none!important;border:0!important;scrollbar-width:none}
@@ -802,6 +802,12 @@ body.recOn #composer #dkMic{display:none}
   body.dnav .homeRight .filters>select{flex:none!important;width:auto!important}
   body.dnav .homeRight .filters>#search{flex:1!important;width:auto!important;max-width:320px}
 }
+/* Tag e Personale/Lavoro nelle liste (8 dic) */
+.rTag{display:inline-block;border:0;background:var(--accent-soft,#eaf6ef);color:var(--accent-strong,#167f45);font:600 12px/1.2 Figtree,sans-serif;padding:3px 8px;border-radius:999px;margin:0 4px 2px 0;cursor:pointer;white-space:nowrap}
+.rSub .rTag{margin-left:6px;font-size:11px;padding:2px 7px}
+#list .note .rSub:has(.rTag){flex-wrap:wrap;row-gap:4px;overflow:visible}
+#list .note .rSub .rowCliM{max-width:130px}
+@media(min-width:980px){.homeRight .list .note .rFmt.rTags{display:flex;flex-wrap:wrap;align-items:center;gap:2px;overflow:hidden}}
 </style>
 </head>
 <body>
@@ -1063,7 +1069,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · casella di scrittura pulita</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · tag e Personale/Lavoro nelle note</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2839,8 +2845,8 @@ function renderTabs(){const T=$("tabs");T.innerHTML="";
   if(!opts.some(o=>o[0]===tfilter))tfilter="tutte";
   opts.forEach(([v,t,c])=>{const b=document.createElement("button");b.setAttribute("aria-pressed",!showArch&&v===tfilter);if(c){const d=document.createElement("span");d.className="dot";d.style.background=c;b.append(d)}b.append(t);b.onclick=()=>{tfilter=v;showArch=false;renderTabs();renderList()};T.append(b)});
 
-  const cl=clients(),S=$("clientFilter");S.innerHTML="";[["","Tutti i clienti"],["__pers","🙋 Personali (senza cliente)"],...cl.map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});
-  if(cfilter!=="__pers"&&!cl.includes(cfilter))cfilter="";S.value=cfilter;S.hidden=!cl.length;
+  const cl=clients(),S=$("clientFilter");S.innerHTML="";[["","Tutti i clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...cl.map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});
+  if(!noCli(cfilter)&&!cl.includes(cfilter))cfilter="";S.value=cfilter;S.hidden=!cl.length;
   const D=$("clientList");D.innerHTML="";cl.forEach(c=>{const o=document.createElement("option");o.value=c;D.append(o)})}
 $("clientFilter").onchange=e=>{cfilter=e.target.value;renderList()};
 /* Ordine per data di inserimento + filtro per periodo */
@@ -2903,12 +2909,12 @@ function noteCard(n,el){
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
 function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(X)X.remove();if(!isDesk()&&(tfilter==="nota"||tfilter==="link")&&clientsOn()&&clients().length){X=cliPickRow(cfilter,v=>{cfilter=v;const F=$("clientFilter");if(F)F.value=v;renderList()});X.id="ntCli";$("list").before(X)}}catch(e){console.warn(e)}try{renderBand()}catch(e){console.warn(e)}try{if(cfilter||(dfilter&&dfilter!=="")||query||gfilter){document.body.classList.add("fltOn");$("fltTog").setAttribute("aria-expanded",true)}}catch(e){}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
-  const tfR=tfilter,base=visNotes().filter(n=>(tfR==="tutte"||typeOf(n)===tfR)&&(!cfilter||(cfilter==="__pers"?!n.client:n.client===cfilter))&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
+  const tfR=tfilter,base=visNotes().filter(n=>(tfR==="tutte"||typeOf(n)===tfR)&&cliMatch(n,cfilter)&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
   if(showArch&&!query){const h=document.createElement("div");h.className="archHead";h.textContent="✓ Note fatte";L.append(h)}
   if(!ns.length){if(toW.length){archBtn();return}L.insertAdjacentHTML("beforeend",`<div class="empty">${query?"Nessuna nota trovata.":dfilter&&dfilter!=="old"?"Nessuna nota in questo periodo.":showArch?"Nessuna nota fatta.":"Nessuna nota qui. Tocca il microfono per crearne una."}</div>`);archBtn();return}
-  if(isDesk())L.insertAdjacentHTML("beforeend",tfR==="contenuto"?'<div class="rHead"><span>Titolo</span><span>Cliente</span><span>Formato</span><span>Stato</span><span>Uscita</span></div>':'<div class="rHead"><span>Titolo</span><span>Cliente</span><span>Tipo</span><span>Stato</span><span>Data</span></div>');
+  if(isDesk())L.insertAdjacentHTML("beforeend",tfR==="contenuto"?'<div class="rHead"><span>Titolo</span><span>Cliente</span><span>Formato</span><span>Stato</span><span>Uscita</span></div>':'<div class="rHead"><span>Titolo</span><span>Cliente</span><span>Tag</span><span>Stato</span><span>Data</span></div>');
   ns.forEach(n=>{const w=document.createElement("div");w.className="swipeWrap";const del=document.createElement("button");del.className="swipeDel";del.innerHTML="🗑<span>Elimina</span>";del.setAttribute("aria-label","Elimina "+n.title);
     const b=document.createElement("button");b.className="note"+(isDone(n)?" doneC":"");noteCard(n,b);b.onclick=e=>{if(w.classList.contains("open")){e.preventDefault();closeSwipes();return}openNote(n)};
     del.onclick=()=>{deleteNote(n);renderList()};w.append(del,b);swipeable(w,b,n);L.append(w)});archBtn()}
@@ -3659,7 +3665,7 @@ nota:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4742" stroke-width="1.7" s
 link:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4742" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'};
 function ftKind(n){const t=typeOf(n);if(t==="link")return"link";if(t!=="contenuto")return"nota";if(n.memo)return"memo";if(n.stw||n.out?.storie&&Object.keys(n.out).length===1)return"st";const f=(fmtOfN(n)||"")+" "+(n.tags||[]).join(" ");return/reel|tiktok|video/i.test(f)?"reel":/carosel|caso/i.test(f)?"car":/stori/i.test(f)?"st":"post"}
 function ftThumb(n){const k=ftKind(n),s=document.createElement("span");s.className="fThumb "+(k==="nota"||k==="link"||k==="memo"?"grey":"");s.innerHTML=FT_SVG[k];s.setAttribute("aria-hidden","true");return s}
-function renderBand(){const B=$("oggiBand");if(!B)return;const td=today(),cl=cfilter&&cfilter!=="__pers"?cfilter:null;
+function renderBand(){const B=$("oggiBand");if(!B)return;const td=today(),cl=cfilter&&!noCli(cfilter)?cfilter:null;
   const C=contents().filter(n=>!n.stw&&!n.memo&&!n.ex&&(!cl||n.client===cl));
   const due=C.filter(n=>n.pub===td&&!isPub(n));const next=C.filter(n=>n.pub&&n.pub>td&&!isFatto(n)).sort((a,b)=>a.pub<b.pub?-1:1);
   const it=due[0]||next[0]||null;
@@ -3679,14 +3685,16 @@ function rowBits(n,el){const t=typeOf(n),td=today(),mk=(c,x)=>{const e=document.
   if(t==="contenuto"){const stt=stOf(n);late=!!(n.pub&&n.pub<td&&!isFatto(n)&&!n.memo);sub.append(document.createTextNode(n.pub?dl(n.pub):fmtDate(n.at)));
     const st=mk("rSt");const d=document.createElement("i");d.className="dot";d.style.background=late?"#c2362b":({plan:"#9aa39e",idea:"#9aa39e",gir:"#e0a100",lavoro:"#e0a100",fatto:"#1e9a55",pubblicato:"#2f6fdb",memo:"#c4cac7"}[stt]||"#9aa39e");st.append(d,document.createTextNode(late?"In ritardo":(ST[stt]||"").replace(/^[^A-Za-zÀ-ú]+/,"")));
     mk("rFmt",fmtOfN(n)||"—")}
-  else{let x=t==="link"?(()=>{try{return new URL(n.out?.link||n.tr).hostname.replace(/^www\./,"")}catch{return"Link"}})():"Nota · "+fmtDate(n.at);if(hasTodo(n)){const ts=ensureTasks(n);if(ts.length)x+=" · ☐ "+ts.filter(y=>y.done).length+"/"+ts.length}sub.append(document.createTextNode(x));mk("rSt");mk("rFmt",t==="link"?"Link":"Nota")}
+  else{let x=t==="link"?(()=>{try{return new URL(n.out?.link||n.tr).hostname.replace(/^www\./,"")}catch{return"Link"}})():"Nota · "+fmtDate(n.at);if(hasTodo(n)){const ts=ensureTasks(n);if(ts.length)x+=" · ☐ "+ts.filter(y=>y.done).length+"/"+ts.length}sub.append(document.createTextNode(x));mk("rSt");const tg=mk("rFmt");tg.classList.add("rTags");const TT=(n.tags||[]).slice(0,isDesk()?3:2);if(!TT.length)tg.textContent="—";TT.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="rTag";b.textContent="#"+faseLbl(k);["pointerdown","mousedown","touchstart"].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));b.onclick=e=>{e.stopPropagation();setTag(k)};(isDesk()?tg:sub).append(b)})}
   if(n.rem&&!n.rem.done)sub.append(document.createTextNode(" · 🔔 "+remLbl(n.rem.at)));
   const c=mk("rCli");if(t!=="contenuto"&&isDesk()&&clientsOn()&&clients().length){const S=cliSel(n,()=>renderList());["pointerdown","mousedown","touchstart"].forEach(ev=>S.addEventListener(ev,e=>e.stopPropagation()));c.append(S)}else if(n.client){c.append(cliIni(n.client));c.append(document.createTextNode(n.client))}else c.textContent="—";
   const dd=mk("rDate",n.pub?dl(n.pub):fmtDate(n.at));if(late)dd.classList.add("late")}
 function cliPickRow(cur,onPick){const S=document.createElement("select");S.className="cfSel cliOpt";S.setAttribute("aria-label","Filtra per cliente");
-  [["","👥 Tutti i clienti"],["__pers","🙋 Personali (senza cliente)"],...clients().map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});S.value=cur||"";S.onchange=()=>onPick(S.value);return S}
-function cliSel(n,after){const S=document.createElement("select");S.className="rowCli cliOpt";S.setAttribute("aria-label","Cliente");S.innerHTML='<option value="">👤 Nessun cliente</option>';clients().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;S.append(o)});S.value=n.client||"";
-  S.onclick=e=>e.stopPropagation();S.onchange=()=>{n.client=S.value;n.up=Date.now();saveNote(n);after&&after()};return S}
+  [["","👥 Tutti i clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...clients().map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});S.value=cur||"";S.onchange=()=>onPick(S.value);return S}
+function cliSel(n,after){const S=document.createElement("select");S.className="rowCli cliOpt";S.setAttribute("aria-label","Cliente");S.innerHTML='<option value="">🙋 Personale</option><option value="__lav">💼 Lavoro</option>';clients().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;S.append(o)});S.value=n.client||(n.area==="lavoro"?"__lav":"");
+  S.onclick=e=>e.stopPropagation();S.onchange=()=>{const v=S.value;if(v==="__lav"){n.client="";n.area="lavoro"}else{n.client=v;delete n.area}n.up=Date.now();saveNote(n);after&&after()};return S}
+function cliMatch(n,cf){return !cf||(cf==="__pers"?!n.client&&n.area!=="lavoro":cf==="__lav"?!n.client&&n.area==="lavoro":n.client===cf)}
+function noCli(v){return v==="__pers"||v==="__lav"}
 var sideCli=raw.get("sideCli","");
 function renderSide(){const B=$("sideBox");if(!B)return;{const l=document.querySelector('label[for="transcript"]');if(l)l.textContent="Scrivi, incolla o detta"}
   {B.hidden=true;const o=$("oggiBox");if(o&&o.parentNode===B)$("remBox").after(o);return}
@@ -3696,7 +3704,7 @@ function renderSide(){const B=$("sideBox");if(!B)return;{const l=document.queryS
   const rems=visNotes().filter(n=>n.rem&&!n.rem.done&&new Date(n.rem.at)<=d7).sort((a,b)=>a.rem.at.localeCompare(b.rem.at));
   const lim=isoD(d7),tasks=[];visNotes().forEach(n=>(Array.isArray(n.tasks)?n.tasks:[]).forEach((x,i)=>{if(!x.done&&x.due&&x.due<=lim)tasks.push({n,x,i})}));tasks.sort((a,b)=>a.x.due.localeCompare(b.x.due));
   const nR=rems.length+tasks.length,nC=oOn?o.querySelectorAll(".rbRow").length:0;
-  if(sideCli&&sideCli!=="__pers"&&!clients().includes(sideCli))sideCli="";const sideOk=n=>!n.arch&&!n.ex&&(!sideCli||(sideCli==="__pers"?!n.client:n.client===sideCli))&&(!query||haystack(n).includes(query)),sNotes=visNotes().filter(n=>typeOf(n)==="nota"&&sideOk(n)),sLinks=visNotes().filter(n=>typeOf(n)==="link"&&sideOk(n));
+  if(sideCli&&!noCli(sideCli)&&!clients().includes(sideCli))sideCli="";const sideOk=n=>!n.arch&&!n.ex&&cliMatch(n,sideCli)&&(!query||haystack(n).includes(query)),sNotes=visNotes().filter(n=>typeOf(n)==="nota"&&sideOk(n)),sLinks=visNotes().filter(n=>typeOf(n)==="link"&&sideOk(n));
   B.innerHTML='<div class="sbTabs three"><button type="button" data-t="rem"></button><button type="button" data-t="note"></button><button type="button" data-t="link"></button></div>';
   {const[a,b,c]=B.querySelectorAll(".sbTabs button");a.textContent="🔔 Promemoria"+(nR?" ("+nR+")":"");b.textContent="📝 Note"+(sNotes.length?" ("+sNotes.length+")":"");c.textContent="🔗 Link"+(sLinks.length?" ("+sLinks.length+")":"");
     B.querySelectorAll(".sbTabs button").forEach(x=>{x.setAttribute("aria-pressed",x.dataset.t===sideTab);x.onclick=()=>{sideTab=x.dataset.t;try{localStorage.setItem("dx1_sideTab",sideTab)}catch{}renderSide()}})}
@@ -3749,12 +3757,12 @@ function renderDv(){const H=$("dvHead"),X=$("dvBox");if(!H||!X)return;const desk
   else if(dview==="rem"){const G=dvItems(null,true);G.next=[...G.next,...G.later];G.later=[];h.textContent="Promemoria";p.textContent="Promemoria delle note e cose da fare con una data";
     if(!dvGroups(X,G,{next:"Prossimi"}))X.innerHTML='<div class="dvEmpty"><b>Nessun promemoria.</b><span>Apri una nota e tocca 🔔 Promemoria, oppure crea la lista delle cose da fare con le date.</span></div>'}
   else{const cl=cfilter,nL=$("list").querySelectorAll(".note").length;
-    if(showArch){h.textContent="✓ Fatte"}else if(cl&&cl!=="__pers"){h.textContent="";h.append(cliIni(cl),cl);h.className="dvCliH"}else if(cl==="__pers")h.textContent="Personali";else h.textContent={contenuto:"Contenuti",nota:"Note",link:"Link"}[tfilter]||"Tutto";
+    if(showArch){h.textContent="✓ Fatte"}else if(cl&&!noCli(cl)){h.textContent="";h.append(cliIni(cl),cl);h.className="dvCliH"}else if(cl==="__pers")h.textContent="Personale";else if(cl==="__lav")h.textContent="Lavoro";else h.textContent={contenuto:"Contenuti",nota:"Note",link:"Link"}[tfilter]||"Tutto";
     p.textContent=query?"Risultati della ricerca":nL+" "+(tfilter==="contenuto"?"contenuti":tfilter==="nota"?(nL===1?"nota":"note"):tfilter==="link"?"link":"tra contenuti, note e link");
-    if(cl&&cl!=="__pers"&&!showArch){const b=document.createElement("button");b.type="button";b.className="btn ghost sm dvOpenCli";b.textContent="Apri la scheda del cliente →";b.onclick=()=>{show("voice");editClient(cl);renderNav()};H.append(b)}}
+    if(cl&&!noCli(cl)&&!showArch){const b=document.createElement("button");b.type="button";b.className="btn ghost sm dvOpenCli";b.textContent="Apri la scheda del cliente →";b.onclick=()=>{show("voice");editClient(cl);renderNav()};H.append(b)}}
   renderNav()}
 function navKey(){const v=["home","detail","merge","ask","voice","conti","account","cal"].find(x=>{const e=$("v-"+x);return e&&!e.hidden});
-  if(v==="home"){if(dview!=="list")return dview;if(cfilter&&cfilter!=="__pers")return"cli:"+cfilter;return{contenuto:"cont",nota:"note",link:"link"}[tfilter]||"cerca"}
+  if(v==="home"){if(dview!=="list")return dview;if(cfilter&&!noCli(cfilter))return"cli:"+cfilter;return{contenuto:"cont",nota:"note",link:"link"}[tfilter]||"cerca"}
   if(v==="voice")return isSolo()?"brand":cliCur&&!$("cliEdit").hidden?"cli:"+cliCur:"cliAll";return v||""}
 function renderNav(){const M=$("snMain");if(!M||!isDesk())return;const k=navKey(),act=x=>x===k;
   const vis=visNotes().filter(n=>!n.arch&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n)));
@@ -3988,7 +3996,7 @@ function applyGuess(){const g=guessFromTr($("transcript").value),bits=[];
   if(g.plat)bits.unshift(PLATFORMS[plat].n);
   const H=$("guessHint");H.hidden=!bits.length;H.textContent=bits.length?"✨ Ho capito dal vocale: "+bits.join(" · ")+". Puoi cambiare qui sotto.":""}
 function openSheet(){const tr=$("transcript").value.trim();if(isUrl(tr)){openLink(tr);return}
-  $("sheetPreview").textContent=tr?"“"+(tr.length>160?tr.slice(0,160)+"…":tr)+"”":"";$("sheetPreview").hidden=!tr;$("tContenuto").hidden=mode!=="creator";showTypeStep();$("sClient").value=planCli||preCli||(cfilter==="__pers"?"":cfilter)||(clientsOn()?guessFromTr(tr).cl||"":"");preCli=null;$("sClient").dataset.new="";cliChips($("sClient"),()=>{});renderChips();$("sheet").hidden=false}
+  $("sheetPreview").textContent=tr?"“"+(tr.length>160?tr.slice(0,160)+"…":tr)+"”":"";$("sheetPreview").hidden=!tr;$("tContenuto").hidden=mode!=="creator";showTypeStep();$("sClient").value=planCli||preCli||(noCli(cfilter)?"":cfilter)||(clientsOn()?guessFromTr(tr).cl||"":"");preCli=null;$("sClient").dataset.new="";cliChips($("sClient"),()=>{});renderChips();$("sheet").hidden=false}
 function closeSheet(){$("sheet").hidden=true}
 $("sheetCancel").onclick=closeSheet;
 $("sheet").onclick=e=>{if(e.target===$("sheet"))closeSheet()};
