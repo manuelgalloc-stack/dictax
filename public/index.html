@@ -721,6 +721,10 @@ body.recOn #composer #dkMic{display:none}
 .cfChip .cIni{width:18px;height:18px;font-size:10px}.cfChip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
 .rowCliM{height:28px;max-width:150px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--fg);padding:0 6px;margin-right:6px}
 .sbRow .rowCli{flex:none;max-width:140px;height:30px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px Figtree,sans-serif;color:var(--muted);padding:0 8px;align-self:center}
+/* Casella di scrittura senza bordo verde interno e senza barra di scorrimento (8 dic) */
+#composer>#transcript,#composer>#transcript:focus,#composer>#transcript:focus-visible{outline:none!important;box-shadow:none!important;border:0!important;scrollbar-width:none}
+#composer>#transcript::-webkit-scrollbar{display:none}
+#composer:focus-within{border-color:var(--accent)!important}
 /* Menu laterale su computer (8 dic) */
 #sideNav,.dvHead,#snShow{display:none}
 @media(min-width:980px){
@@ -1059,7 +1063,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · menu che si nasconde e tasti rapidi</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 8 dic · casella di scrittura pulita</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
