@@ -126,6 +126,9 @@ Voice-to-text web app (PWA) in Italian. The owner (non-technical) asks for chang
 - **C · one "📅 Da fare: oggi e prossimi 7 giorni" box** on the home under Contenuti (`#oggiBox`, `renderOggi(on,cl)`, replaces the home "Già pronti", "Storie di oggi" and "Da scrivere" boxes; follows the client filter): summary line, then 📱 Storie di oggi, ✍️ Da scrivere, 🎥 Da girare, ✎ Da rifinire, 📣 Da pubblicare (items dated up to 7 days ahead or late; Da girare/Da pubblicare also without a date), max 4 per group + "+ altri N nel calendario". The calendar keeps its folded "Già pronti".
 - **"⚡ Prepara tutta la settimana" only for Creator singolo** (`isSolo()`): in agency mode `#autoBox` shows only "📱 Storie di questa settimana: preparale (N clienti)" (`autoWeek(true)` = stories only) when some client lacks the week's story track; contents are added from the calendar day card (`#calAdd`, method suggestion).
 
+## Positionings reset (9 dic)
+- Owner asked to remove every client positioning (he will recreate them after the prompt rewrite). Server `main_clients` pos set to "" (backup `bak_clients_9dic_b`); one-time local migration `migNoPos` (flag `dx1_migNoPos9`) empties `pos` on every device, because the pull merge never replaces a positioning with an empty one.
+
 ## Home without "Da fare" list (8 dic, owner: "i contenuti da fare in lista in home sono confusi… si crea una fila enorme")
 - `#oggiBox` is no longer shown anywhere on the home (`renderOggi(false&&…)` in `renderList`), and the desktop side box has no "📅 Contenuti da fare" tab (`cr=false` in `renderSide`: only 🔔 Promemoria). The calendar is the place for contents to do. Code kept.
 

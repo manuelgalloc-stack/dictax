@@ -1121,7 +1121,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · posizionamento come lente</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · posizionamenti azzerati</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -4207,6 +4207,7 @@ function splitMixed(){const ns=store.get("notes",[]);let ch=false;const add=[],R
     n.tags=(n.tags||[]).filter(t=>t!=="Reel"&&t!==vlab);n.up=now;if(!ns.some(x=>x.id===r.id))add.push(r);ch=true});
   if(ch){store.set("notes",[...ns,...add]);return true}return false}
 try{splitMixed()}catch{}
+(function migNoPos(){if(raw.get("migNoPos9",false))return;const cs=store.get("clients",{})||{};let ch=false;for(const k in cs){if(cs[k]&&cs[k].pos){cs[k].pos="";cs[k].up=Date.now();ch=true}}if(ch)store.set("clients",cs);raw.set("migNoPos9",true)})();
 (function migLav(){if(raw.get("migLav",false))return;const ns=store.get("notes",[]);let ch=false;ns.forEach(n=>{if(n.type==="contenuto"&&!n.st&&n.out&&Object.keys(n.out).length){n.st="lavoro";n.up=Date.now();ch=true}});if(ch)store.set("notes",ns);raw.set("migLav",true)})();
 (function migWk(){if(raw.get("migWk",false))return;const P=store.get("clients",{});let ch=false;Object.values(P).forEach(p=>{if((p.n|0)>0&&!(p.wk|0)){p.wk=Math.max(1,Math.round(p.n/4.3));ch=true}});if(ch)store.set("clients",P);raw.set("migWk",true)})();
 (function migPub(){if(raw.get("migPub",false))return;const td=today();let ch=false;const ns=store.get("notes",[]);ns.forEach(n=>{if(n.st==="fatto"&&(n.res||(n.pub&&n.pub<td))){n.st="pubblicato";ch=true}});if(ch)store.set("notes",ns);raw.set("migPub",true)})();
