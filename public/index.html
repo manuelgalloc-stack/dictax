@@ -1021,7 +1021,7 @@ body.recOn #composer #dkMic{display:none}
         <button class="btn ghost" id="calOwnBtn" type="button">✍️ Ho un'idea mia: creala tu</button>
         <div id="calOwn" class="calIdeas ownBox" hidden><textarea id="calOwnT" rows="3" placeholder="Es. la cliente vuole una promo di Natale: pacchetto regalo massaggio + trattamento viso a 89 €, valido fino al 24 dicembre"></textarea>
           <span class="lbl">Formato</span><div class="chips" id="calOwnF"></div><div id="calOwnSlW" hidden><span class="lbl">Quante slide?</span><div class="chips" id="calOwnSl"></div></div><span class="lbl">Obiettivo</span><div class="chips" id="calOwnO"></div><p class="calSugg" id="calOwnHint" hidden style="font-size:14px"></p>
-          <div id="calOwnSeason" class="seasonRow" hidden></div><button class="btn" id="calOwnGo" type="button" style="background:var(--t-contenuto)">✨ Crea il contenuto</button></div>
+          <div id="calOwnSeason" class="seasonRow" hidden></div><button class="btn" id="calOwnGo" type="button" style="background:var(--t-contenuto)">✨ Crea il contenuto</button><button class="btn ghost" id="calOwnPlain" type="button" style="margin-top:8px;width:100%">✍️ Mettilo così com'è, senza Dictax</button><p class="help" style="margin:4px 0 0;font-size:13px">Per un contenuto tuo, già scritto o nato da una tua intuizione: lo metto in questo giorno con il tuo testo, senza riscriverlo e senza voto.</p></div>
         <button class="back" id="calPlan" type="button" style="align-self:center">✍️ Manuale: un promemoria per questo giorno</button>
         <div id="calMemo" class="calIdeas" hidden><textarea id="calMemoT" rows="2" placeholder="Es. video con Marco in negozio, da decidere"></textarea><button class="btn sm" id="calMemoGo" type="button">Salva promemoria</button></div>
         <p class="status" id="calAddStat" aria-live="polite" style="margin:0"></p>
@@ -1107,7 +1107,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · 5 storie per tutti i settori</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · contenuto tuo nel calendario</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2761,6 +2761,11 @@ $("calOwnGo").onclick=async()=>{const t=$("calOwnT").value.trim();if(!t){$("calO
   const n=planIdea(k,x,ds);n.tr=`Idea dell'autore${n.client?" per "+n.client:""} (obiettivo: ${ownO.toLowerCase()}): ${t}${ownF==="carosello"?`\nIl carosello deve avere esattamente ${ownSl} slide.`:""}${ownO==="Vendere"?"\nÈ un contenuto di vendita: offerta, prezzo e scadenza devono essere chiari, con un motivo per scrivere o prenotare adesso.":""}`;if(ownF==="carosello")n.carN=ownSl;saveNote(n);$("calOwnT").value="";$("calOwn").hidden=true;b.disabled=false;renderList();renderCal();
   openNote(n);setTimeout(()=>{const w=document.querySelector("#dOut .ideaCard .btn");if(w)w.click()},60)};
 /* Giorno del calendario: 4 schede grandi (Consigliato · Idee pronte · Idea mia · Promemoria) */
+$("calOwnPlain").onclick=()=>{const t=$("calOwnT").value.trim();if(!t){$("calOwnT").focus();return}const k=calAddK,ds=calDay;if(!ds)return;const f=ownF||"instagram";
+  const first=t.split(/\n/).find(l=>l.trim())||t,w=first.replace(/\s+/g," ").trim().split(" ");
+  const n={id:"n"+Date.now()+Math.random().toString(36).slice(2,6),at:Date.now(),type:"contenuto",client:packCli(k),plain:true,out:{[f]:t},tr:t,st:"lavoro",pub:ds,
+    title:w.slice(0,8).join(" ").slice(0,80)+(w.length>8?"…":""),tags:[fmtLabel(f),ownO?faseLbl(ownO):"","Mio"].filter(Boolean),idea:{formato:f,tema:"",fase:ownO||"",gancio:"",angolo:""}};
+  if(f==="carosello")n.carN=ownSl;saveNote(n);$("calOwnT").value="";$("calOwn").hidden=true;renderList();renderCal();openNote(n)};
 function calTab(t){seasonInto("calSeason");seasonInto("calOwnSeason");if($("calSeason").firstChild)$("calSeason").hidden=t!=="sugg";$("calAddTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("calSugg").hidden=$("calMake").hidden=t!=="sugg";
   $("calIdeas").hidden=true;if(t==="idee")$("calIdeaBtn").onclick();$("calOwn").hidden=true;if(t==="mia")$("calOwnBtn").onclick();$("calMemo").hidden=t!=="memo";if(t==="memo")$("calMemoT").focus();$("calAddStat").textContent=""}
 $("calAddTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>calTab(b.dataset.t));
@@ -3498,12 +3503,12 @@ let undoSt=null;const setSt=(s,undo)=>{if(!undo)undoSt={id:cur.id,st:cur.st||"id
 function renderNext(){const n=cur,B=$("nextStep"),btn=$("nextBtn");if(!n||!B)return;{const W=$("dWhy"),pp=typeOf(n)==="contenuto"?cliProfiles()[isSolo()?"__me":n.client]:null;W.hidden=!pp?.perche;W.textContent=pp?.perche?"🎯 "+pp.perche:""}applyCTabs(n);const isC=typeOf(n)==="contenuto";renderCom(n,isC);try{renderAppr(n)}catch(e){console.warn(e)}(isC?$("moreSlot2"):$("moreSlot")).append($("moreFmt"));
   if(isC&&n.memo){const g=guessFromTr((n.title||"")+" "+(n.out?.pulito||n.tr||"")),f=g.f==="post"?"instagram":(g.f||"reel"),alt=f==="reel"?"carosello":"reel",nm=x=>x==="instagram"?"Post":fmtLabel(x);
     btn.hidden=false;btn.disabled=false;btn.textContent="✨ Scrivilo come "+nm(f);btn.onclick=()=>memoToContent(n,f,btn);const U=$("nextUndo");U.hidden=false;U.textContent="oppure come "+nm(alt);U.onclick=()=>memoToContent(n,alt,btn);B.hidden=false;return}
-  if(!isC||!mainKey(n)||n.stw||n.memo){B.hidden=true;return}const st=n.st||"idea",k=mainKey(n),ok=n.check&&n.check.k===k&&(n.check.voto|0)>=8;let t="",fn=null;
+  if(!isC||!mainKey(n)||n.stw||n.memo){B.hidden=true;return}const st=n.st||"idea",k=mainKey(n),ok=n.plain&&!(n.check&&n.check.k===k)||n.check&&n.check.k===k&&(n.check.voto|0)>=8;let t="",fn=null;
   const allShot=(n.shots||[]).length&&n.shots.every(x=>x.done);if(allShot&&(st==="idea"||st==="lavoro")){t="✂️ Montato: è pronto";fn=()=>setSt("fatto")}else if(st==="idea"){t="✎ Mettilo in lavorazione";fn=()=>setSt("lavoro")}
   else if(st==="lavoro"){if(isShot(n)){t="✂️ Montato: è pronto";fn=()=>setSt("fatto")}else if(ok&&reelOf(n)){t="🎥 L'ho girato";fn=()=>setGir(n,true)}else if(ok){t="✓ È pronto da pubblicare";fn=()=>setSt("fatto")}else if(n.check&&n.check.k===k){t="✨ Voto "+(n.check.voto|0)+" su 10: miglioralo";fn=()=>{setCTab("testo");setTimeout(()=>{$("fixBoxF")?.classList.add("open");const f=document.querySelector("#fixSlot .fixBox textarea");f?.scrollIntoView({behavior:"smooth",block:"center"});f?.focus()},60)}}else{t="✅ Controlla il contenuto";fn=()=>{setCTab("stato");$("checkBtn").click();setTimeout(()=>$("checkBox").scrollIntoView({behavior:"smooth",block:"start"}),300)}}}
   else if(st==="fatto"){t="📣 L'ho pubblicato";fn=()=>setSt("pubblicato")}
   else if(st==="pubblicato"&&!n.res){t="📊 Com'è andato? Dimmelo";fn=()=>{setCTab("stato");setTimeout(()=>$("dRes").scrollIntoView({behavior:"smooth",block:"center"}),50)}}
-  const busy=voteBusy.has(n.id);if(!busy&&!(n.check&&n.check.k===k)&&!isPub(n)&&!autoVoted.has(n.id)){autoVoted.add(n.id);voteBusy.add(n.id);
+  const busy=voteBusy.has(n.id);if(!busy&&!(n.check&&n.check.k===k)&&!isPub(n)&&!autoVoted.has(n.id)&&!n.plain){autoVoted.add(n.id);voteBusy.add(n.id);
     runCheck(n).catch(()=>{}).finally(()=>{voteBusy.delete(n.id);if(cur&&cur.id===n.id){renderCTools();renderHead()}})}
   if(voteBusy.has(n.id)){t="⏳ Sto dando il voto…";fn=null;btn.disabled=true}else btn.disabled=false;
   const U=$("nextUndo");let ut="",uf=null;
