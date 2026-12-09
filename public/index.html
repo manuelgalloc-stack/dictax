@@ -854,6 +854,7 @@ body.recOn #composer #dkMic{display:none}
 #calWeekV .ideaTags{flex-wrap:wrap;gap:4px}#calWeekV .ideaTags *{font-size:11.5px}
 @media(max-width:979px){#calWeekV{grid-template-columns:repeat(7,62%);margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px}}
 #calWeekV .wkNo{align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;margin-top:-2px}#calWeekV .wkNo:hover{border-color:#d93a3a;color:#d93a3a}
+.lsRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}.lsRow span{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}.lsRow .chip{min-width:34px;padding:6px 8px}
 /* Tag e Personale/Lavoro nelle liste (8 dic) */
 .rTag{display:inline-block;border:0;background:var(--accent-soft,#eaf6ef);color:var(--accent-strong,#167f45);font:600 12px/1.2 Figtree,sans-serif;padding:3px 8px;border-radius:999px;margin:0 4px 2px 0;cursor:pointer;white-space:nowrap}
 .rSub .rTag{margin-left:6px;font-size:11px;padding:2px 7px}
@@ -1121,7 +1122,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · posizionamenti azzerati</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · motore nuovo V3</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1988,7 +1989,7 @@ async function fillWeek(k,btn,quiet){const sl=weekSlots(k).ds;if(!sl.length)retu
     const base=Date.now();let made=0;sl.forEach((ds,i)=>{const x=pool[i];if(!x)return;const f=IDEA_FMT(x.formato),isR=f==="reel";
       saveNote({id:"n"+(base+i),at:base+i,type:"contenuto",client:cl,out:{},st:"lavoro",pub:ds,title:String(x.titolo).slice(0,80),tema:x.tema||"",fun:!!x.fun&&isR,
         tr:`Idea di contenuto${x.tema?` del tema "${x.tema}"`:""}${cl?" per "+cl:""}${(x.obiettivo||x.fase)?" (obiettivo: "+faseLbl(x.obiettivo||x.fase).toLowerCase()+")":""}: ${x.titolo}.\nGancio da cui partire: ${x.gancio||""}\nAngolo: ${x.angolo||""}${isR&&x.video?"\nTipo di video: "+x.video:""}${rifTxt(x)}`,
-        tags:[x.tema,fmtLabel(f),faseLbl(x.obiettivo||x.fase||"")].filter(Boolean),idea:{formato:f,tema:x.tema||"",fase:x.obiettivo||x.fase||"",gancio:x.gancio||"",angolo:x.angolo||""}});x.fatta=true;made++});
+        tags:[x.tema,fmtLabel(f),faseLbl(x.obiettivo||x.fase||"")].filter(Boolean),idea:{formato:f,tema:x.tema||"",fase:x.obiettivo||x.fase||"",gancio:x.gancio||"",angolo:x.angolo||"",...(typeof x.loop==="boolean"&&isR?{loop:x.loop}:{})},...(f==="carosello"&&+x.slide?{carN:Math.max(2,Math.min(8,Math.round(+x.slide)))}:{})});x.fatta=true;made++});
     p.up=Date.now();P[k]=p;store.set("clients",P);if(quiet)return made;renderList();calDay="";renderCal();
     $("calSum").insertAdjacentHTML("beforebegin",'<p class="status weekDone" style="margin:0">✓ Ho messo '+made+(made===1?' idea':' idee')+' nei giorni da fare di '+nm.replace(/</g,"&lt;")+'. Aprine una e tocca "✨ Scrivilo".</p>')}
   catch(e){btn.disabled=false;btn.textContent=old;if(quiet)throw e;alert(errMsg(e))}}
@@ -1996,7 +1997,7 @@ async function fillWeek(k,btn,quiet){const sl=weekSlots(k).ds;if(!sl.length)retu
 function unwritten(n){return (!!n.idea||!!n.slot)&&!Object.keys(n.out||{}).length&&!isPub(n)}
 async function writeIdea(n,onText){const c0=carN;if(n.carN)carN=n.carN;try{return await writeIdea0(n,onText)}finally{carN=c0}}
 async function writeIdea0(n,onText){const x=n.idea||{},k=FORMATS[x.formato]?x.formato:"instagram";
-  n.fun=!!n.fun||/sketch|divert|scenett|ironi|simpatic/i.test((x.fisso||"")+" "+(x.tema||""));const gv=genVid;genFun=n.fun;genVid="";const pr=promptFor(k,n.tr+(isPromo(n.tr)?PROMO_RULE:"")+(/TEMA DEL PERIODO/.test(n.tr)?"":seasonTxt(x.stag||"")),n.client);genVid=gv;
+  n.fun=!!n.fun||/sketch|divert|scenett|ironi|simpatic/i.test((x.fisso||"")+" "+(x.tema||""));const gv=genVid;genFun=n.fun;genVid="";const brief=(/^(reel|tiktok)/.test(k)&&typeof x.loop==="boolean"&&!loopOf(n.tr)?"\nLOOP: "+(x.loop?"sì":"no"):"")+(k==="carosello"&&n.carN?"\nSLIDE: "+n.carN:"");const pr=promptFor(k,n.tr+brief+(isPromo(n.tr)?PROMO_RULE:"")+(/TEMA DEL PERIODO/.test(n.tr)?"":seasonTxt(x.stag||"")),n.client);genVid=gv;
   const{text}=await sampleFn(pr,onText?{onText}:{});n.out={...(n.out||{}),[k]:text};n.st="lavoro";tagVid(n);saveNote(n);if(cur===n)openNote(n,true);
   await ensureQuality(n);autoAds(n);if(reelOf(n)&&!n.shots)try{await makeShots(n)}catch{}return n}
 /* 📱 Storie della settimana: una traccia per cliente, 7 tipi di storia alternati */
@@ -2231,7 +2232,7 @@ let cliCur=null;
 const cliProfiles=()=>store.get("clients",{});
 const isSolo=()=>mode==="creator"&&ckind==="solo";
 const clientsOn=()=>useClients&&!isSolo();
-const ctxFor=cl=>cl?clientCtx(cl):isSolo()&&cliProfiles().__me?clientCtx("__me"):"";
+const ctxFor=cl=>V3_ON?v3Cli(cl):cl?clientCtx(cl):isSolo()&&cliProfiles().__me?clientCtx("__me"):"";
 /* 💍 Storie del prodotto (9 dic, dal materiale del proprietario, parole nostre): per chi crea o vende prodotti, soprattutto gioielli */
 /* 🆕 Idee nuove (9 dic, owner: "mi sembra che non aggiungi mai cose nuove"): ogni richiesta di idee riceve angoli diversi a rotazione,
    la lista degli argomenti già usati e le parole consumate, e il posizionamento è la lente, non l'argomento. */
@@ -2250,6 +2251,7 @@ function novTxt(k,n){try{const P=cliProfiles(),p=P[k]||{},cl=packCli(k),u=p.angU
 - Prima di rispondere chiediti: "il pubblico di questo cliente l'ha già sentita da lui?" Se sì, cambiala.${temi.length?"\n- TEMI GIÀ USATI MOLTE VOLTE (non ripartire da questi): "+temi.join("; ")+".":""}${worn.length?"\n- PAROLE E CONCETTI CONSUMATI (puoi citarli, ma non come argomento centrale): "+worn.join(", ")+".":""}${txt.length?"\n- Non rifare nessuna di queste idee, nemmeno con parole diverse o lo stesso concetto: "+txt.slice(-40).map(t=>t.trim()).join("; ")+".":""}
 - BUON SENSO DELL'IDEA (vale più di tutto il resto): ogni idea deve essere qualcosa che una persona vera del pubblico vorrebbe sapere, guardare o salvare, e che il titolare direbbe davvero ai suoi clienti in negozio. Niente collegamenti forzati (una festa, un gioco, un piatto tipico agganciati a un dettaglio tecnico), niente misure, numeri o termini tecnici come argomento se il pubblico non parla così, niente situazioni inventate per far quadrare il tema. Prova: "se lo racconto a un cliente al banco, annuisce o mi guarda strano?" Se ti guarderebbe strano, scartala e trovane un'altra.
 - Le dritte e i risultati dicono COME farla (formato, stile, tipo di video), non limitano gli argomenti.
+${IDEA_LS}
 - Aggiungi nel JSON di ogni idea "tipo":"${pick.map(a=>a[0]).join("|")}" con la chiave dell'angolo usato.`}catch(e){console.warn(e);return""}}
 const PROD_STORIES=`
 SCHEMI DI RACCONTO (5 storie che creano fiducia e vendono: usali soprattutto nei CAROSELLI, anche nei Reel e nei post). Nati per i gioielli ma vanno ADATTATI al settore di questo cliente, come fai con gli altri schemi: cambia il "pezzo" con il suo prodotto, piatto, servizio, trattamento o lavoro. La slide 1 / il gancio è la frase che si interrompe con "…", dentro c'è la storia vera, il messaggio si capisce senza dirlo, l'ultima slide è l'invito:
@@ -2573,7 +2575,7 @@ $("stTabs").onclick=e=>{const b=e.target.closest("button[data-m]");if(b)setStMod
 $("stStory").onclick=()=>makeStories("racconto");$("stSingle").onclick=()=>makeStories("singole");$("stTre").onclick=()=>makeStories("tre");
 $("cDel").onclick=()=>{if(!cliCur||!confirm("Eliminare il profilo di "+cliCur+"? Le note restano."))return;const P=cliProfiles();delete P[cliCur];store.set("clients",P);cliCur=null;$("cliEdit").hidden=true;$("cliHome").hidden=false;renderClients()};
 $("cGen").onclick=async()=>{const nm=$("cName").value.trim(),f=cliForm();if(!nm||!f.niche){$("cStat").textContent="Scrivi almeno il nome e il settore/nicchia.";return}
-  const b=$("cGen");b.disabled=true;$("cStat").textContent="Sto costruendo il posizionamento…";const oldPos=$("cPos").value;$("cPos").value="";
+  const b=$("cGen");b.disabled=true;$("cStat").textContent="Sto scrivendo il posizionamento (3 righe)…";const oldPos=$("cPos").value;$("cPos").value="";
   const prompt=`Sei lo stratega di ManuLab, agenzia di contenuti social. Costruisci il posizionamento di questo cliente con il sistema ManuLab.
 Principio guida: chi è specifico batte sempre chi è generico. Regola north-star: se un concorrente dello stesso settore potrebbe dire la stessa cosa cambiando solo il nome, non va bene.
 
@@ -2584,17 +2586,11 @@ Offerta: ${f.offer||"da dedurre"}
 Zona: ${f.zone||"non indicata"}
 Da evitare: ${f.avoid||"nulla di specifico"}
 ${f.call?"\nPAROLE DEL CLIENTE (dalla call o dal questionario: la fonte più importante. Usa i suoi problemi, desideri, obiettivi e soprattutto le sue parole e quelle dei suoi clienti, anche nelle PAROLE DA USARE):\n"+f.call.slice(0,12000)+"\n":""}${f.pos?"\nAppunti o versione precedente da migliorare:\n"+f.pos.slice(0,3000)+"\n":""}
-Scrivi in italiano, testo semplice senza markdown (niente #, niente asterischi), con queste sezioni, ognuna con il titolo in maiuscolo su una riga a sé:
-POSIZIONAMENTO IN UNA FRASE
-REGOLA NORTH-STAR (cosa rende questo brand non sostituibile, in una frase)
-OBIETTIVO DEI SOCIAL (cosa deve succedere grazie ai contenuti: richieste in privato, prenotazioni, persone in negozio, vendite online… e come capire se succede; mai le visualizzazioni come obiettivo)
-PUBBLICO (una persona precisa, non una fascia d'età: chi è, in che situazione si trova, 3 problemi concreti che sente e 3 desideri)
-TEMI DI POSIZIONAMENTO (3 o 4 pilastri specifici della nicchia, non generici, ognuno con una riga di spiegazione)
-PRESA DI POSIZIONE (un'opinione netta e riconoscibile del brand, mai un attacco a un concorrente)
-TONO DI VOCE (3 aggettivi e come parla al suo pubblico)
-PAROLE DA USARE
-PAROLE DA EVITARE
-IDEE DI CONTENUTO (non usare le sigle TOFU, MOFU, BOFU: dividi le idee in 'Per farsi conoscere', 'Per creare fiducia' e 'Per vendere'. 2 idee per farsi conoscere: errore comune, storytelling, tutorial, dietro le quinte o presa di posizione; 2 idee per creare fiducia: domande frequenti e obiezioni, confronti, casi concreti, rubriche; 2 idee per vendere: invito all'azione legato alla zona, testimonianza, obiezione su prezzo o tempo, garanzia. Per ogni idea: formato, titolo e prima frase-gancio)
+Scrivi in italiano il posizionamento in MASSIMO 3 RIGHE, testo semplice senza markdown e senza titoli:
+riga 1: chi è e cosa fa, in modo specifico (non generico);
+riga 2: per chi lavora: una persona precisa in una situazione reale;
+riga 3: cosa lo rende diverso da un concorrente dello stesso settore, e cosa devono portare i social (richieste in privato, prenotazioni, visite: mai le visualizzazioni).
+Niente idee di contenuto, niente liste di parole, niente slogan da ripetere: è il punto di vista del cliente, non la lista degli argomenti.
 Non inventare numeri, recensioni, premi o risultati.`;
   try{const{text}=await sampleFn(prompt,{onText:({text})=>{$("cPos").value=text}});if(!text.trim())throw new Error("Il posizionamento è arrivato vuoto: riprova.");$("cPos").value=text.trim();saveClient();refreshCrea();$("cStat").textContent="Posizionamento pronto e salvato ✓";if(false){}else $("cStat").textContent="Posizionamento pronto e salvato ✓"}
   catch(e){if(!$("cPos").value.trim()||$("cPos").value.length<oldPos.length/3)$("cPos").value=oldPos;$("cStat").textContent=errMsg(e)+(oldPos?" Il posizionamento precedente è rimasto.":"")}finally{b.disabled=false}};
@@ -2691,8 +2687,8 @@ $("planX").onclick=()=>setPlan(null);
 function planIdea(k,x,ds){const P=cliProfiles(),p=P[k]||{},cl=packCli(k),f=IDEA_FMT(x.formato),isR=f==="reel",ob=x.obiettivo||x.fase||"";
   const n={id:"n"+Date.now()+Math.random().toString(36).slice(2,6),at:Date.now(),type:"contenuto",client:cl,out:{},st:"lavoro",pub:ds,title:String(x.titolo).slice(0,80),tema:x.tema||"",fun:!!x.fun&&isR,
     tr:`Idea di contenuto${x.tema?` del tema "${x.tema}"`:""}${cl?" per "+cl:""}${ob?" (obiettivo: "+faseLbl(ob).toLowerCase()+")":""}: ${x.titolo}.\nGancio da cui partire: ${x.gancio||""}\nAngolo: ${x.angolo||""}${isR&&x.video?"\nTipo di video: "+x.video:""}${rifTxt(x)}`,
-    tags:[x.tema,fmtLabel(f),faseLbl(ob)].filter(Boolean),idea:{formato:f,tema:x.tema||"",fase:ob,gancio:x.gancio||"",angolo:x.angolo||"",stag:x.stag||(seasonOn()?seasonName():"")}};
-  saveNote(n);x.fatta=true;const y=(p.ideas||[]).find(i=>i&&i.titolo===x.titolo);if(y)y.fatta=true;p.up=Date.now();P[k]=p;store.set("clients",P);return n}
+    tags:[x.tema,fmtLabel(f),faseLbl(ob)].filter(Boolean),idea:{formato:f,tema:x.tema||"",fase:ob,gancio:x.gancio||"",angolo:x.angolo||"",stag:x.stag||(seasonOn()?seasonName():""),...(typeof x.loop==="boolean"&&isR?{loop:x.loop}:{})}};
+  if(f==="carosello"&&+x.slide)n.carN=Math.max(2,Math.min(8,Math.round(+x.slide)));saveNote(n);x.fatta=true;const y=(p.ideas||[]).find(i=>i&&i.titolo===x.titolo);if(y)y.fatta=true;p.up=Date.now();P[k]=p;store.set("clients",P);return n}
 $("calIdeaBtn").onclick=()=>{const B=$("calIdeas");if(!B.hidden){B.hidden=true;return}B.hidden=false;B.innerHTML="";const P=cliProfiles();
   const keys=isSolo()?["__me"]:Object.keys(P).filter(k=>k!=="__me"&&(!calCli||k===calCli));const rows=[];keys.forEach(k=>(P[k]?.ideas||[]).forEach(x=>{if(x&&x.titolo&&!x.fatta)rows.push([k,x])}));
   if(!rows.length){B.innerHTML='<p class="help" style="margin:0">Non ci sono idee pronte'+(calCli?" per "+calCli:"")+'. Creale dalla pagina del cliente (💡 Idee o 🎙 Diario), oppure tocca "Nuovo contenuto".</p>';return}
@@ -3558,8 +3554,8 @@ function renderNext(){const n=cur,B=$("nextStep"),btn=$("nextBtn");if(!n||!B)ret
 const autoVoted=new Set(),voteBusy=new Set();
 function renderCheck(n){setTimeout(renderNext);const B=$("checkBox");B.innerHTML="";$("fixSlot").innerHTML="";const k=mainKey(n);if(!k)return;const c=n.check&&n.check.k===k?n.check:null;
   if(c){const d=document.createElement("div");d.className="checkCard";d.innerHTML='<div class="score"><b></b><span>su 10</span></div><div class="rows"></div><p class="tip" style="margin:0"></p>';
-    d.querySelector(".score b").textContent=c.voto;const R2=d.querySelector(".rows");[...(c.senso?[["🧠 Ha senso",c.senso]]:[]),["Gancio",c.gancio],["Posizionamento",c.pos],["Invito all'azione",c.cta],...(c.loop?[[/^carosello/.test(baseK(c.k||""))?"🎠 Sistema carosello":/^caso/.test(baseK(c.k||""))?"🔁 Voglia di scorrere":"🔁 Loop aperto",c.loop]]:[])].forEach(([l,x])=>{const r=document.createElement("div");r.className="row3";r.innerHTML="<i></i><span><b></b> </span>";r.querySelector("i").textContent=x?.ok?"✅":"⚠️";r.querySelector("b").textContent=l+":";r.querySelector("span").append(x?.nota||"");R2.append(r)});
-    d.querySelector(".tip").textContent=c.consiglio||"";B.append(d)}
+    d.querySelector(".score b").textContent=c.voto;const R2=d.querySelector(".rows");[...(c.senso?[["🧠 Ha senso",c.senso]]:[]),["Gancio",c.gancio],["Posizionamento",c.pos],["Invito all'azione",c.cta],...(c.loop?[[/^carosello/.test(baseK(c.k||""))?"🔁 Voglia di scorrere":/^caso/.test(baseK(c.k||""))?"🔁 Voglia di scorrere":"🔁 Loop aperto",c.loop]]:[])].forEach(([l,x])=>{const r=document.createElement("div");r.className="row3";r.innerHTML="<i></i><span><b></b> </span>";r.querySelector("i").textContent=x?.ok?"✅":"⚠️";r.querySelector("b").textContent=l+":";r.querySelector("span").append(x?.nota||"");R2.append(r)});
+    d.querySelector(".tip").textContent=c.consiglio||"";if(c.verifica&&String(c.verifica).trim()){const v=document.createElement("p");v.className="help";v.style.margin="6px 0 0";v.textContent="📌 Da verificare: "+c.verifica;d.append(v)}B.append(d)}
   const f=document.createElement("div");f.className="fixBox";f.id="fixBoxF";f.innerHTML='<button type="button" class="btn ghost fixOpen">✨ Sistemalo con le mie dritte</button><div class="lblRow"><label class="lbl">✨ Sistemalo con le mie dritte</label><button type="button" class="photoBtn" data-ref="1">📷 Foto di un esempio</button></div><textarea rows="2" placeholder="Scrivi cosa cambiare. Es. accorcialo, gancio più forte, togli le emoji, parla al tu…"></textarea><button class="btn" style="background:var(--t-contenuto)"></button>';
   const ta=f.querySelector("textarea"),fb=f.querySelector("button.btn:not(.fixOpen)");f.querySelector(".photoBtn").onclick=e=>pickPhoto(ta,e.currentTarget,"ref");fb.textContent="✨ Sistemalo";
   fb.onclick=()=>{const t=ta.value.trim();if(!t&&!c){ta.focus();ta.placeholder="Scrivi qui cosa vuoi cambiare, poi tocca Sistemalo";return}fixContent(n,fb,t)};$("fixSlot").append(f);if(c&&c.voto<8)foldOpen.add("fixBoxF");foldify(f,f.querySelector(".fixOpen"))}
@@ -3567,7 +3563,20 @@ async function ensureQuality(n){if(!mainKey(n))return;const say=t=>{if(cur===n)$
   try{say("Controllo la qualità…");await runCheck(n);let tries=0;while(n.check.voto<8&&tries<2){tries++;say(`Voto ${n.check.voto}: lo miglioro…`);const fake={disabled:false,textContent:""};await fixContent(n,fake,"",true)}
     if(cur===n){renderCTools();say(`Pronto ✓ Voto ${n.check.voto} su 10.`)}}catch(e){say("")}}
 async function runCheck(n,prev){const k=mainKey(n);const my=(n.myFix||[]).slice(-5);const pv=prev&&prev.k===k&&prev.voto?`\nVERSIONE PRECEDENTE di questo contenuto: aveva voto ${prev.voto}${(()=>{const b=[["buon senso",prev.senso],["gancio",prev.gancio],["posizionamento",prev.pos],["invito all'azione",prev.cta],["loop",prev.loop]].filter(([,x])=>x&&!x.ok).map(([l,x])=>l+" ("+(x.nota||"")+")");return b.length?", con questi problemi: "+b.join("; "):""})()}. Questa è la versione corretta. Sii coerente con quel giudizio: se quei problemi ora sono risolti e non c'è un problema NUOVO e vero (non di gusto), il voto deve essere più alto di ${prev.voto}. Non cercare difetti nuovi solo per trovarne.`:"";const isLp=/^(reel|tiktok)/.test(baseK(k)),isCar=/^(carosello|caso)/.test(baseK(k)),isSys=/^carosello/.test(baseK(k));
-  const r=await sampleFn.json(`Sei un revisore esperto del metodo ManuLab (Triplo Gancio). Valuta questo contenuto (${fmtName(k)}) prima della pubblicazione.\n${MANULAB_VOICE}${ctxFor(n.client)}${dritteCtx()}\nPRIMA DI TUTTO controlla il BUON SENSO: leggilo come un cliente normale. Ogni frase ha senso nella vita vera? I consigli si possono fare davvero e nel momento giusto? Ci sono errori, problemi o situazioni inventati per fare curiosità, salti logici o frasi che suonano ridicole (es. "invece di sforzare la vista mentre leggi il menu, sistema l'occhiale": nessuno cambia occhiali al ristorante)? Se sì, "senso" non è ok, il voto è al massimo 5 qualunque sia il resto, e nel consiglio scrivi la frase sbagliata e come dirla in modo sensato. Poi controlla queste cose: 1) il gancio ferma lo scorrimento nei primi secondi o nella prima riga, ed è SEMPLICE (frase da dire a un amico, parole di tutti i giorni, una cosa sola, si capisce al primo ascolto)? Se il gancio è complicato, costruito a formula o con parole da esperto, "gancio" non è ok, il voto è al massimo 7 e nel consiglio scrivi un gancio più semplice. ${isLp?"Nei Reel il gancio deve essere un triplo gancio (argomento chiaro, domanda, ribaltamento dell'aspettativa) detto con parole semplici: se manca il ribaltamento o la domanda, 'gancio' non è ok.":"In questo formato il triplo gancio NON serve e non va chiesto: se il gancio è una frase semplice, chiara e che incuriosisce, è OK; non chiedere di aggiungere parti, formule, domande o ribaltamenti e non proporre un gancio più lungo o più costruito."} 2) è coerente con il posizionamento e la nicchia del cliente (se non c'è un posizionamento, è specifico per il pubblico)? 3) l'invito all'azione è chiaro?${isLp?` 4) LOOP APERTO: nei primi secondi si apre una curiosità (domanda, risultato senza il come, storia in sospeso, elenco con il pezzo migliore per ultimo) che si chiude solo verso la fine, prima dell'invito all'azione? Se non c'è il voto è al massimo 7 e nel consiglio dici come aprirlo e dove chiuderlo.`:""}${isSys?` 4) SISTEMA CAROSELLO: la slide 1 si capisce in mezzo secondo e contiene una promessa o una contraddizione? ogni slide interna chiude la curiosità della slide prima, dà un valore concreto e ne apre una nuova? ogni slide ha al massimo 40 parole? l'ultima slide chiede UNA sola azione chiara (meglio scrivere una parola in privato) e la caption ripete la promessa e lo stesso invito? Numeri, percentuali o confessioni inventati non valgono: se ci sono, anche 'senso' non è ok. Se il sistema non è rispettato, 'loop' non è ok, il voto è al massimo 7 e nel consiglio dici quale slide sistemare e come.`:isCar?` 4) LOOP TRA LE SLIDE: la slide 1 è una frase semplice che fa scorrere, e le slide finiscono con una piccola curiosità che si risolve nella successiva, con il pezzo migliore verso la fine? Se le slide non fanno venire voglia di scorrere, il voto è al massimo 7 e nel consiglio dici quale slide chiudere con una curiosità e come.`:""} Valuta in modo equo e coerente: 9-10 se il contenuto ha senso e i punti sono rispettati; 7-8 se c'è solo qualche dettaglio migliorabile; 6 o meno solo se c'è un problema vero. Non togliere punti per gusti personali o perché "si può sempre fare meglio": segna un punto come non ok solo se è davvero debole. Se il contenuto va contro la LISTA "MAI" del cliente, il voto è al massimo 5, "pos" non è ok e nel consiglio dici quale regola viola.${my.length?`\nINDICAZIONI DATE DALL'AUTORE su questo contenuto (sono scelte volute, non penalizzarle): ${my.join("; ")}.`:""}\n${pv}\nRispondi solo con JSON {"voto":numero da 1 a 10,"senso":{"ok":true|false,"nota":"una frase"},"gancio":{"ok":true|false,"nota":"una frase"},"pos":{"ok":true|false,"nota":"una frase"},"cta":{"ok":true|false,"nota":"una frase"},${isLp||isCar?'"loop":{"ok":true|false,"nota":"una frase"},':""}"consiglio":"la cosa più importante da migliorare, in una frase (o 'Va bene così' se non c'è niente di importante)"}.\n\nCONTENUTO:\n${n.out[k]}`);
+  const lpV=isV3(k)&&isLp&&loopOn(n),N3=isSys?(n.carN||carN):0;
+  const r=isV3(k)?await sampleFn.json(`Sei il revisore ManuLab. Leggi questa bozza (${fmtName(k)}) insieme al brief originale.${v3Cli(n.client)}${dritteCtx()}
+BRIEF ORIGINALE:\n${String(n.tr||"").slice(0,1500)}
+Controlla prima i fatti, la LISTA "MAI" e il formato. Poi trova LA SINGOLA correzione che migliora di più la bozza: cita la frase e scrivi come dirla. Se va bene, il consiglio è "Va bene così".
+VOTO:
+- 1-5: fatto inventato, divieto violato, frase senza senso nella vita reale, consiglio impossibile da seguire (in questi casi "senso" non è ok).
+- 6-7: problema concreto da correggere: gancio che non si capisce o complicato, tema cambiato, promessa lasciata a metà, CTA senza destinazione vera${N3?`, numero di slide diverso da ${N3}, slide con più di 40 parole`:""}${lpV?", loop aperto richiesto ma mancante o mai chiuso":""}.
+- 8-10: utilizzabile, ritocchi solo facoltativi. Non togliere punti per gusto o perché "si può sempre fare meglio".
+Un dato da confermare (prezzo, scadenza, condizione, fatto tecnico) NON abbassa il voto: scrivilo nel campo "verifica".
+${isLp?"Gancio nei Reel: va bene se è semplice e chiaro; il triplo gancio va bene anche detto in modo semplice, senza formula.":"Gancio: una frase semplice che incuriosisce; in questo formato il triplo gancio non serve e non va chiesto."}
+${lpV?"Il brief chiede il LOOP APERTO: controlla che si apra dopo il gancio e si chiuda con una risposta vera prima della CTA.":isCar?"Il campo loop controlla la voglia di scorrere: ogni slide chiude la curiosità della precedente, senza curiosità finte.":"Il loop NON è richiesto: non chiederlo e non togliere punti se manca."}${my.length?`\nINDICAZIONI DATE DALL'AUTORE su questo contenuto (scelte volute, non penalizzarle): ${my.join("; ")}.`:""}
+${pv}
+Rispondi solo con JSON {"voto":numero da 1 a 10,"senso":{"ok":true|false,"nota":"una frase"},"gancio":{"ok":true|false,"nota":"una frase"},"pos":{"ok":true|false,"nota":"una frase"},"cta":{"ok":true|false,"nota":"una frase"},${lpV||isCar?'"loop":{"ok":true|false,"nota":"una frase"},':""}"verifica":"cosa deve confermare l'autore, o stringa vuota","consiglio":"la singola correzione più utile, o 'Va bene così'"}.\n\nCONTENUTO:\n${n.out[k]}`):await sampleFn.json(`Sei un revisore esperto del metodo ManuLab (Triplo Gancio). Valuta questo contenuto (${fmtName(k)}) prima della pubblicazione.\n${MANULAB_VOICE}${ctxFor(n.client)}${dritteCtx()}\nPRIMA DI TUTTO controlla il BUON SENSO: leggilo come un cliente normale. Ogni frase ha senso nella vita vera? I consigli si possono fare davvero e nel momento giusto? Ci sono errori, problemi o situazioni inventati per fare curiosità, salti logici o frasi che suonano ridicole (es. "invece di sforzare la vista mentre leggi il menu, sistema l'occhiale": nessuno cambia occhiali al ristorante)? Se sì, "senso" non è ok, il voto è al massimo 5 qualunque sia il resto, e nel consiglio scrivi la frase sbagliata e come dirla in modo sensato. Poi controlla queste cose: 1) il gancio ferma lo scorrimento nei primi secondi o nella prima riga, ed è SEMPLICE (frase da dire a un amico, parole di tutti i giorni, una cosa sola, si capisce al primo ascolto)? Se il gancio è complicato, costruito a formula o con parole da esperto, "gancio" non è ok, il voto è al massimo 7 e nel consiglio scrivi un gancio più semplice. ${isLp?"Nei Reel il gancio deve essere un triplo gancio (argomento chiaro, domanda, ribaltamento dell'aspettativa) detto con parole semplici: se manca il ribaltamento o la domanda, 'gancio' non è ok.":"In questo formato il triplo gancio NON serve e non va chiesto: se il gancio è una frase semplice, chiara e che incuriosisce, è OK; non chiedere di aggiungere parti, formule, domande o ribaltamenti e non proporre un gancio più lungo o più costruito."} 2) è coerente con il posizionamento e la nicchia del cliente (se non c'è un posizionamento, è specifico per il pubblico)? 3) l'invito all'azione è chiaro?${isLp?` 4) LOOP APERTO: nei primi secondi si apre una curiosità (domanda, risultato senza il come, storia in sospeso, elenco con il pezzo migliore per ultimo) che si chiude solo verso la fine, prima dell'invito all'azione? Se non c'è il voto è al massimo 7 e nel consiglio dici come aprirlo e dove chiuderlo.`:""}${isSys?` 4) SISTEMA CAROSELLO: la slide 1 si capisce in mezzo secondo e contiene una promessa o una contraddizione? ogni slide interna chiude la curiosità della slide prima, dà un valore concreto e ne apre una nuova? ogni slide ha al massimo 40 parole? l'ultima slide chiede UNA sola azione chiara (meglio scrivere una parola in privato) e la caption ripete la promessa e lo stesso invito? Numeri, percentuali o confessioni inventati non valgono: se ci sono, anche 'senso' non è ok. Se il sistema non è rispettato, 'loop' non è ok, il voto è al massimo 7 e nel consiglio dici quale slide sistemare e come.`:isCar?` 4) LOOP TRA LE SLIDE: la slide 1 è una frase semplice che fa scorrere, e le slide finiscono con una piccola curiosità che si risolve nella successiva, con il pezzo migliore verso la fine? Se le slide non fanno venire voglia di scorrere, il voto è al massimo 7 e nel consiglio dici quale slide chiudere con una curiosità e come.`:""} Valuta in modo equo e coerente: 9-10 se il contenuto ha senso e i punti sono rispettati; 7-8 se c'è solo qualche dettaglio migliorabile; 6 o meno solo se c'è un problema vero. Non togliere punti per gusti personali o perché "si può sempre fare meglio": segna un punto come non ok solo se è davvero debole. Se il contenuto va contro la LISTA "MAI" del cliente, il voto è al massimo 5, "pos" non è ok e nel consiglio dici quale regola viola.${my.length?`\nINDICAZIONI DATE DALL'AUTORE su questo contenuto (sono scelte volute, non penalizzarle): ${my.join("; ")}.`:""}\n${pv}\nRispondi solo con JSON {"voto":numero da 1 a 10,"senso":{"ok":true|false,"nota":"una frase"},"gancio":{"ok":true|false,"nota":"una frase"},"pos":{"ok":true|false,"nota":"una frase"},"cta":{"ok":true|false,"nota":"una frase"},${isLp||isCar?'"loop":{"ok":true|false,"nota":"una frase"},':""}"consiglio":"la cosa più importante da migliorare, in una frase (o 'Va bene così' se non c'è niente di importante)"}.\n\nCONTENUTO:\n${n.out[k]}`);
+  if(isSys&&isV3(k)&&N3){const C=carSlides(n.out[k]).length;if(C&&C!==N3){r.loop={ok:false,nota:"Le slide sono "+C+" invece di "+N3+"."};r.voto=Math.min(7,+r.voto||7)}}
   if(isSys){const L=carSlides(n.out[k]).filter(x=>x.words>40);if(L.length){r.loop={ok:false,nota:"Troppo testo nella slide "+L.map(x=>x.n).join(", ")+" (più di 40 parole): accorciala."};r.voto=Math.min(7,+r.voto||7)}}
   n.check={...r,voto:Math.max(1,Math.min(r.senso&&r.senso.ok===false?5:10,Math.round(+r.voto||0))),k};saveNote(n)}
 $("checkBtn").onclick=async()=>{const n=cur,b=$("checkBtn");if(!mainKey(n))return;b.disabled=true;b.textContent="Controllo…";
@@ -3576,7 +3585,7 @@ async function fixContent(n,b,mine,auto){const k=mainKey(n);if(!k)return;const r
   const sl=String(mine||"").match(/(\d{1,2})\s*slide/i);if(sl&&/^carosello|^caso/.test(baseK(k)))n.carN=Math.max(1,Math.min(10,+sl[1]));const c0=carN;if(n.carN)carN=n.carN;
   const topic=String(n.tr||"").replace(/\nSTESSA IDEA,[\s\S]*$/,"").slice(0,1500);
   try{const c=n.check&&n.check.k===k?n.check:null,probs=c?[["BUON SENSO (frasi illogiche, consigli che non si possono fare davvero o errori inventati: riscrivile in modo sensato e realistico)",c.senso],["gancio",c.gancio],["posizionamento",c.pos],["invito all'azione",c.cta],...(c.loop?[[/^carosello/.test(baseK(k))?"sistema carosello (gancio con promessa chiara; ogni slide chiude la curiosità di prima, dà valore e ne apre una nuova; massimo 40 parole per slide; una sola azione finale ripetuta nella caption)":/^caso/.test(baseK(k))?"voglia di scorrere (slide 1 semplice, ogni slide chiude con una piccola curiosità risolta nella successiva, il pezzo migliore verso la fine)":"loop aperto (apri una curiosità nei primi secondi e chiudila solo alla fine)",c.loop]]:[])].filter(([,x])=>x!==undefined&&!x?.ok).map(([l,x])=>l+": "+(x?.nota||"")).join("; "):"";
-    const{text}=await sampleFn(`${MANULAB_VOICE}\n\nFormato da rispettare: ${FORMATS[baseK(k)]?.p||k}.${kwRule(baseK(k))}${ctxFor(n.client)}${perfCtx(n.client)}${dritteCtx()}\nMigliora questo contenuto.${topic?`\nARGOMENTO DA NON CAMBIARE (l'idea di partenza dell'autore): ${topic}\nResta su questo argomento, con la stessa offerta, gli stessi prodotti, prezzi e date: non cambiare tema e non proporne uno diverso. Le dritte, i risultati e i virali servono solo per il modo di scriverlo.${isPromo(topic)?PROMO_RULE:""}`:""}${mine?`\nINDICAZIONI DELL'AUTORE (hanno la priorità su tutto il resto, anche sul formato: se chiedono un numero di slide, righe o una lunghezza, rispettalo esattamente; seguile alla lettera): ${mine}`:""}${c?`\nRevisione: ${probs?"problemi: "+probs+". ":""}consiglio principale: ${c.consiglio}.`:""}\n${c?(()=>{const ok=[["buon senso",c.senso],["gancio",c.gancio],["posizionamento",c.pos],["invito all'azione",c.cta],["loop aperto",c.loop]].filter(([,x])=>x&&x.ok).map(([l])=>l);return ok.length?`\nQUESTE PARTI ERANO GIÀ BUONE: ${ok.join(", ")}. Lasciale uguali o quasi: cambia solo quello che serve per i problemi indicati${mine?" e per le indicazioni dell'autore":""}.`:""})():""}\nMantieni le idee e il tipo di contenuto, non inventare fatti.${n.fun&&String(k).startsWith("reel")?FUN_ON:FUN_OFF}${QUALITY}${langRule()} Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nCONTENUTO:\n${n.out[k]}`);
+    const{text}=await sampleFn(`${isV3(k)?V3_BASE+v3Mod(k,String(n.tr||"")+(loopOn(n)?"\nLOOP: sì":n.idea&&n.idea.loop===false?"\nLOOP: no":""))+v3Cli(n.client):MANULAB_VOICE+"\n\nFormato da rispettare: "+(FORMATS[baseK(k)]?.p||k)+"."+kwRule(baseK(k))+ctxFor(n.client)}${perfCtx(n.client)}${dritteCtx()}\nMigliora questo contenuto.${topic?`\nARGOMENTO DA NON CAMBIARE (l'idea di partenza dell'autore): ${topic}\nResta su questo argomento, con la stessa offerta, gli stessi prodotti, prezzi e date: non cambiare tema e non proporne uno diverso. Le dritte, i risultati e i virali servono solo per il modo di scriverlo.${isPromo(topic)?PROMO_RULE:""}`:""}${mine?`\nINDICAZIONI DELL'AUTORE (hanno la priorità su tutto il resto, anche sul formato: se chiedono un numero di slide, righe o una lunghezza, rispettalo esattamente; seguile alla lettera): ${mine}`:""}${c?`\nRevisione: ${probs?"problemi: "+probs+". ":""}consiglio principale: ${c.consiglio}.`:""}\n${c?(()=>{const ok=[["buon senso",c.senso],["gancio",c.gancio],["posizionamento",c.pos],["invito all'azione",c.cta],["loop aperto",c.loop]].filter(([,x])=>x&&x.ok).map(([l])=>l);return ok.length?`\nQUESTE PARTI ERANO GIÀ BUONE: ${ok.join(", ")}. Lasciale uguali o quasi: cambia solo quello che serve per i problemi indicati${mine?" e per le indicazioni dell'autore":""}.`:""})():""}\nMantieni le idee e il tipo di contenuto, non inventare fatti.${n.fun&&String(k).startsWith("reel")?FUN_ON:FUN_OFF}${QUALITY}${langRule()} Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nCONTENUTO:\n${n.out[k]}`);
     const fn=n.fun;genFun=!!fn;const txt0=n.out[k],chk0=c;n.out[k]=text;if(mine)n.myFix=[...(n.myFix||[]),mine].slice(-5);delete n.check;saveNote(n);if(cur===n){openNote(n,true);$("dStatus").textContent="Contenuto sistemato. Ricontrollo il voto…"}
     let kept=true;try{await runCheck(n,chk0);
       if(chk0&&n.check.voto<chk0.voto){const nv=n.check.voto;
@@ -3602,7 +3611,10 @@ $("gSlow").onclick=()=>{gSpeed=Math.max(15,gSpeed-10);raw.set("gSpeed",gSpeed)};
 $("gX").onclick=()=>{gStop();$("gobbo").hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch{}try{gLock?.release();gLock=null}catch{}};
 function ideaCard(n){const d=document.createElement("article");d.className="card ideaCard";d.innerHTML='<span class="fmt" style="color:var(--t-contenuto)"></span><b></b><p class="status" style="margin:0"></p><button class="btn big">✨ Scrivilo</button>';
   const x=n.idea;d.querySelector(".fmt").textContent="💡 Idea · "+(x.fisso?"⭐ "+x.fisso+" · ":"")+((x.tema||x.rubrica)?(x.tema||x.rubrica)+" · ":"")+(FORMATS[x.formato]?.n||x.formato)+(x.fase?" · "+x.fase:"");d.querySelector("b").textContent=x.gancio?"“"+x.gancio+"”":n.title;d.querySelector("p").textContent=x.angolo||"";
-  const b=d.querySelector("button");if(!x.stag){const sc=seasonChip();if(sc){const w=document.createElement("div");w.className="seasonRow";w.append(sc);b.before(w)}}else{const t=document.createElement("p");t.className="help";t.style.margin="0";t.textContent="✨ A tema "+x.stag;b.before(t)}
+  const b=d.querySelector("button");{const isR=/^(reel|tiktok)/.test(x.formato||""),isC=x.formato==="carosello";if(isR||isC){const w=document.createElement("div");w.className="lsRow";
+    const draw=()=>{w.innerHTML="";if(isR){const l=document.createElement("span");l.textContent="🔁 Loop aperto:";w.append(l);[["sì",true],["no",false]].forEach(([t,v])=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=t;c.setAttribute("aria-pressed",String(x.loop===v));c.onclick=()=>{x.loop=v;saveNote(n);draw()};w.append(c)})}
+      if(isC){const l=document.createElement("span");l.textContent="Slide:";w.append(l);[2,3,4,5,6,7,8].forEach(v=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=v;c.setAttribute("aria-pressed",String((n.carN||carN)===v));c.onclick=()=>{n.carN=v;saveNote(n);draw()};w.append(c)})}};draw();b.before(w)}}
+  if(!x.stag){const sc=seasonChip();if(sc){const w=document.createElement("div");w.className="seasonRow";w.append(sc);b.before(w)}}else{const t=document.createElement("p");t.className="help";t.style.margin="0";t.textContent="✨ A tema "+x.stag;b.before(t)}
   b.onclick=async()=>{const k=FORMATS[x.formato]?x.formato:"instagram";if(!x.stag&&seasonOn()){x.stag=seasonName();saveNote(n)}b.disabled=true;b.textContent="Sto scrivendo…";const c=outCard(k,"Sto pensando…");d.after(c.el);
     try{await writeIdea(n,({text})=>{c.txt.textContent=text})}
     catch(e){c.el.remove();b.disabled=false;b.textContent="✨ Scrivilo";$("dStatus").textContent=errMsg(e)}};return d}
@@ -4072,7 +4084,97 @@ async function makeMeta(n,src){
   Object.assign(n,{title:String(meta.title||n.title),tags:Array.isArray(meta.tags)?meta.tags.slice(0,3).map(String):[]});
   const pm=String(meta.promemoria||"");if(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(pm)&&!n.rem)n.rem={at:pm,done:false,auto:true}}
 const useML=k=>CREATOR_PRO&&(k.endsWith(ML)||SOCIAL.includes(baseK(k))); // voce ManuLab (Triplo Gancio) su tutti i contenuti social
-const promptFor=(k,tr,cl)=>`${M().writer} Trasforma questa nota (una trascrizione vocale con possibili esitazioni, oppure un testo scritto) in: ${FORMATS[k].p}.${kwRule(k)}${useML(k)?"\n"+MANULAB_VOICE:""}${useML(k)?ctxFor(cl)+perfCtx(cl)+dritteCtx()+(genFun&&String(k).startsWith("reel")?FUN_ON:FUN_OFF)+QUALITY:""}${String(k).startsWith("reel")?vidCtx(cl):""}\n${styleText(useML(k)?"completa":"")}${voiceText()}\nMantieni le idee dell'autore, non inventare fatti. Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nNOTA:\n${tr}`;
+/* ⚙️ Motore V3 (9 dic): istruzioni corte con un solo ordine di priorità. Base + scheda cliente + brief + un solo modulo del formato. */
+const V3_ON=true;
+const isV3=k=>V3_ON&&/^(reel|tiktok|carosello|caso|instagram|facebook|linkedin)/.test(baseK(String(k||"")));
+const loopOf=tr=>/\bLOOP:\s*s[iì]\b/i.test(tr||"")?"si":/\bLOOP:\s*no\b/i.test(tr||"")?"no":"";
+const loopOn=n=>n&&(n.idea&&n.idea.loop===true||loopOf(n.tr)==="si");
+const V3_BASE=`Scrivi in italiano, con la voce del cliente, per una persona che potrebbe entrare davvero nella sua attività. Parti dal brief di questo contenuto (la NOTA in fondo).
+
+ORDINE DELLE REGOLE (se due regole si scontrano vince quella più in alto):
+1. Fatti veri, limiti professionali e LISTA "MAI" del cliente.
+2. La richiesta di questo contenuto: idea, obiettivo, formato, numero di slide, loop sì/no, tipo di video, cose da tenere uguali.
+3. La scheda cliente: pubblico, tono, servizi, azioni possibili.
+4. Dritte, risultati passati, esempi e reel che hanno funzionato: suggerimenti sul COME scrivere, mai sul DI COSA parlare.
+La scheda cliente non cambia mai da sola il tema, il taglio o il tipo di video richiesti.
+
+BUON SENSO PRIMA DI TUTTO: ogni frase deve avere senso nella vita reale e ogni consiglio deve essere fattibile nel momento in cui lo dai. Prova: "se lo dico a un cliente al banco, annuisce o mi guarda strano?". Non inventare un errore, un problema o una curiosità per creare tensione. Niente legami forzati tra una festa o un gioco e un dettaglio tecnico. Niente misure o numeri tecnici come argomento se il cliente non li vive davvero.
+
+DATI MANCANTI: niente prezzi, date, indirizzi, risultati, aneddoti, recensioni, disponibilità o condizioni inventati. Se manca un dato accessorio, scrivi senza. Se manca un dato essenziale (per esempio le condizioni di una promo), scrivi una bozza prudente e aggiungi in fondo una riga "DA VERIFICARE: …" (mai dentro parlato, slide o caption). Salute, vista, nutrizione ed estetica: niente diagnosi, garanzie o soglie inventate.
+
+PREZZI: nei contenuti del feed (Reel, caroselli, post) niente prezzi né cifre in euro: racconta l'offerta e il vantaggio e invita a scrivere in privato. Il prezzo va solo nell'ads a pagamento.
+
+VOCE UMANA:
+- Prima scegli una situazione che la persona riconosce e una cosa concreta che si porta via, poi scrivi il gancio.
+- Parole da conversazione, frasi corte. Niente superlativi, promesse generiche, verità assolute, battute automatiche, parole da marketing.
+- Dopo il gancio dai presto un pezzo della risposta.
+- Se il testo andrebbe bene per qualunque attività, metti un dettaglio vero del cliente; se non c'è, resta semplice. Non attribuire al cliente esperienze o modi di lavorare che non ti sono stati dati.
+- Rileggi ogni battuta a voce: se inciampi o sembra uno slogan, riscrivila più semplice.
+Esempio di tono (non da copiare): «Quando leggi il menu, ti capita di toglierti gli occhiali?» funziona perché è una scena che si vede; «Scopri il segreto per rivoluzionare la tua visione» no.
+
+UNA SOLA AZIONE FINALE: quella del brief; altrimenti quella giusta per l'obiettivo (scrivere in privato con una parola "Scrivimi [PAROLA]", chiamare, passare in negozio, salvare). Link e risorse promesse devono esistere. Slide finale e caption usano lo stesso invito.`;
+const V3_KW="\nIn fondo: 3-5 hashtag pertinenti su una riga, poi su una riga a parte 5-8 parole chiave separate da \" | \", come le cercherebbe una persona.";
+function v3Mod(k,tr){const b=baseK(String(k)),lp=loopOf(tr);
+  if(/^(reel|tiktok)/.test(b))return `\n\nFORMATO: ${b==="tiktok"?"video TikTok":"Reel Instagram"}.
+Rispetta tipo di video e durata del brief; se manca la durata, circa 30 secondi di parlato. Se manca il tipo, scegli quello che rende meglio l'idea (Parlato in camera, Voce fuori campo + immagini, Stile intervista, ASMR, Dietro le quinte, Emozionale, Testo a schermo + musica).
+Scrivi 3 ganci alternativi, massimo 10 parole ciascuno, con 3 approcci diversi sullo stesso tema, e scegline uno. Il gancio fa capire subito l'argomento. Il triplo gancio ManuLab (argomento, domanda, ribaltamento) può stare tra immagine, frase detta e testo a schermo, oppure tra la prima e la seconda frase: detto semplice, le tre parti non devono sembrare una formula. Nei video senza voce apre il gesto, il suono o l'immagine.
+${lp==="si"?"LOOP APERTO: sì. Subito dopo il gancio apri una curiosità precisa e vera, chiudila con una risposta concreta poco prima della CTA. Segna [🔁 loop aperto] e [✅ loop chiuso].":lp==="no"?"LOOP APERTO: no. Niente loop: il video va dritto al punto.":"LOOP APERTO: mettilo solo se il tema contiene una curiosità vera da svelare (un dettaglio, un prima e dopo, il risultato di una prova); in quel caso segna [🔁 loop aperto] e [✅ loop chiuso]. Altrimenti vai dritto al punto."}
+Rispondi in questo formato, testo semplice senza markdown:
+TIPO DI VIDEO: <tipo>
+3 GANCI
+1. …
+2. …
+3. …
+SCRIPT (gancio N)
+GANCIO: …
+CORPO: … (tra parentesi quadre cosa si vede e i tempi)
+CTA: …
+COPERTINA
+TESTO: massimo 6 parole
+FOTOGRAMMA: …
+POSIZIONE: nella fascia centrale, leggibile anche nel ritaglio della griglia
+STILE: …${V3_KW}`;
+  if(/^carosello/.test(b)){const N=Math.max(2,Math.min(10,carN|0||5));return `\n\nFORMATO: carosello Instagram di ESATTAMENTE ${N} slide.
+- Slide 1: una sola promessa o una situazione riconoscibile, in una frase semplice; sotto, se aiuta, "Scorri →".
+- Slide 2: mantieni subito una parte della promessa.
+- Ogni slide ha un compito diverso${N>=6?" (per esempio: gancio, problema, perché il solito modo non funziona, il metodo, esempi, errore da evitare, invito)":" (unisci i passaggi: poche slide, ognuna essenziale)"}.
+- Voglia di scorrere: ogni slide chiude la curiosità della precedente e, se viene naturale, ne apre una nuova vera. Mai curiosità finte.
+- Massimo 40 parole per slide.
+- Ultima slide: un solo invito, lo stesso della caption.
+Rispondi in questo formato, testo semplice senza markdown:
+SLIDE 1 · GANCIO
+Titolo: …
+Testo: …
+(una SLIDE N · RUOLO per ogni slide, fino a SLIDE ${N} · INVITO)
+CAPTION: ripete la promessa e lo stesso invito
+CONSIGLI GRAFICI: una riga per slide${V3_KW}`}
+  if(/^caso/.test(b))return `\n\nFORMATO: caso cliente, carosello di 3 slide fisse.
+SLIDE 1 · IL PROBLEMA: il problema con le parole del cliente, tra virgolette.
+SLIDE 2 · LA SCELTA: cosa ho scelto di fare e perché (il ragionamento, non l'elenco dei servizi).
+SLIDE 3 · COSA È CAMBIATO: cosa è cambiato davvero per il cliente + un solo invito.
+Ogni slide con Titolo: e Testo:. Solo fatti dati nella nota; quello che manca tra [parentesi]. Poi CAPTION: breve con lo stesso invito, e CONSIGLI GRAFICI: una riga per slide.${V3_KW}`;
+  const pl=b==="linkedin"?"LinkedIn":b==="facebook"?"Facebook":"Instagram";
+  return `\n\nFORMATO: post ${pl} (caption). Prima riga concreta, che si legge prima di "altro". Un dettaglio utile che il contenuto può sostenere. Frasi corte, a capo frequenti. Una sola azione finale. Testo semplice senza markdown.${V3_KW}`}
+function v3Cli(cl){const k=cl||(isSolo()?"__me":"");const p=k&&cliProfiles()[k];if(!p)return k?`\n\nSCHEDA CLIENTE: ${k}.`:"";
+  const L=[],one=s=>String(s||"").replace(/\s*\n+\s*/g,"; ").trim();
+  L.push(k==="__me"?"Brand personale dell'autore (creator).":"Cliente: "+k+(p.niche?" · "+p.niche:"")+(p.zone?" · "+p.zone:"")+".");
+  if(p.pos)L.push("POSIZIONAMENTO (il punto di vista, non la lista degli argomenti; nessuna frase da ripetere): "+one(p.pos).slice(0,700));
+  if(p.perche)L.push("Perché sceglierlo: "+one(p.perche));
+  if(p.target)L.push("Pubblico: "+one(p.target));
+  if(p.serv)L.push("Servizi e prodotti (nomi, prezzi e condizioni solo come scritti qui): "+one(p.serv).slice(0,900));
+  if(p.focus)L.push("Su cosa puntare adesso: "+one(p.focus));
+  {const mai=[...String(p.mai??"").split(/\n+/),p.avoid||""].map(s=>s.trim()).filter(Boolean);if(mai.length)L.push('LISTA "MAI": '+mai.join("; "))}
+  if(p.req)L.push("Richieste del cliente: "+one(p.req));
+  if(p.dritte)L.push("DRITTE DELL'AUTORE (come scrivere per questo cliente, non di cosa parlare): "+one(p.dritte).slice(0,1200));
+  if(p.call)L.push("Come parla il cliente (estratto della call, per il registro; non inventare fatti): "+one(p.call).slice(0,600));
+  {const tp=(p.top||[]).filter(c=>c.nota).slice(0,4);if(tp.length)L.push("Reel che hanno funzionato (modello per ritmo e tipo di gancio, mai per l'argomento): "+tp.map(c=>c.nota+(c.num?" ("+c.num+")":"")).join(" · "))}
+  {const g=(p.ganci||[]).slice(0,5);if(g.length)L.push("Ganci che hanno funzionato (struttura, non da ricopiare): "+g.map(x=>"«"+x.t+"»").join(" · "))}
+  {const S=cliLinks(cl).slice(0,5);if(S.length)L.push("Spunti salvati dall'autore (spirito, non copiare): "+S.map(n=>n.title+(n.nota?" ("+n.nota+")":"")).join(" · "))}
+  L.push(`Schemi di racconto utili per Creare fiducia e Vendere, solo con fatti veri e adattati al settore: «Il [prodotto] che non faccio più perché…» · «Nessuno lo sceglieva finché…» · «Mi hanno chiesto di fare come altri e…» · «Questo cliente mi ha emozionato quando…» · «L'ho creato per [persona cara] e poi…».`);
+  return "\n\nSCHEDA CLIENTE:\n- "+L.join("\n- ")}
+const v3Prompt=(k,tr,cl)=>`${V3_BASE}${v3Mod(k,tr)}${v3Cli(cl)}${perfCtx(cl)}${dritteCtx()}${/^(reel|tiktok)/.test(baseK(k))?vidCtx(cl)+(genFun?FUN_ON:""):""}${langRule()}\nRispondi solo con il testo finale, senza preamboli.\n\nNOTA (il brief di questo contenuto):\n${tr}`;
+const IDEA_LS=`\nPER OGNI IDEA decidi anche, e aggiungilo nel JSON: "loop": true solo se il tema contiene una curiosità vera da svelare (un dettaglio, un prima e dopo, il risultato di una prova), false se è una risposta diretta, una promo o un consiglio veloce; "slide": solo per i caroselli, un numero da 2 a 8, tante quante servono senza allungare (2-3 per una promo o un'idea semplice, 5-7 per un metodo o un confronto).`;
+const promptFor=(k,tr,cl)=>isV3(k)?v3Prompt(k,tr,cl):`${M().writer} Trasforma questa nota (una trascrizione vocale con possibili esitazioni, oppure un testo scritto) in: ${FORMATS[k].p}.${kwRule(k)}${useML(k)?"\n"+MANULAB_VOICE:""}${useML(k)?ctxFor(cl)+perfCtx(cl)+dritteCtx()+(genFun&&String(k).startsWith("reel")?FUN_ON:FUN_OFF)+QUALITY:""}${String(k).startsWith("reel")?vidCtx(cl):""}\n${styleText(useML(k)?"completa":"")}${voiceText()}\nMantieni le idee dell'autore, non inventare fatti. Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nNOTA:\n${tr}`;
 /* Capisce dal vocale formato, tipo di video, tono e cliente (solo parole chiave, nessun costo) */
 function guessFromTr(tr){const t=" "+String(tr||"").toLowerCase()+" ",g={};
   if(/tik ?tok/.test(t))g.plat="tiktok";else if(/linkedin/.test(t))g.plat="linkedin";else if(/facebook/.test(t))g.plat="facebook";
