@@ -840,6 +840,19 @@ body.recOn #composer #dkMic{display:none}
   body.dvm .typeTabs::-webkit-scrollbar{display:none}
   body.dvm .typeTabs button{flex:none;white-space:nowrap}
 }
+/* Settimana in orizzontale (9 dic) */
+#calWeekV{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;align-items:stretch;flex-direction:initial}
+#calWeekV .wkDay{scroll-snap-align:start;padding:8px;min-height:180px;min-width:0}
+#calWeekV .wkDH{flex-direction:column;align-items:flex-start;gap:0;border-bottom:1px solid var(--line);padding-bottom:6px}
+#calWeekV .wkDH b{font-size:14px}#calWeekV .wkDH small{color:var(--accent);font-size:12px}
+#calWeekV .wkFree{font-size:12.5px;padding:6px 8px;align-items:flex-start}
+#calWeekV .wkAdd{margin-top:auto;font-size:13px;padding:6px}
+#calWeekV .calItem,#calWeekV .calRowW{min-width:0;overflow-wrap:break-word}
+#calWeekV .calItem{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 0}
+#calWeekV .calItem>div{min-width:0;width:100%}#calWeekV .calItem b,#calWeekV .calItem small{font-size:14px;line-height:1.25;display:block;white-space:normal;overflow:visible;text-overflow:clip}#calWeekV .calItem small{font-size:12.5px}#calWeekV .calItem,#calWeekV .ideaTags{max-width:100%}
+#calWeekV .calItem small:empty{display:none}#calWeekV .calItem .pill{font-size:11.5px}
+#calWeekV .ideaTags{flex-wrap:wrap;gap:4px}#calWeekV .ideaTags *{font-size:11.5px}
+@media(max-width:979px){#calWeekV{grid-template-columns:repeat(7,62%);margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px}}
 /* Tag e Personale/Lavoro nelle liste (8 dic) */
 .rTag{display:inline-block;border:0;background:var(--accent-soft,#eaf6ef);color:var(--accent-strong,#167f45);font:600 12px/1.2 Figtree,sans-serif;padding:3px 8px;border-radius:999px;margin:0 4px 2px 0;cursor:pointer;white-space:nowrap}
 .rSub .rTag{margin-left:6px;font-size:11px;padding:2px 7px}
@@ -1107,7 +1120,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · contenuto tuo nel calendario</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 9 dic · settimana in orizzontale</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2123,13 +2136,14 @@ function renderWeekV(card){const W=$("calWeekV");W.innerHTML="";const td=today()
   const ms=[...new Set([a.slice(0,7),b.slice(0,7)])],free=PERS?[]:ms.flatMap(m=>packFree(m)).filter(x=>(!calCli||packCli(x.k)===calCli)&&x.ds>=a&&x.ds<=b);
   let cardPlaced=false;
   for(let i=0;i<7;i++){const ds=addD(a,i),D=document.createElement("div");D.className="wkDay"+(ds===td?" today":"")+(ds<td?" past":"");D.dataset.ds=ds;
-    D.innerHTML='<div class="wkDH"><b></b><small></small></div>';D.querySelector("b").textContent=new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"short"});D.querySelector("small").textContent=ds===td?"Oggi":"";
-    const its=cs.filter(n=>n.pub===ds).sort((x,y)=>(x.client||"").localeCompare(y.client||""));its.forEach(n=>D.append(calRow(n)));
+    D.innerHTML='<div class="wkDH"><b></b><small></small></div>';D.querySelector("b").textContent=new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});D.querySelector("small").textContent=ds===td?"Oggi":"";
+    const its=cs.filter(n=>n.pub===ds).sort((x,y)=>(x.client||"").localeCompare(y.client||""));its.forEach(n=>{const r=calRow(n),sm=r.querySelector(".calItem small");if(sm)sm.textContent=calCli?"":(n.client||"");D.append(r)});
     free.filter(x=>x.ds===ds).forEach(x=>{const g=suggestFor(x.k,ds),f=document.createElement("div");f.className="wkFree";f.textContent="◇ Da fare"+(calCli?"":" · "+packName(x.k))+": "+fmtNice(g.f)+" per "+g.ob.toLowerCase();D.append(f)});
     if(!its.length&&!free.some(x=>x.ds===ds)&&ds<td){const e=document.createElement("p");e.className="wkEmpty";e.textContent="Niente";D.append(e)}
-    if(ds>=td&&!PERS){const ad=document.createElement("button");ad.type="button";ad.className="wkAdd";const on=calDay===ds;ad.setAttribute("aria-pressed",on);ad.textContent=on?"✕ Chiudi":its.length?"+ Aggiungi o cambia":"+ Aggiungi un contenuto";ad.onclick=()=>{calDay=calDay===ds?"":ds;calM=ds.slice(0,7);renderCal();if(calDay)setTimeout(()=>W.querySelector(`[data-ds="${ds}"]`)?.scrollIntoView({behavior:"smooth",block:"start"}),40)};D.append(ad)}
-    W.append(D);if(calDay===ds){D.after(card);card.hidden=false;cardPlaced=true}}
-  if(!cardPlaced){card.hidden=true;W.after(card)}}
+    if(ds>=td&&!PERS){const ad=document.createElement("button");ad.type="button";ad.className="wkAdd";const on=calDay===ds;ad.setAttribute("aria-pressed",on);ad.textContent=on?"✕ Chiudi":"+ Aggiungi";ad.onclick=()=>{calDay=calDay===ds?"":ds;calM=ds.slice(0,7);renderCal();if(calDay)setTimeout(()=>$("calAdd")?.scrollIntoView({behavior:"smooth",block:"start"}),60)};D.append(ad)}
+    W.append(D);if(calDay===ds){W.after(card);card.hidden=false;cardPlaced=true}}
+  if(!cardPlaced){card.hidden=true;W.after(card)}
+  const t=W.querySelector(".wkDay.today")||W.querySelector(`[data-ds="${calDay}"]`);if(t&&W.scrollWidth>W.clientWidth)W.scrollLeft=Math.max(0,t.offsetLeft-W.offsetLeft-8)}
 var statoSel="";
 function renderStatoV(){const B=$("calStatoV");B.innerHTML="";const td=today(),base=contents().filter(n=>calByC(n)&&!n.stw&&!n.memo&&(n.st||"idea")!=="idea");
   const inM=base.filter(n=>n.pub&&n.pub.slice(0,7)===calM).sort((x,y)=>x.pub.localeCompare(y.pub)),isLate=n=>n.pub&&n.pub<td&&!isFatto(n),late=base.filter(isLate).sort((x,y)=>x.pub.localeCompare(y.pub));
