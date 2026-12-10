@@ -867,6 +867,7 @@ body.recOn #composer #dkMic{display:none}
 .ccCh{font-size:14px;font-weight:700;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
 .calCliBox .ccBar select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
 /* Spunta correzione nota (10 dic) */
+#composer>.lblRow .fixPill[aria-pressed="false"]{background:#fff6e0;border-color:#e8c46a;color:#7a5a00}
 .fixTog{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;margin-top:2px}
 .fixTog input{width:24px;height:24px;accent-color:var(--accent,#1e9a55);flex:0 0 24px;margin:0}
 .fixTog span{display:flex;flex-direction:column;line-height:1.25}.fixTog b{font-size:16px}.fixTog small{font-size:13px;color:var(--muted)}
@@ -921,7 +922,7 @@ body.recOn #composer #dkMic{display:none}
 
     <div class="composer" id="composer">
       <div class="planBanner" id="planBanner" hidden><span></span><button id="planX" aria-label="Annulla la data">✕</button></div>
-      <div class="lblRow"><label class="lbl" for="transcript">Scrivi, incolla o detta</label><button type="button" class="photoBtn" data-for="transcript">📷 Da una foto</button></div>
+      <div class="lblRow"><label class="lbl" for="transcript">Scrivi, incolla o detta</label><button type="button" class="photoBtn" data-for="transcript">📷 Da una foto</button><button type="button" class="photoBtn fixPill" id="fixPill" aria-pressed="true"></button></div>
       <textarea id="transcript" rows="3"></textarea>
       <button class="btn big" id="go">Crea nota</button>
       <div class="deskRec"><button type="button" class="btn ghost" id="dkMic">🎙 Detta</button><button type="button" class="btn ghost" id="dkUp">📁 Carica audio</button></div>
@@ -1137,7 +1138,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 10 dic · spunta correggi la nota</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 10 dic · correggi sì/no sotto il testo</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -4237,7 +4238,9 @@ document.querySelectorAll(".levelBtn").forEach(b=>b.onclick=()=>{const t=pending
   st.level=b.dataset.l;saveStyle();createNote(t,f)});
 $("go").onclick=openSheet;
 const fixH=()=>{$("noteFixH").textContent=$("noteFix").checked?"Sistemo errori e parole capite male (qualche secondo in più)":"Spenta: la salvo subito così com'è, senza correzioni"};
-$("noteFix").checked=raw.get("noteFix",true);fixH();$("noteFix").onchange=e=>{raw.set("noteFix",e.target.checked);fixH()};
+const fixPill=()=>{const on=raw.get("noteFix",true);$("noteFix").checked=on;fixH();const b=$("fixPill");b.setAttribute("aria-pressed",on);b.textContent=on?"✍️ Correggi: sì":"⚡ Correggi: no";b.title=on?"La nota viene corretta (qualche secondo in più)":"La nota si salva subito così com'è"};
+fixPill();$("noteFix").onchange=e=>{raw.set("noteFix",e.target.checked);fixPill()};
+$("fixPill").onmousedown=e=>e.preventDefault();$("fixPill").onclick=()=>{raw.set("noteFix",!raw.get("noteFix",true));fixPill()};
 function quickNote(){const tr=$("transcript").value.trim();if(!tr)return;const client=clientsOn()?$("sClient").value.trim():"";const w=tr.replace(/\s+/g," ").split(" ");
   const n={id:"n"+Date.now(),at:Date.now(),tr,out:{pulito:tr},type:"nota",client,title:w.slice(0,7).join(" ")+(w.length>7?"…":""),tags:[],quick:true};if(lastAudio){n.audio=lastAudio;lastAudio=null}
   closeSheet();$("transcript").value="";$("status").textContent="";$("timer").textContent="00:00";$("composer")&&$("composer").classList.remove("has");saveNote(n);audTrim();renderList();openNote(n)}
