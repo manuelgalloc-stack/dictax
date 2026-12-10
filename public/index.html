@@ -19,7 +19,7 @@
 :root{
   --bg:#ffffff; --surface:#ffffff; --paper:#f6f8f7; --fg:#111714; --muted:#5a6560; --line:#e3e7e4;
   --deck:#17261e; --deck-fg:#e3efe6; --deck-muted:#8ea596;
-  --accent:#1e9a55; --accent-strong:#167f45; --accent-soft:#eaf6ef; --on-accent:#ffffff; --danger:#b3261e; --t-nota:#d64541; --t-attivita:#2f6fdb; --t-contenuto:#1e9a55; --t-link:#d9741e; --warn-bg:#fff2c2; --warn-fg:#7a5600;
+  --accent:#1e9a55; --accent-strong:#167f45; --accent-soft:#eaf6ef; --on-accent:#ffffff; --danger:#b3261e; --t-nota:#2f6fdb; --t-attivita:#2f6fdb; --t-contenuto:#1e9a55; --t-link:#d9741e; --warn-bg:#fff2c2; --warn-fg:#7a5600;
   --serif:"Young Serif",Georgia,serif; --body:"Figtree",ui-sans-serif,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
@@ -567,7 +567,7 @@ h1{font-size:24px}.sheet h2{font-size:24px}
 .obN{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1;color:var(--fg)}.obN i{font-style:normal;font-size:9px;font-weight:600;color:#3d5246;margin-top:2px}
 .cIni{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex:none;margin:0 5px 0 -5px}
 .pill.client{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line);color:#3d4742}
-.fThumb{width:40px;height:40px;border-radius:11px;background:#eaf6ef;display:flex;align-items:center;justify-content:center;flex:none}.fThumb.grey{background:#f1f4f2}.fThumb.k-nota{background:#fdecea}.fThumb.k-link{background:#fdf0e2}.fThumb svg{width:24px;height:24px}
+.fThumb{width:40px;height:40px;border-radius:11px;background:#eaf6ef;display:flex;align-items:center;justify-content:center;flex:none}.fThumb.grey{background:#f1f4f2}.fThumb.k-nota{background:#e8f0fc}.fThumb.k-link{background:#fdf0e2}.fThumb svg{width:24px;height:24px}
 
 .typeTabs{flex-wrap:nowrap!important;gap:22px!important;border-bottom:1px solid #eef1ef;width:100%}
 .typeTabs button{border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;padding:6px 0 10px!important;color:var(--muted)!important;font-weight:500!important}
@@ -1140,7 +1140,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 10 dic · colori: link arancio, contenuto verde, nota rossa</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 10 dic · note blu</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3790,7 +3790,7 @@ car:'<svg viewBox="0 0 24 24"><rect x="8" y="4" width="13" height="13" rx="2.5" 
 post:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="#bfe3cd" stroke="#167f45" stroke-width="1.5"/><path d="M7 16l3.5-4 2.5 3 2-2 2.5 3" fill="none" stroke="#167f45" stroke-width="1.5" stroke-linejoin="round"/></svg>',
 st:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#bfe3cd" stroke="#167f45" stroke-width="1.5" stroke-dasharray="4 2.2"/><circle cx="12" cy="12" r="3" fill="#167f45"/></svg>',
 memo:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4742" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
-nota:'<svg viewBox="0 0 24 24" fill="none" stroke="#d64541" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h4"/></svg>',
+nota:'<svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h4"/></svg>',
 link:'<svg viewBox="0 0 24 24" fill="none" stroke="#d9741e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'};
 function ftKind(n){const t=typeOf(n);if(t==="link")return"link";if(t!=="contenuto")return"nota";if(n.memo)return"memo";if(n.stw||n.out?.storie&&Object.keys(n.out).length===1)return"st";const f=(fmtOfN(n)||"")+" "+(n.tags||[]).join(" ");return/reel|tiktok|video/i.test(f)?"reel":/carosel|caso/i.test(f)?"car":/stori/i.test(f)?"st":"post"}
 function ftThumb(n){const k=ftKind(n),s=document.createElement("span");s.className="fThumb "+(k==="memo"?"grey":k==="nota"||k==="link"?"k-"+k:"");s.innerHTML=FT_SVG[k];s.setAttribute("aria-hidden","true");return s}
