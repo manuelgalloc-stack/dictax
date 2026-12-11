@@ -868,6 +868,25 @@ body.recOn #composer #dkMic{display:none}
 .calCliBox .ccBar select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
 /* Colori dei tipi (10 dic) */
 .snSvg{display:inline-flex;align-items:center;justify-content:center}.snSvg svg{width:20px;height:20px}
+/* Tema della settimana (11 dic) */
+.tswBox{display:flex;flex-direction:column;gap:10px;border:2px solid var(--accent,#1e9a55)}
+.tswHead{display:flex;align-items:center;gap:8px}.tswHead b{font-size:18px}.tswPrem{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#111714;color:#fff;border-radius:999px;padding:3px 8px}
+.tswCli{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tswInfo{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}.tswInfo p{margin:0 0 2px}.tswSl{display:flex;gap:10px;align-items:baseline;padding:6px 10px;background:var(--paper);border-radius:10px;color:var(--fg)}.tswSl b{min-width:58px;text-transform:capitalize}
+#tswTema{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;resize:vertical}
+.tswRow{display:grid;grid-template-columns:auto 1fr;gap:8px}.tswRow .btn{white-space:normal;height:auto;min-height:48px}.tswRow .recOn{background:#fdecea;color:#b3261e;border-color:#b3261e}
+.tswReady{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;padding:12px 14px;border-radius:14px;border:0;background:var(--accent,#1e9a55);color:#fff;cursor:pointer}.tswReady span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.tswReady small{opacity:.9;font-size:13px}.tswReady i{font-style:normal;font-weight:700;white-space:nowrap}
+.tswMsg{margin:0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700}
+.tswView{background:var(--paper)}.tswView>*{max-width:760px;margin-left:auto;margin-right:auto}.tswTop{padding:4px 0 6px}.tswView h1{margin:6px auto 2px}.tswSub{margin:0 auto 4px;font-weight:700}
+.tswCard{display:flex;flex-direction:column;gap:8px;margin-top:14px;background:#fff}.tswCard.ok{border-color:var(--accent,#1e9a55);box-shadow:0 0 0 1px var(--accent,#1e9a55)}
+.tswCH{display:flex;flex-direction:column;gap:4px}.tswCH>b{text-transform:capitalize;font-size:15px;color:var(--muted)}.tswCard h3{margin:0;font-size:19px}
+.tswVote{background:#fff6e0!important}.tswVote.good{background:var(--accent-soft)!important;color:var(--accent-strong)}
+.tswTxt{white-space:pre-wrap;font-size:15px;line-height:1.5;max-height:260px;overflow:hidden;position:relative;mask-image:linear-gradient(#000 70%,transparent)}.tswTxt.open{max-height:none;mask-image:none}
+.tswMore{align-self:flex-start;border:0;background:none;color:var(--accent-strong);font:inherit;font-weight:700;padding:0;cursor:pointer}
+.tswEd{width:100%;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.tswBtns{display:flex;flex-wrap:wrap;gap:6px}.tswBtns .on{background:var(--accent,#1e9a55);color:#fff;border-color:var(--accent,#1e9a55)}.tswBtns input[type=date]{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px}
+.tswFoot{display:flex;flex-direction:column;gap:8px;align-items:center;position:sticky;bottom:-40px;padding:14px 0 30px;background:linear-gradient(transparent,var(--paper) 30%)}.tswFoot .btn.big{width:100%}.tswNo{color:var(--danger)!important}
+body.tswOn{overflow:hidden}
 /* Spunta correzione nota (10 dic) */
 #composer>.lblRow .fixPill[aria-pressed="false"]{background:#fff6e0;border-color:#e8c46a;color:#7a5a00}
 .fixTog{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;margin-top:2px}
@@ -1034,6 +1053,7 @@ body.recOn #composer #dkMic{display:none}
     <div class="mMonth"><button id="calPrev" aria-label="Mese precedente">‹</button><b id="calLbl"></b><button id="calNext" aria-label="Mese successivo">›</button></div>
     <button class="btn ghost sm" id="calExport" type="button" style="align-self:flex-start">📤 Esporta il mese: piano per il cliente o scaletta</button>
     <div class="calObj" id="calObj" hidden></div>
+    <div class="card tswBox" id="tswBox" hidden></div>
     <div class="card planBox" id="planBox" hidden></div>
     <div class="calViews" id="calViews" role="tablist"><button type="button" data-v="week">📅 Settimana</button><button type="button" data-v="month">🗓 Mese</button><button type="button" data-v="stato">📋 Per stato</button><button type="button" data-v="nodate">💡 Senza data</button></div>
     <div class="wkNav" id="wkNav"><button type="button" id="wkPrev" aria-label="Settimana precedente">‹</button><b id="wkLbl"></b><button type="button" id="wkNext" aria-label="Settimana successiva">›</button></div>
@@ -1140,7 +1160,7 @@ body.recOn #composer #dkMic{display:none}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 10 dic · note blu</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 11 dic · tema della settimana</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1634,7 +1654,7 @@ function loadMode(){
 const fmts=()=>[...JOBS[job].f,...M().formats];
 const folders=()=>[...M().folders,...customFolders];
 const examples=()=>store.get("notes",[]).length>=3?[]:(mode==="creator"?[...EXAMPLES.note,...EXAMPLES.creator]:EXAMPLES.note).filter(e=>!exEdits[e.id]?.deleted).map(e=>({...e,...(exEdits[e.id]||{})}));
-const allNotes=()=>[...store.get("notes",[]),...examples()];
+const allNotes=()=>[...store.get("notes",[]).filter(n=>!n.prop),...examples()];
 const allStyles=()=>{const o={};M().styles.forEach(k=>o[k]=BASE_STYLES[k]);customStyles.forEach(s=>o[s.id]={n:s.n,rule:s.rule,custom:true});return o};
 /* Server di Dictax */
 async function api(path,opts={}){
@@ -2136,7 +2156,93 @@ var calView=(()=>{try{return localStorage.getItem("dx1_calView")||"week"}catch{r
 const monISO=ds=>{const d=new Date(ds+"T12:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return isoD(d)};
 const addD=(ds,n)=>{const d=new Date(ds+"T12:00");d.setDate(d.getDate()+n);return isoD(d)};
 const calKey=()=>isSolo()?"__me":(calCli&&calCli!=="__pers"?calCli:"");
-function calViewApply(){const V=calView,PERS=calCli==="__pers";if(!calWkS)calWkS=monISO(today());
+/* 🎯 Tema della settimana (Premium; per ora solo per l'amministratore): un tema dettato → tutti i contenuti della settimana scritti, proposti in una pagina, poi nel calendario */
+const TSW_ON=()=>isAdm&&mode==="creator";
+const propNotes=id=>store.get("notes",[]).filter(n=>n.prop&&(!id||n.prop===id));
+let tswK="",tswBusy=null,tswMr=null,tswTxt="",tswMsg="";const tswRe=new Set();
+const tswKeys=()=>isSolo()?["__me"]:Object.keys(cliProfiles()).filter(k=>k!=="__me");
+const tswDay=ds=>new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+const TSW_ORD=["Farsi conoscere","Creare fiducia","Vendere"];
+function tswPlan(k){const p=cliProfiles()[k]||{},W=Math.min(7,wkOf(p)||3),days=(p.days&&p.days.length?[...p.days].sort((a,b)=>a-b):WK_DEF[W]||[0,2,4]),cl=packCli(k),td=today();
+  for(let w=0;w<8;w++){const mon=addD(monISO(td),w*7),sun=addD(mon,6);
+    const inW=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub&&n.pub>=mon&&n.pub<=sun&&(n.st||"idea")!=="idea"),taken=new Set(inW.map(n=>n.pub)),need=W-inW.length;if(need<=0)continue;
+    const free=days.map(i=>addD(mon,i)).filter(ds=>!taken.has(ds));if(!free.length||free.some(ds=>ds<=td))continue;
+    const ds=free.slice(0,need),obs=inW.map(n=>n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n))).filter(Boolean),tot=inW.length+ds.length,want=[];
+    const cnt=o=>obs.filter(x=>x===o).length+want.filter(x=>x===o).length;
+    for(let i=0;i<ds.length;i++){let o;if(tot>=3&&!cnt("Vendere"))o="Vendere";else if(tot>=2&&!cnt("Creare fiducia"))o="Creare fiducia";else if(!cnt("Farsi conoscere"))o="Farsi conoscere";else o=[...TSW_ORD].sort((a,b)=>cnt(a)-cnt(b))[0];want.push(o)}
+    want.sort((a,b)=>TSW_ORD.indexOf(a)-TSW_ORD.indexOf(b));return{mon,sun,slots:ds.map((d,i)=>({ds:d,ob:want[i],f:OB_FMT[want[i]]}))}}
+  return null}
+async function tswIdeas(k,tema,slots,avoid){const cl=packCli(k),nm=packName(k);
+  const list=slots.map((s,i)=>`${i+1}) ${tswDay(s.ds)}: ${fmtNice(s.f)} per ${s.ob.toLowerCase()}`).join("\n");
+  const r=await sampleFn.json(`Sei lo stratega di contenuti di ManuLab. L'autore ha dettato il TEMA DELLA SETTIMANA per ${k==="__me"?"il brand personale del creator":nm}:\n«${tema}»\n\nPrepara ${slots.length===1?"1 idea":slots.length+" idee"} di contenuto, ${slots.length===1?"su":"TUTTE su"} questo tema, una per ogni uscita qui sotto, con formato e obiettivo OBBLIGATORI e nello stesso ordine:\n${list}\nRegole: ogni idea guarda il tema da un lato diverso (niente doppioni); il legame con il tema è chiaro e sensato per un cliente vero, mai forzato; l'idea per vendere presenta un prodotto o servizio vero del cliente legato al tema (prezzi solo se l'autore li ha detti); solo fatti veri, niente inventato.${avoid?" Non ripetere queste idee: "+avoid+".":""}${slots.some(s=>s.f==="reel")?` Per i Reel indica "video", il tipo di video, tra: ${vstyFor(k).map(v=>v[1].replace(/^\S+ /,"")).join(", ")}.`:""}${novTxt(k,slots.length)}${STRAT}${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}\nIl tema dettato dall'autore viene prima di tutte le altre indicazioni.\nRispondi solo con JSON {"idee":[{"titolo":"...","gancio":"prima frase, semplice come detta a un amico","angolo":"cosa raccontare, in una frase","video":"solo per i Reel","loop":false,"slide":5}]} con esattamente ${slots.length} ${slots.length===1?"idea":"idee"} nell'ordine dato.`);
+  const L=(r?.idee||[]).filter(x=>x&&x.titolo);if(L.length<slots.length)throw new Error("non ho ricevuto tutte le idee, riprova");return L.slice(0,slots.length)}
+function tswNote(k,tema,s,x,pid){const t=tema.length>40?tema.slice(0,38)+"…":tema;const n=planIdea(k,{...x,formato:fmtNice(s.f),obiettivo:s.ob,tema:t},s.ds);
+  n.prop=pid;n.propT=tema;n.tr+="\nTema della settimana scelto dall'autore: "+tema;n.tags=[...new Set([...(n.tags||[]),"Tema della settimana"])];saveNote(n);return n}
+async function tswRun(k,tema){const pl=tswPlan(k);if(!pl)throw new Error("non trovo giorni liberi nelle prossime settimane per questo cliente");const pid="p"+Date.now();let lock=null;
+  try{lock=await navigator.wakeLock?.request("screen")}catch{}
+  try{tswBusy={k,step:"Penso alle idee della settimana…"};renderTsw();const ideas=await tswIdeas(k,tema,pl.slots,"");const ns=pl.slots.map((s,i)=>tswNote(k,tema,s,ideas[i],pid));
+    tswBusy.step="Scrivo i "+ns.length+" contenuti e do il voto a ciascuno…";renderTsw();
+    await Promise.all(ns.map(n=>writeIdea(n).catch(e=>{n.propErr=errMsg(e);saveNote(n)})));tswTxt="";
+    if(document.hidden&&"Notification" in window&&Notification.permission==="granted")try{new Notification("Dictax",{body:"La proposta della settimana è pronta"})}catch{}
+    openTsw(pid)}
+  finally{tswBusy=null;try{lock?.release()}catch{}renderTsw()}}
+function renderTsw(){const B=$("tswBox");if(!B)return;if(!TSW_ON()||calCli==="__pers"||calView!=="week"){B.hidden=true;return}B.hidden=false;B.innerHTML="";
+  const G={};propNotes().forEach(n=>(G[n.prop]=G[n.prop]||[]).push(n));
+  Object.entries(G).forEach(([pid,ns])=>{const r=document.createElement("button");r.type="button";r.className="tswReady";r.innerHTML='<span><b>📋 Proposta della settimana da guardare</b><small></small></span><i>Aprila ›</i>';
+    r.querySelector("small").textContent="«"+ns[0].propT+"»"+(ns[0].client?" · "+ns[0].client:"")+" · "+ns.length+" contenuti";r.onclick=()=>openTsw(pid);B.append(r)});
+  if(tswMsg){const m=document.createElement("p");m.className="tswMsg";m.textContent=tswMsg;B.append(m);tswMsg=""}
+  const h=document.createElement("div");h.className="tswHead";h.innerHTML='<b>🎯 Tema della settimana</b><span class="tswPrem">Premium</span>';B.append(h);
+  if(tswBusy){const p=document.createElement("p");p.className="status tswWait";p.textContent="⏳ "+tswBusy.step+" Ci vuole circa un minuto.";B.append(p);return}
+  const keys=tswKeys();if(!keys.length){const p=document.createElement("p");p.className="help";p.textContent="Prima crea un cliente nella sezione Clienti.";B.append(p);return}
+  if(calCli&&keys.includes(calCli))tswK=calCli;if(!keys.includes(tswK))tswK=keys[0];
+  if(keys.length>1){const S=document.createElement("select");S.className="tswCli";keys.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent="Per "+packName(k);S.append(o)});S.value=tswK;S.onchange=()=>{tswK=S.value;renderTsw()};B.append(S)}
+  const pl=tswPlan(tswK),info=document.createElement("div");info.className="tswInfo";
+  if(pl){const t=document.createElement("p");t.textContent="Detta il tema e ti scrivo i contenuti della settimana "+new Date(pl.mon+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:pl.mon.slice(5,7)===pl.sun.slice(5,7)?undefined:"short"})+" – "+new Date(pl.sun+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"})+":";info.append(t);
+    pl.slots.forEach(s=>{const r=document.createElement("div");r.className="tswSl";r.innerHTML="<b></b><span></span>";r.querySelector("b").textContent=new Date(s.ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});r.querySelector("span").textContent=fmtNice(s.f)+" · "+obIc(s.ob);info.append(r)})}
+  else info.textContent="Non trovo giorni liberi nelle prossime settimane per "+packName(tswK)+".";B.append(info);if(!pl)return;
+  const ta=document.createElement("textarea");ta.id="tswTema";ta.rows=3;ta.placeholder="Es. questa settimana parliamo dei regali di Natale per chi porta gli occhiali";ta.value=tswTxt;ta.oninput=()=>tswTxt=ta.value;B.append(ta);
+  const row=document.createElement("div");row.className="tswRow";const mic=document.createElement("button");mic.type="button";mic.className="btn ghost";mic.textContent=tswMr?"⏹ Ho finito":"🎙 Dettalo";
+  const go=document.createElement("button");go.type="button";go.className="btn";go.textContent="✨ Preparami la settimana";row.append(mic,go);B.append(row);const st=document.createElement("p");st.className="status";st.id="tswStat";B.append(st);
+  mic.onclick=async()=>{if(tswMr){tswMr.stop();return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){st.textContent="Questo browser non permette di registrare: scrivi qui sopra.";return}
+    let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{st.textContent="Serve il permesso del microfono.";return}
+    const type=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(t=>window.MediaRecorder.isTypeSupported?.(t))||"",ch=[];tswMr=new MediaRecorder(stream,type?{mimeType:type}:undefined);
+    tswMr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};tswMr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());tswMr=null;mic.textContent="🎙 Dettalo";mic.classList.remove("recOn");
+      try{await callToText(new Blob(ch,{type:ch[0]?.type||type||"audio/webm"}),{ta,stat:st,diary:true,msg:"✓ Fatto. Ora tocca \"✨ Preparami la settimana\"."});tswTxt=ta.value}catch(e){st.textContent="Non sono riuscito a trascrivere: "+errMsg(e)}};
+    tswMr.start();mic.textContent="⏹ Ho finito";mic.classList.add("recOn");st.textContent="🎙 Sto ascoltando… parla, poi tocca \"Ho finito\"."};
+  go.onclick=async()=>{const tema=ta.value.trim();if(tema.length<4){st.textContent="Prima scrivi o detta il tema della settimana.";ta.focus();return}
+    try{await tswRun(tswK,tema)}catch(e){renderTsw();const s=$("tswStat");if(s)s.textContent="Non ci sono riuscito: "+errMsg(e)}}}
+function tswClose(){$("tswView")?.remove();document.body.classList.remove("tswOn");try{renderCal()}catch{}}
+function openTsw(pid){const ns=propNotes(pid).sort((a,b)=>(a.pub||"").localeCompare(b.pub||""));let V=$("tswView");
+  if(!ns.length){tswClose();return}if(!V){V=document.createElement("div");V.id="tswView";V.className="docView tswView";document.body.append(V)}document.body.classList.add("tswOn");
+  const y=V.scrollTop;V.innerHTML="";const top=document.createElement("div");top.className="tswTop";const bk=document.createElement("button");bk.type="button";bk.className="btn ghost sm";bk.textContent="← Torna al calendario";bk.onclick=tswClose;top.append(bk);V.append(top);
+  const h=document.createElement("h1");h.textContent="📋 Proposta della settimana";const sub=document.createElement("p");sub.className="tswSub";sub.textContent="«"+ns[0].propT+"»"+(ns[0].client?" · "+ns[0].client:"");
+  const hp=document.createElement("p");hp.className="help";hp.textContent="Guarda i contenuti: puoi rifarli, modificarli o cambiare giorno. Quando ti piacciono tocca \"Metti tutto nel calendario\".";V.append(h,sub,hp);
+  const k0=n=>isSolo()?"__me":(n.client||"");
+  ns.forEach(n=>{const C=document.createElement("div");C.className="card tswCard"+(n.propOk?" ok":"");const mk=mainKey(n),txt=mk?String(n.out[mk]||""):"",busy=tswRe.has(n.id);
+    const hd=document.createElement("div");hd.className="tswCH";const d=document.createElement("b");d.textContent=tswDay(n.pub);hd.append(d);
+    const tg=document.createElement("div");tg.className="ideaTags";[fmtNice(n.idea?.formato||"instagram"),obIc(faseLbl(n.idea?.fase||""))].forEach(t=>{const s=document.createElement("span");s.className="iTag";s.textContent=t;tg.append(s)});
+    if(n.check&&n.check.voto){const v=document.createElement("span");v.className="iTag tswVote"+(n.check.voto>=8?" good":"");v.textContent="⭐ Voto "+n.check.voto+"/10";tg.append(v)}hd.append(tg);C.append(hd);
+    const t=document.createElement("h3");t.textContent=n.title;C.append(t);
+    if(busy||(!txt&&!n.propErr)){const p=document.createElement("p");p.className="status";p.textContent="⏳ Sto scrivendo questo contenuto…";C.append(p)}
+    else if(!txt){const p=document.createElement("p");p.className="status";p.textContent="Non sono riuscito a scriverlo ("+n.propErr+"): tocca 🔄 Rifallo.";C.append(p)}
+    else{const tx=document.createElement("div");tx.className="tswTxt";tx.textContent=txt;C.append(tx);if(txt.length>420){const m=document.createElement("button");m.type="button";m.className="tswMore";m.textContent="Leggi tutto ▾";m.onclick=()=>{const o=tx.classList.toggle("open");m.textContent=o?"Chiudi ▴":"Leggi tutto ▾"};C.append(m)}}
+    const R=document.createElement("div");R.className="tswBtns";const mkB=(l,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn ghost sm"+(cls?" "+cls:"");b.textContent=l;b.disabled=busy;b.onclick=fn;R.append(b);return b};
+    mkB(n.propOk?"✓ Va bene":"✓ Va bene?",()=>{n.propOk=!n.propOk;saveNote(n);openTsw(pid)},n.propOk?"on":"");
+    mkB("🔄 Rifallo",async()=>{if(txt&&!confirm("Rifaccio «"+n.title+"» con un'idea nuova sullo stesso tema?"))return;tswRe.add(n.id);openTsw(pid);
+      try{const k=k0(n),ob=faseLbl(n.idea?.fase||"")||"Farsi conoscere",f=n.idea?.formato||OB_FMT[ob]||"instagram",avoid=propNotes(pid).map(x=>x.title).join("; ");
+        const[x]=await tswIdeas(k,n.propT,[{ds:n.pub,ob,f}],avoid);const nn=tswNote(k,n.propT,{ds:n.pub,ob,f},x,pid);tswRe.add(nn.id);tswRe.delete(n.id);deleteNote(n);openTsw(pid);
+        try{await writeIdea(nn)}catch(e){nn.propErr=errMsg(e);saveNote(nn)}tswRe.delete(nn.id)}
+      catch(e){tswRe.delete(n.id);alert("Non ci sono riuscito: "+errMsg(e))}if($("tswView"))openTsw(pid)});
+    if(txt)mkB("✏️ Modifica",()=>{const ta=document.createElement("textarea");ta.className="tswEd";ta.value=txt;ta.rows=Math.min(18,Math.max(6,txt.split("\n").length+1));const tx=C.querySelector(".tswTxt");C.querySelector(".tswMore")?.remove();tx.replaceWith(ta);R.innerHTML="";
+      const sv=document.createElement("button");sv.type="button";sv.className="btn sm";sv.textContent="Salva";sv.onclick=()=>{const old=n.out[mk];n.out[mk]=ta.value;delete n.check;if(n.fid)delete n.fid[mk];saveNote(n);try{reShots(n,old)}catch{}openTsw(pid)};
+      const an=document.createElement("button");an.type="button";an.className="btn ghost sm";an.textContent="Annulla";an.onclick=()=>openTsw(pid);R.append(sv,an);ta.focus()});
+    const dB=mkB("📅 Cambia giorno",()=>{dI.hidden=!dI.hidden;if(!dI.hidden)try{dI.showPicker()}catch{}});const dI=document.createElement("input");dI.type="date";dI.hidden=true;dI.min=addD(today(),1);dI.value=n.pub;dI.onchange=()=>{if(!dI.value)return;n.pub=dI.value;saveNote(n);openTsw(pid)};R.append(dI);
+    C.append(R);V.append(C)});
+  const F=document.createElement("div");F.className="tswFoot";const ok=document.createElement("button");ok.type="button";ok.className="btn big";ok.textContent="📅 Metti tutto nel calendario ("+ns.length+")";ok.disabled=ns.some(n=>tswRe.has(n.id));
+  ok.onclick=()=>{const L=propNotes(pid);L.forEach(n=>{delete n.prop;delete n.propT;delete n.propOk;delete n.propErr;saveNote(n)});calView="week";calWkS=monISO(L[0].pub);calDay="";tswMsg="✓ Fatto: "+L.length+" contenuti messi nel calendario.";tswClose();renderList()};
+  const no=document.createElement("button");no.type="button";no.className="btn ghost sm tswNo";no.textContent="🗑 Scarta la proposta";no.onclick=()=>{if(!confirm("Scarto tutta la proposta? I contenuti scritti vengono cancellati."))return;propNotes(pid).forEach(deleteNote);tswClose();renderList()};
+  F.append(ok,no);V.append(F);V.scrollTop=y}
+function calViewApply(){const V=calView,PERS=calCli==="__pers";try{renderTsw()}catch(e){console.error(e)}if(!calWkS)calWkS=monISO(today());
   document.querySelectorAll("#calViews button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===V);b.onclick=()=>{calView=b.dataset.v;try{localStorage.setItem("dx1_calView",calView)}catch{}if(calView==="week"){calWkS=monISO(calDay&&calDay.slice(0,7)===calM?calDay:(calM===today().slice(0,7)?today():calM+"-01"))}renderCal()}});
   const card=$("calDayLbl").closest(".card"),hint=$("calHint"),M=V==="month";
   $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;$("wkNav").hidden=V!=="week";document.querySelector("#v-cal .mMonth").hidden=V==="week";
@@ -2560,7 +2666,7 @@ async function callToText(blob,o={}){const ta=o.ta||$("cCall"),st=o.stat||$("cCa
   for(let i=0;i<parts;i++){say(parts>1?`Trascrivo: parte ${i+1} di ${parts}…`:"Trascrivo…");const wav=pcmWav(data.subarray(i*step,Math.min(data.length,(i+1)*step)),rate);
     const r=await api("/api/transcribe?lang=it",{method:"POST",headers:{"content-type":"audio/wav"},body:wav});const t=String(r.text||"").trim();if(t)out.push(t)}
   const txt=out.join("\n");if(!txt){say("Non ho sentito parole nella registrazione.");return}
-  if(o.diary){ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+txt;say("✓ Fatto. Ora tocca \"✨ Tira fuori le idee\".");return}
+  if(o.diary){ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+txt;say(o.msg||"✓ Fatto. Ora tocca \"✨ Tira fuori le idee\".");return}
   $("cCall").value=($("cCall").value.trim()?$("cCall").value.trim()+"\n\n":"")+"CALL DEL "+new Date().toLocaleDateString("it-IT")+":\n"+txt;autoSave();
   say("✓ Call trascritta e salvata"+(cliCur&&cliProfiles()[cliCur]?.pos?". Per usarla nel posizionamento tocca \"↻ Rigenera\" in 📄 Posizionamento.":"."))}
 let cMr=null,cT0=0,cTick=null;
