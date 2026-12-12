@@ -399,7 +399,7 @@ body.noClients .cliOpt{display:none!important}
 .shotPanel{display:flex;flex-direction:column;gap:18px}.shotSec{display:flex;flex-direction:column;gap:8px}.shotGrp{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface,#fff)}.shotGrp>button{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;color:inherit;display:block;width:100%}.shotGrp>small{color:var(--muted);font-size:12px}
 .cRecent{display:flex;flex-direction:column;gap:8px;margin-top:4px}.cRecent:empty{display:none}.cRow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);font:inherit;color:inherit;cursor:pointer}.cRow b{font-size:15px}.cRow small{color:var(--muted);font-size:13px}.cRow.done{opacity:.55}
 #cliEdit.isNew .notNew,#cliEdit:not(.isNew) .newOnly{display:none!important}.back.danger{color:var(--danger,#d33)}
-.cComp{display:flex;flex-direction:column;gap:8px}.compRow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.compRow .cu{grid-column:1/2}.compRow .cn{grid-column:1/4}.compRow textarea.cn{width:100%;font:inherit}#calWk,#calReady{display:none!important}.calViews{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}.calViews button{border:0;background:none;padding:10px 2px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}.calViews button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cComp{display:flex;flex-direction:column;gap:8px}.compRow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.compRow .cu{grid-column:1/2}.compRow .cn{grid-column:1/4}.compRow textarea.cn{width:100%;font:inherit}#calWk,#calReady{display:none!important}.calViews{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}.calViews button{border:0;background:none;padding:10px 2px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}.calViews button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .wkNav{display:flex;align-items:center;justify-content:space-between;gap:8px}.wkNav button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:36px;font-size:18px;cursor:pointer}.wkNav b{font-size:15px}
 .calWeekV,.calStatoV,.calIdeeV{display:flex;flex-direction:column;gap:10px}.wkDay{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#fff}.wkDay.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.wkDay.past{opacity:.75}.wkDH{display:flex;align-items:center;justify-content:space-between;gap:8px}.wkDH b{font-size:15px;text-transform:capitalize}.wkDH small{color:var(--muted);font-weight:700}.wkAdd{border:1px dashed var(--t-contenuto);background:#f6faf7;color:var(--t-contenuto);border-radius:10px;padding:8px;font:inherit;font-weight:700;cursor:pointer}.wkAdd[aria-pressed="true"]{background:var(--t-contenuto);color:#fff}.wkFree{display:flex;align-items:center;gap:8px;border:1.5px dashed var(--t-contenuto);border-radius:10px;padding:8px 10px;color:var(--t-contenuto);font-weight:700;font-size:14px;background:#f6faf7}.wkEmpty{color:var(--muted);font-size:13px;margin:0}
 .calObj{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.calObj b{font-size:13px}.calObj span{background:#f4f1fb;border-radius:999px;padding:4px 10px;font-weight:700}
@@ -903,6 +903,18 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .planBox{border-color:var(--line)}
 .btn.ghost{font-weight:600}
 .note,.card{box-shadow:0 1px 2px rgba(17,23,20,.04)}
+/* Vista tutti i clienti (12 dic) */
+.calAllV{display:flex;flex-direction:column;gap:10px}.calAllV[hidden]{display:none}#calCli.allOff{display:none!important}
+.avSum{margin:0;font-weight:700;font-size:15px}.avLeg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}.avLeg span{display:inline-flex;align-items:center;gap:6px}.avLeg i{width:8px;height:8px;border-radius:50%}
+.avWrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+.avGrid{display:grid;grid-template-columns:132px repeat(7,minmax(0,1fr))}@media(max-width:979px){.avGrid{grid-template-columns:132px repeat(7,118px);min-width:max-content}}
+.avH{position:sticky;top:0;background:var(--paper);padding:10px 8px;font-size:13px;font-weight:700;color:var(--muted);text-transform:capitalize;border-bottom:1px solid var(--line)}.avH.today{color:var(--accent-strong)}
+.avC0{position:sticky;left:0;z-index:1;background:#fff;border-right:1px solid var(--line)}.avH.avC0{z-index:2;background:var(--paper)}
+.avName{display:flex;align-items:center;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 8px;font:inherit;cursor:pointer;min-height:64px}.avName span{display:flex;flex-direction:column;min-width:0}.avName b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avName small{font-size:12px;color:var(--muted)}.avName.short small{color:#b26a00}
+.avCell{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;min-height:64px}.avCell:last-child{border-right:0}.avCell.today{background:var(--accent-soft)}.avCell.past{background:#fbfcfb}
+.avIt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:3px solid var(--dot);background:#fff;border-radius:8px;padding:4px 6px;font:inherit;font-size:12px;font-weight:600;text-align:left;cursor:pointer;min-height:34px}.avIt span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}.avIt .fThumb{width:20px;height:20px;flex:none}.avIt .fThumb svg{width:12px;height:12px}.avIt.pub{opacity:.6}
+.avFree{border:1px dashed var(--t-contenuto);background:#f6faf7;color:var(--t-contenuto);border-radius:8px;padding:6px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:600px){.calViews button{font-size:12px;padding:10px 1px}.avGrid{grid-template-columns:100px repeat(7,104px)}.avName .cIni{display:none}}
 /* Spunta correzione nota (10 dic) */
 #composer>.lblRow .fixPill[aria-pressed="false"]{background:#fff6e0;border-color:#e8c46a;color:#7a5a00}
 .fixTog{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;margin-top:2px}
@@ -1072,10 +1084,11 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
     <div class="calObj" id="calObj" hidden></div>
     <div class="card tswBox" id="tswBox" hidden></div>
     <div class="card planBox" id="planBox" hidden></div>
-    <div class="calViews" id="calViews" role="tablist"><button type="button" data-v="week">📅 Settimana</button><button type="button" data-v="month">🗓 Mese</button><button type="button" data-v="stato">📋 Per stato</button><button type="button" data-v="nodate">💡 Senza data</button></div>
+    <div class="calViews" id="calViews" role="tablist"><button type="button" data-v="week">📅 Settimana</button><button type="button" data-v="month">🗓 Mese</button><button type="button" data-v="stato">📋 Per stato</button><button type="button" data-v="nodate">💡 Senza data</button><button type="button" data-v="all">👥 Clienti</button></div>
     <div class="wkNav" id="wkNav"><button type="button" id="wkPrev" aria-label="Settimana precedente">‹</button><b id="wkLbl"></b><button type="button" id="wkNext" aria-label="Settimana successiva">›</button></div>
     <div id="calWeekV" class="calWeekV"></div>
     <div id="calStatoV" class="calStatoV"></div>
+    <div id="calAllV" class="calAllV" hidden></div>
     <div id="calIdeeV" class="calIdeeV"></div>
     <div class="calSum calLeg" id="calSum"></div>
     <div class="card noDateBox lateBox" id="calLateBox" hidden><div class="head"><span class="fmt" id="calLateLbl">⏰ Rimasti indietro</span></div><p class="help" style="margin:0">Contenuti con il giorno già passato e non ancora pronti. Se non li farai, rimettili tra le idee: escono dal calendario.</p><button class="btn ghost sm" id="lateAll" type="button">💡 Rimettili tutti tra le idee</button><div id="calLate"></div></div>
@@ -1177,7 +1190,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 12 dic · grafica pro, indietro e annulla</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 12 dic · vista tutti i clienti</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2261,18 +2274,18 @@ function openTsw(pid){const ns=propNotes(pid).sort((a,b)=>(a.pub||"").localeComp
   const no=document.createElement("button");no.type="button";no.className="btn ghost sm tswNo";no.textContent="🗑 Scarta la proposta";no.onclick=()=>{if(!confirm("Scarto tutta la proposta? I contenuti scritti vengono cancellati."))return;propNotes(pid).forEach(deleteNote);tswClose();renderList()};
   F.append(ok,no);V.append(F);V.scrollTop=y}
 function calViewApply(){const V=calView,PERS=calCli==="__pers";try{renderTsw()}catch(e){console.error(e)}if(!calWkS)calWkS=monISO(today());
-  document.querySelectorAll("#calViews button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===V);b.onclick=()=>{calView=b.dataset.v;try{localStorage.setItem("dx1_calView",calView)}catch{}if(calView==="week"){calWkS=monISO(calDay&&calDay.slice(0,7)===calM?calDay:(calM===today().slice(0,7)?today():calM+"-01"))}renderCal()}});
+  document.querySelectorAll("#calViews button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===V);b.onclick=()=>{calView=b.dataset.v;try{localStorage.setItem("dx1_calView",calView)}catch{}if(calView==="week"||calView==="all"){calWkS=monISO(calDay&&calDay.slice(0,7)===calM?calDay:(calM===today().slice(0,7)?today():calM+"-01"))}renderCal()}});
   const card=$("calDayLbl").closest(".card"),hint=$("calHint"),M=V==="month";
-  $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;$("wkNav").hidden=V!=="week";document.querySelector("#v-cal .mMonth").hidden=V==="week";
+  $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;const WK=V==="week"||V==="all";$("wkNav").hidden=!WK;document.querySelector("#v-cal .mMonth").hidden=WK;$("calAllV").hidden=V!=="all";$("calCli").classList.toggle("allOff",V==="all");
   $("calWeekV").hidden=V!=="week";$("calStatoV").hidden=V!=="stato";$("calIdeeV").hidden=V!=="nodate";
   const lb=$("calLateBox"),nb=$("calNoDateBox");
   $("calGrid").before(lb)
   if(V==="nodate"){$("calIdeeV").prepend(nb);nb.classList.add("open")}else{$("calGrid").before(nb)}
   if(!M)lb.hidden=true;if(!M&&V!=="nodate")nb.hidden=true;if(M){lb.hidden=true;nb.hidden=true}
-  $("calList").hidden=V==="week";
+  $("calList").hidden=WK;
   renderCalObj();renderPlanBox();
   if(V==="week")renderWeekV(card);else{$("calGrid").after(card)}
-  if(V==="stato"){renderStatoV();$("planBox").hidden=true;$("calObj").hidden=true}if(V==="nodate")renderIdeeV();
+  if(V==="stato"){renderStatoV();$("planBox").hidden=true;$("calObj").hidden=true}if(V==="nodate")renderIdeeV();if(V==="all"){renderAllV();$("planBox").hidden=true;$("calObj").hidden=true;$("tswBox").hidden=true}
   if(V!=="week"&&V!=="month")card.hidden=true}
 function calByC(n){const PERS=calCli==="__pers";return !calCli||(PERS?!n.client:(n.client||"")===calCli)}
 function renderCalObj(){const B=$("calObj"),inM=contents().filter(n=>calByC(n)&&!n.stw&&!n.memo&&n.pub&&n.pub.slice(0,7)===calM&&(n.st||"idea")!=="idea");
@@ -2295,6 +2308,32 @@ function renderWeekV(card){const W=$("calWeekV");W.innerHTML="";const td=today()
     W.append(D);if(calDay===ds){W.after(card);card.hidden=false;cardPlaced=true}}
   if(!cardPlaced){card.hidden=true;W.after(card)}
   const t=W.querySelector(".wkDay.today")||W.querySelector(`[data-ds="${calDay}"]`);const sc=()=>{if(t&&W.scrollWidth>W.clientWidth)W.scrollLeft=Math.max(0,W.scrollLeft+t.getBoundingClientRect().left-W.getBoundingClientRect().left)};sc();requestAnimationFrame(sc)}
+function renderAllV(){const B=$("calAllV");B.innerHTML="";const td=today(),a=calWkS,b=addD(a,6),solo=isSolo();
+  $("wkLbl").textContent=new Date(a+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:a.slice(5,7)===b.slice(5,7)?undefined:"short"})+" – "+new Date(b+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"});
+  $("wkPrev").onclick=()=>{calWkS=addD(calWkS,-7);calM=calWkS.slice(0,7);calDay="";renderCal()};$("wkNext").onclick=()=>{calWkS=addD(calWkS,7);calM=addD(calWkS,6).slice(0,7);calDay="";renderCal()};
+  const cs=contents().filter(n=>!n.stw&&(n.st||"idea")!=="idea"&&n.pub&&n.pub>=a&&n.pub<=b);
+  const ms=[...new Set([a.slice(0,7),b.slice(0,7)])],free=ms.flatMap(m=>packFree(m)).filter(x=>x.ds>=a&&x.ds<=b);
+  const rows=solo?[["__me","",cs]]:clients().map(c=>[c,c,cs.filter(n=>(n.client||"")===c)]);
+  if(!solo){const nc=cs.filter(n=>!n.client);if(nc.length)rows.push(["","",nc])}
+  const tot=cs.length,late=cs.filter(n=>n.pub<td&&!isFatto(n)&&!n.memo).length,fr=free.length;
+  const S=document.createElement("p");S.className="avSum";S.textContent=tot+(tot===1?" contenuto":" contenuti")+" in questa settimana"+(late?" · "+late+" in ritardo":"")+(fr?" · "+fr+" da fare":"");B.append(S);
+  const L=document.createElement("div");L.className="avLeg";[["Da scrivere","#9aa39e"],["In lavorazione","#e0a100"],["Pronto","#1e9a55"],["Pubblicato","#2f6fdb"],["In ritardo","#c2362b"]].forEach(([t,c])=>{const e=document.createElement("span");e.innerHTML="<i></i>";e.querySelector("i").style.background=c;e.append(t);L.append(e)});B.append(L);
+  if(!rows.length){const e=document.createElement("p");e.className="help";e.textContent="Non hai ancora clienti: aggiungili dalla sezione Clienti.";B.append(e);return}
+  const W=document.createElement("div");W.className="avWrap";const G=document.createElement("div");G.className="avGrid";W.append(G);B.append(W);
+  const h0=document.createElement("div");h0.className="avH avC0";h0.textContent=solo?"":"Cliente";G.append(h0);
+  for(let i=0;i<7;i++){const ds=addD(a,i),h=document.createElement("div");h.className="avH"+(ds===td?" today":"");h.dataset.ds=ds;h.textContent=new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});G.append(h)}
+  const stC=n=>{const t=stOf(n);return n.pub<td&&!isFatto(n)&&!n.memo?"#c2362b":t==="pubblicato"?"#2f6fdb":t==="fatto"?"#1e9a55":t==="lavoro"||t==="gir"?"#e0a100":t==="memo"?"#c4cac7":"#9aa39e"};
+  rows.forEach(([k,c,its])=>{const P=cliProfiles()[k]||{},tg=wkOf(P);
+    const h=document.createElement("button");h.type="button";h.className="avC0 avName";const nm=c||(solo?"Il mio brand":"Senza cliente");h.append(cliIni(nm));const t=document.createElement("span");t.innerHTML="<b></b><small></small>";t.querySelector("b").textContent=nm;
+    const dn=its.filter(n=>isFatto(n)).length;t.querySelector("small").textContent=tg?its.length+" di "+tg+" previsti":its.length?its.length+(its.length===1?" contenuto":" contenuti"):"Niente";
+    if(tg&&its.length<tg)h.classList.add("short");h.append(t);h.title="Apri il calendario di "+nm;
+    h.onclick=()=>{if(!solo&&!c)return;calCli=solo?"":c;raw.set("calCli",calCli);calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}calDay="";renderCal();$("v-cal").scrollIntoView?.({block:"start"})};G.append(h);
+    for(let i=0;i<7;i++){const ds=addD(a,i),C=document.createElement("div");C.className="avCell"+(ds===td?" today":"")+(ds<td?" past":"");
+      its.filter(n=>n.pub===ds).forEach(n=>{const e=document.createElement("button");e.type="button";e.className="avIt"+(isPub(n)?" pub":"");e.style.setProperty("--dot",stC(n));e.append(ftThumb(n));const x=document.createElement("span");x.textContent=n.title||fmtOfN(n)||"Contenuto";e.append(x);e.title=(n.title||"")+" · "+ST[stOf(n)];e.onclick=()=>openNote(n);C.append(e)});
+      if(k!==""||solo)free.filter(x=>x.k===k&&x.ds===ds).forEach(()=>{const e=document.createElement("button");e.type="button";e.className="avFree";e.textContent="+ Da fare";e.title="Aggiungi un contenuto per "+nm;
+        e.onclick=()=>{calCli=solo?"":c;raw.set("calCli",calCli);calAddK=k;calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}calDay=ds;calM=ds.slice(0,7);renderCal();setTimeout(()=>$("calAdd")?.scrollIntoView({behavior:"smooth",block:"start"}),60)};C.append(e)});
+      G.append(C)}});
+  const t=G.querySelector(".avH.today");const sc=()=>{if(t&&W.scrollWidth>W.clientWidth+4)W.scrollLeft=Math.max(0,W.scrollLeft+t.getBoundingClientRect().left-W.getBoundingClientRect().left-G.querySelector(".avH.avC0").offsetWidth)};sc();requestAnimationFrame(sc)}
 function wkDislike(n){const k=isSolo()?"__me":(n.client||""),ds=n.pub,has=!!cliProfiles()[k],wr=!unwritten(n)&&Object.keys(n.out||{}).length;
   if(!confirm("Non ti piace «"+n.title+"»?\n\nTorna tra le idee"+(wr?" (il testo già scritto non resta, resta l'idea)":"")+(has?" e ti preparo subito un contenuto nuovo per questo giorno.":".")+"\n\nContinuo?"))return;
   backToIdea(n);if(!has){renderList();renderCal();return}calAddK=k;calDay=ds;calM=ds.slice(0,7);calForceNew=true;renderList();renderCal();
