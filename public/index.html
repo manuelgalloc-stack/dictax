@@ -915,6 +915,10 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .avIt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:3px solid var(--dot);background:#fff;border-radius:8px;padding:4px 6px;font:inherit;font-size:12px;font-weight:600;text-align:left;cursor:pointer;min-height:34px}.avIt span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}.avIt .fThumb{width:20px;height:20px;flex:none}.avIt .fThumb svg{width:12px;height:12px}.avIt.pub{opacity:.6}
 .avFree{border:1px dashed var(--t-contenuto);background:#f6faf7;color:var(--t-contenuto);border-radius:8px;padding:6px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
 @media(max-width:600px){.calViews button{font-size:12px;padding:10px 1px}.avGrid{grid-template-columns:100px repeat(7,104px)}.avName .cIni{display:none}}
+.avFree{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}.avFree small{font-size:10px;text-transform:uppercase;letter-spacing:.04em;font-weight:800;opacity:.75}.avFree b{font-size:12px;line-height:1.2;color:var(--fg)}.avFree span{font-size:11px;font-weight:700}
+.avIt,.avFree{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.avIt[draggable="true"],.avFree[draggable="true"]{cursor:grab}
+.avHint{margin:0;font-size:13px;color:var(--muted)}.avMoveBar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fg);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}.avMoveBar button{border:0;background:#fff;color:var(--fg);border-radius:9px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
+.avCell.avTgt{background:#f0f8f3;outline:2px dashed var(--accent);outline-offset:-4px;cursor:pointer}.avCell.avOver{background:var(--accent-soft)}.avCell.avNo{opacity:.45}.avSel{box-shadow:0 0 0 2px var(--fg)}
 /* Spunta correzione nota (10 dic) */
 #composer>.lblRow .fixPill[aria-pressed="false"]{background:#fff6e0;border-color:#e8c46a;color:#7a5a00}
 .fixTog{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;margin-top:2px}
@@ -1190,7 +1194,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 13 dic · tutti i clienti = vista clienti</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 13 dic · riquadri da fare e sposta di giorno</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2308,6 +2312,11 @@ function renderWeekV(card){const W=$("calWeekV");W.innerHTML="";const td=today()
     W.append(D);if(calDay===ds){W.after(card);card.hidden=false;cardPlaced=true}}
   if(!cardPlaced){card.hidden=true;W.after(card)}
   const t=W.querySelector(".wkDay.today")||W.querySelector(`[data-ds="${calDay}"]`);const sc=()=>{if(t&&W.scrollWidth>W.clientWidth)W.scrollLeft=Math.max(0,W.scrollLeft+t.getBoundingClientRect().left-W.getBoundingClientRect().left)};sc();requestAnimationFrame(sc)}
+var avMove=null;
+function avLP(el,start){let t=null,x0=0,y0=0,fired=false;el.addEventListener("pointerdown",e=>{if(e.button)return;fired=false;x0=e.clientX;y0=e.clientY;t=setTimeout(()=>{t=null;fired=true;try{navigator.vibrate&&navigator.vibrate(15)}catch{}start()},450)});el.addEventListener("pointermove",e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){clearTimeout(t);t=null}});["pointerup","pointercancel","pointerleave"].forEach(v=>el.addEventListener(v,()=>{if(t){clearTimeout(t);t=null}}));el.addEventListener("click",e=>{if(fired){e.preventDefault();e.stopImmediatePropagation();fired=false}},true);el.addEventListener("contextmenu",e=>e.preventDefault())}
+function avDo(ds){const m=avMove;avMove=null;if(!m||!ds||ds===m.ds){renderCal();return}
+  if(m.n){m.n.pub=ds;saveNote(m.n)}else{const g=m.g;saveNote({id:"s"+Date.now()+"_m"+Math.random().toString(36).slice(2,6),at:Date.now(),type:"contenuto",client:packCli(m.k),st:"lavoro",pub:ds,out:{},slot:{f:g.f,ob:g.ob,why:g.why},title:fmtNice(g.f)+" per "+g.ob.toLowerCase(),tags:[fmtLabel(g.f),g.ob],tr:""})}
+  renderList();renderCal()}
 function renderAllV(){const B=$("calAllV");B.innerHTML="";const td=today(),a=calWkS,b=addD(a,6),solo=isSolo();
   $("wkLbl").textContent=new Date(a+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:a.slice(5,7)===b.slice(5,7)?undefined:"short"})+" – "+new Date(b+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"});
   $("wkPrev").onclick=()=>{calWkS=addD(calWkS,-7);calM=calWkS.slice(0,7);calDay="";renderCal()};$("wkNext").onclick=()=>{calWkS=addD(calWkS,7);calM=addD(calWkS,6).slice(0,7);calDay="";renderCal()};
@@ -2319,6 +2328,9 @@ function renderAllV(){const B=$("calAllV");B.innerHTML="";const td=today(),a=cal
   const S=document.createElement("p");S.className="avSum";S.textContent=tot+(tot===1?" contenuto":" contenuti")+" in questa settimana"+(late?" · "+late+" in ritardo":"")+(fr?" · "+fr+" da fare":"");B.append(S);
   const L=document.createElement("div");L.className="avLeg";[["Da scrivere","#9aa39e"],["In lavorazione","#e0a100"],["Pronto","#1e9a55"],["Pubblicato","#2f6fdb"],["In ritardo","#c2362b"]].forEach(([t,c])=>{const e=document.createElement("span");e.innerHTML="<i></i>";e.querySelector("i").style.background=c;e.append(t);L.append(e)});B.append(L);
   if(!rows.length){const e=document.createElement("p");e.className="help";e.textContent="Non hai ancora clienti: aggiungili dalla sezione Clienti.";B.append(e);return}
+  if(avMove&&(avMove.wk!==a))avMove=null;
+  if(avMove){const M=document.createElement("div");M.className="avMoveBar";M.innerHTML='<span></span><button type="button">Annulla</button>';M.querySelector("span").textContent="Sposta «"+avMove.t+"»: tocca il nuovo giorno nella sua riga";M.querySelector("button").onclick=()=>{avMove=null;renderCal()};B.append(M)}
+  else{const H=document.createElement("p");H.className="avHint";H.textContent=matchMedia("(hover:hover)").matches?"Trascina un contenuto o un riquadro tratteggiato per cambiargli giorno (oppure tienilo premuto).":"Tieni premuto un contenuto o un riquadro tratteggiato per cambiargli giorno.";B.append(H)}
   const W=document.createElement("div");W.className="avWrap";const G=document.createElement("div");G.className="avGrid";W.append(G);B.append(W);
   const h0=document.createElement("div");h0.className="avH avC0";h0.textContent=solo?"":"Cliente";G.append(h0);
   for(let i=0;i<7;i++){const ds=addD(a,i),h=document.createElement("div");h.className="avH"+(ds===td?" today":"");h.dataset.ds=ds;h.textContent=new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});G.append(h)}
@@ -2328,10 +2340,17 @@ function renderAllV(){const B=$("calAllV");B.innerHTML="";const td=today(),a=cal
     const dn=its.filter(n=>isFatto(n)).length;t.querySelector("small").textContent=tg?its.length+" di "+tg+" previsti":its.length?its.length+(its.length===1?" contenuto":" contenuti"):"Niente";
     if(tg&&its.length<tg)h.classList.add("short");h.append(t);h.title="Apri il calendario di "+nm;
     h.onclick=()=>{if(!solo&&!c)return;calCli=solo?"":c;raw.set("calCli",calCli);calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}calDay="";renderCal();$("v-cal").scrollIntoView?.({block:"start"})};G.append(h);
-    for(let i=0;i<7;i++){const ds=addD(a,i),C=document.createElement("div");C.className="avCell"+(ds===td?" today":"")+(ds<td?" past":"");
-      its.filter(n=>n.pub===ds).forEach(n=>{const e=document.createElement("button");e.type="button";e.className="avIt"+(isPub(n)?" pub":"");e.style.setProperty("--dot",stC(n));e.append(ftThumb(n));const x=document.createElement("span");x.textContent=n.title||fmtOfN(n)||"Contenuto";e.append(x);e.title=(n.title||"")+" · "+ST[stOf(n)];e.onclick=()=>openNote(n);C.append(e)});
-      if(k!==""||solo)free.filter(x=>x.k===k&&x.ds===ds).forEach(()=>{const e=document.createElement("button");e.type="button";e.className="avFree";e.textContent="+ Da fare";e.title="Aggiungi un contenuto per "+nm;
-        e.onclick=()=>{calCli=solo?"":c;raw.set("calCli",calCli);calAddK=k;calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}calDay=ds;calM=ds.slice(0,7);renderCal();setTimeout(()=>$("calAdd")?.scrollIntoView({behavior:"smooth",block:"start"}),60)};C.append(e)});
+    const canMv=x=>(k!==""||solo)&&!isPub(x),virt=[];
+    for(let i=0;i<7;i++){const ds=addD(a,i),C=document.createElement("div");C.className="avCell"+(ds===td?" today":"")+(ds<td?" past":"");C.dataset.ds=ds;
+      const tgt=avMove&&avMove.k===k&&ds>=td&&ds!==avMove.ds;if(avMove&&avMove.k===k&&ds!==avMove.ds)C.classList.add(tgt?"avTgt":"avNo");
+      if(tgt){C.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();avDo(ds)},true)}
+      C.addEventListener("dragover",e=>{if(avMove&&avMove.k===k&&ds>=td&&ds!==avMove.ds){e.preventDefault();C.classList.add("avOver")}});C.addEventListener("dragleave",()=>C.classList.remove("avOver"));C.addEventListener("drop",e=>{e.preventDefault();avDo(ds)});
+      const drag=(e,mv)=>{e.draggable=true;e.addEventListener("dragstart",ev=>{avMove=mv;try{ev.dataTransfer.setData("text/plain",mv.t);ev.dataTransfer.effectAllowed="move"}catch{}setTimeout(()=>{G.querySelectorAll(".avCell").forEach(x=>{if(x.closest&&x.dataset.k===k){const d2=x.dataset.ds;if(d2!==mv.ds)x.classList.add(d2>=td?"avTgt":"avNo")}})},0)});e.addEventListener("dragend",()=>{if(avMove===mv){avMove=null;renderCal()}});avLP(e,()=>{avMove=mv;renderCal()})};
+      C.dataset.k=k;
+      its.filter(n=>n.pub===ds).forEach(n=>{const e=document.createElement("button");e.type="button";e.className="avIt"+(isPub(n)?" pub":"")+(avMove&&avMove.n===n?" avSel":"");e.style.setProperty("--dot",stC(n));e.append(ftThumb(n));const x=document.createElement("span");x.textContent=n.title||fmtOfN(n)||"Contenuto";e.append(x);e.title=(n.title||"")+" · "+ST[stOf(n)];e.onclick=()=>openNote(n);if(canMv(n))drag(e,{n,k,ds,t:n.title||"contenuto",wk:a});C.append(e)});
+      if(k!==""||solo)free.filter(x=>x.k===k&&x.ds===ds).forEach(()=>{const g=suggestFor(k,ds,false,virt.slice());virt.push(g.ob);const e=document.createElement("button");e.type="button";const mine=avMove&&!avMove.n&&avMove.k===k&&avMove.ds===ds;e.className="avFree"+(mine?" avSel":"");e.innerHTML="<small>Da fare</small><b></b><span>+ Crea</span>";e.querySelector("b").textContent=fmtNice(g.f)+" per "+g.ob.toLowerCase();e.title="Qui serve: "+fmtNice(g.f)+" per "+g.ob.toLowerCase()+(g.why?". Perché "+g.why:"");
+        e.onclick=()=>{calCli=solo?"":c;raw.set("calCli",calCli);calAddK=k;calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}calDay=ds;calM=ds.slice(0,7);renderCal();setTimeout(()=>$("calAdd")?.scrollIntoView({behavior:"smooth",block:"start"}),60)};
+        drag(e,{k,ds,g,t:fmtNice(g.f)+" per "+g.ob.toLowerCase(),wk:a});C.append(e)});
       G.append(C)}});
   const t=G.querySelector(".avH.today");const sc=()=>{if(t&&W.scrollWidth>W.clientWidth+4)W.scrollLeft=Math.max(0,W.scrollLeft+t.getBoundingClientRect().left-W.getBoundingClientRect().left-G.querySelector(".avH.avC0").offsetWidth)};sc();requestAnimationFrame(sc)}
 function wkDislike(n){const k=isSolo()?"__me":(n.client||""),ds=n.pub,has=!!cliProfiles()[k],wr=!unwritten(n)&&Object.keys(n.out||{}).length;
@@ -2885,10 +2904,10 @@ $("calIdeaBtn").onclick=()=>{const B=$("calIdeas");if(!B.hidden){B.hidden=true;r
 /* Giorno del calendario: Dictax consiglia formato e obiettivo secondo il metodo; Manuale = solo promemoria */
 const OB_FMT={"Farsi conoscere":"reel","Creare fiducia":"carosello","Vendere":"instagram"};
 const fmtNice=f=>f==="instagram"?"Post":fmtLabel(f);
-function suggestFor(k,ds,skipDay){const cl=packCli(k),mon=monOf(ds),d=new Date(mon+"T12:00");d.setDate(d.getDate()+6);const sun=isoD(d);
+function suggestFor(k,ds,skipDay,extra){const cl=packCli(k),mon=monOf(ds),d=new Date(mon+"T12:00");d.setDate(d.getDate()+6);const sun=isoD(d);
   const dayC=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub===ds);
   const wk=contents().filter(n=>(n.client||"")===cl&&!n.stw&&!n.memo&&n.pub&&n.pub>=mon&&n.pub<=sun&&n.pub!==ds&&(n.st||"idea")!=="idea");
-  const obs=wk.map(n=>n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n))).filter(Boolean),tot=wk.length+1,has=o=>obs.includes(o);let ob,why;
+  const obs=wk.map(n=>n.slot?.ob||(n.idea?.fase?faseLbl(n.idea.fase):purposeOf(n))).filter(Boolean).concat(extra||[]),tot=wk.length+1+(extra||[]).length,has=o=>obs.includes(o);let ob,why;
   if(tot>=3&&!has("Vendere")){ob="Vendere";why="questa settimana non c'è ancora un contenuto che vende"}
   else if(tot>=2&&!has("Creare fiducia")){ob="Creare fiducia";why="questa settimana manca un contenuto che crea fiducia"}
   else if(!has("Farsi conoscere")){ob="Farsi conoscere";why="serve un contenuto che porti persone nuove"}
