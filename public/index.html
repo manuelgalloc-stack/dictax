@@ -1190,7 +1190,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 12 dic · vista tutti i clienti</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 13 dic · tutti i clienti = vista clienti</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2033,7 +2033,7 @@ function renderCalCli(){const C=$("calCli"),S=$("calCliSel"),cl=clientsOn()?clie
   const t=document.createElement("div");t.className="ccTxt";t.innerHTML='<small>'+(all?"Stai guardando":"Stai guardando il calendario di")+'</small><b></b>';t.querySelector("b").textContent=all?(cl.length?"Tutti i clienti":"Il tuo calendario"):calCli;bar.append(t);
   const ch=document.createElement("span");ch.className="ccCh";ch.textContent=cl.length?"Cambia ▾":"";bar.append(ch);bar.append(S);C.append(bar);
   const v=$("v-cal");if(v){if(calCli)v.style.setProperty("--ccb",cliCol(calCli)[0]);else v.style.removeProperty("--ccb");v.classList.toggle("ccOn",!!calCli)}
-  S.onchange=()=>{calCli=S.value;raw.set("calCli",calCli);calDay="";renderCal()}}
+  S.onchange=()=>{calCli=S.value;raw.set("calCli",calCli);calDay="";if(clientsOn()){if(!calCli&&calView==="week")calView="all";else if(calCli&&calView==="all")calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}}renderCal()}}
 function renderCalWk(){let B=$("calWk");if(!B){B=document.createElement("div");B.id="calWk";B.className="calWk";$("calSum").before(B)}B.innerHTML="";renderAuto(B);const P=cliProfiles();
   const ks=isSolo()?(P.__me&&wkOf(P.__me)?["__me"]:[]):clientsOn()?Object.keys(P).filter(k=>k!=="__me"&&wkOf(P[k])>0&&(!calCli||k===calCli)):[];
   if(ks.length){const h=document.createElement("span");h.className="lbl";h.textContent="Questa settimana";B.append(h)}
@@ -2273,10 +2273,10 @@ function openTsw(pid){const ns=propNotes(pid).sort((a,b)=>(a.pub||"").localeComp
   ok.onclick=()=>{const L=propNotes(pid);L.forEach(n=>{delete n.prop;delete n.propT;delete n.propOk;delete n.propErr;saveNote(n)});calView="week";calWkS=monISO(L[0].pub);calDay="";tswMsg="✓ Fatto: "+L.length+" contenuti messi nel calendario.";tswClose();renderList()};
   const no=document.createElement("button");no.type="button";no.className="btn ghost sm tswNo";no.textContent="🗑 Scarta la proposta";no.onclick=()=>{if(!confirm("Scarto tutta la proposta? I contenuti scritti vengono cancellati."))return;propNotes(pid).forEach(deleteNote);tswClose();renderList()};
   F.append(ok,no);V.append(F);V.scrollTop=y}
-function calViewApply(){const V=calView,PERS=calCli==="__pers";try{renderTsw()}catch(e){console.error(e)}if(!calWkS)calWkS=monISO(today());
-  document.querySelectorAll("#calViews button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===V);b.onclick=()=>{calView=b.dataset.v;try{localStorage.setItem("dx1_calView",calView)}catch{}if(calView==="week"||calView==="all"){calWkS=monISO(calDay&&calDay.slice(0,7)===calM?calDay:(calM===today().slice(0,7)?today():calM+"-01"))}renderCal()}});
+function calViewApply(){if(clientsOn()&&clients().length){if(calView==="week"&&!calCli)calView="all";else if(calView==="all"&&calCli)calView="week"}const V=calView,PERS=calCli==="__pers";try{renderTsw()}catch(e){console.error(e)}if(!calWkS)calWkS=monISO(today());
+  document.querySelectorAll("#calViews button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===V);b.onclick=()=>{calView=b.dataset.v;try{localStorage.setItem("dx1_calView",calView)}catch{}if(clientsOn()){if(calView==="all"&&calCli){calCli="";raw.set("calCli","")}else if(calView==="week"&&(!calCli||calCli==="__pers")&&clients().length){calCli=clients()[0];raw.set("calCli",calCli)}}if(calView==="week"||calView==="all"){calWkS=monISO(calDay&&calDay.slice(0,7)===calM?calDay:(calM===today().slice(0,7)?today():calM+"-01"))}renderCal()}});
   const card=$("calDayLbl").closest(".card"),hint=$("calHint"),M=V==="month";
-  $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;const WK=V==="week"||V==="all";$("wkNav").hidden=!WK;document.querySelector("#v-cal .mMonth").hidden=WK;$("calAllV").hidden=V!=="all";$("calCli").classList.toggle("allOff",V==="all");
+  $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;const WK=V==="week"||V==="all";$("wkNav").hidden=!WK;document.querySelector("#v-cal .mMonth").hidden=WK;$("calAllV").hidden=V!=="all";
   $("calWeekV").hidden=V!=="week";$("calStatoV").hidden=V!=="stato";$("calIdeeV").hidden=V!=="nodate";
   const lb=$("calLateBox"),nb=$("calNoDateBox");
   $("calGrid").before(lb)
