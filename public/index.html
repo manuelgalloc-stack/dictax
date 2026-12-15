@@ -919,6 +919,10 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .avIt,.avFree{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.avIt[draggable="true"],.avFree[draggable="true"]{cursor:grab}
 .avHint{margin:0;font-size:13px;color:var(--muted)}.avMoveBar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fg);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}.avMoveBar button{border:0;background:#fff;color:var(--fg);border-radius:9px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
 .avCell.avTgt{background:#f0f8f3;outline:2px dashed var(--accent);outline-offset:-4px;cursor:pointer}.avCell.avOver{background:var(--accent-soft)}.avCell.avNo{opacity:.45}.avSel{box-shadow:0 0 0 2px var(--fg)}
+/* Rimetti tra le idee visibile (15 dic) */
+.backIdeaB{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 4px;padding:12px 14px;border:1.5px dashed #c9a227;background:#fff8e1;color:#6b5200;border-radius:12px;font:600 15px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.backIdeaB:hover{background:#fff1c2}
+.backIdeaB[hidden]{display:none}
 /* Spunta correzione nota (10 dic) */
 #composer>.lblRow .fixPill[aria-pressed="false"]{background:#fff6e0;border-color:#e8c46a;color:#7a5a00}
 .fixTog{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;margin-top:2px}
@@ -1006,7 +1010,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
     <button class="back dBack" id="dBack" type="button">‹ Home</button>
     <button class="homeBtn" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Tutte le note</button>
     <div class="note" style="cursor:default" id="dHead"></div>
-    <p class="dWhy" id="dWhy" hidden></p><div id="nextStep" class="nextStep" hidden><span class="lbl">Prossimo passo</span><button class="btn big" id="nextBtn"></button><button type="button" class="nextUndo" id="nextUndo" hidden></button></div>
+    <p class="dWhy" id="dWhy" hidden></p><div id="nextStep" class="nextStep" hidden><span class="lbl">Prossimo passo</span><button class="btn big" id="nextBtn"></button><button type="button" class="nextUndo" id="nextUndo" hidden></button></div><button class="backIdeaB" id="backIdea" type="button" hidden>💡 Non lo faccio ora: rimettilo tra le idee</button>
     <div class="seg cSeg" id="cSeg" hidden><button type="button" data-c="testo">📝 Testo</button><button type="button" data-c="riprese">🎬 Riprese</button><button type="button" data-c="monta">✂️ Monta</button><button type="button" data-c="stato">📊 Stato</button><button type="button" data-c="altro">⚙️ Opzioni</button></div>
     <div class="seg" id="dSeg" style="grid-template-columns:1fr 1fr"><button aria-pressed="true" data-p="out">Nota</button><button aria-pressed="false" data-p="orig">Trascrizione</button></div>
     <div class="list" id="dOut"></div>
@@ -1036,7 +1040,6 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
     <div id="moreSlot2"></div>
     <button class="btn ghost sm" id="origBtn" type="button" hidden style="align-self:flex-start">🎙 Vedi cosa avevi detto</button>
     <div class="fmtBox" id="fmtBox" hidden></div>
-    <button class="btn ghost" id="backIdea" type="button" hidden style="align-self:flex-start">💡 Non lo faccio ora: rimettilo tra le idee</button>
     <div class="composer" id="appendBox">
       <div class="lblRow"><label class="lbl" for="addText">Aggiungi alla nota</label><button type="button" class="photoBtn" data-for="addText">📷 Da una foto</button></div>
       <textarea id="addText" rows="3" placeholder="Ti è venuto in mente altro? Dettalo qui con il microfono della tastiera."></textarea>
@@ -1194,7 +1197,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 14 dic · voto giusto alle storie</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 15 dic · rimetti tra le idee in vista</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
