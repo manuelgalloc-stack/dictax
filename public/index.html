@@ -933,6 +933,16 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .topicBox[hidden]{display:none}
 /* Icone nei tab del contenuto (15 dic) */
 .cSeg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}.cSeg button[hidden]{display:none}.cSeg .tabIc{width:20px;height:20px;flex:none}.cSeg button[aria-pressed=true] .tabIc{color:var(--accent)}
+/* Opzioni più chiare (15 dic) */
+.opH,.opP{display:none}.opSec{display:contents}
+#v-detail.ct[data-ct=altro] .dMoreBody{display:flex;flex-direction:column;gap:12px}
+#v-detail.ct[data-ct=altro] .opSec{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+#v-detail.ct[data-ct=altro] .opH{display:block;font-size:16px}#v-detail.ct[data-ct=altro] .opP{display:block;margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+#v-detail.ct[data-ct=altro] #fmtBox>.lbl,#v-detail.ct[data-ct=altro] #fmtBox>p.help,#v-detail.ct[data-ct=altro] #moreSlot2 .moreLbl,#v-detail.ct[data-ct=altro] #moreSlot2 #moreLbl{display:none}
+#v-detail.ct[data-ct=altro] #fmtBox{padding:0}#v-detail.ct[data-ct=altro] #moreSlot2>*{border:0;padding:0;margin:0;background:none}
+#v-detail.ct[data-ct=altro] #opCli .lbl{display:none}#v-detail.ct[data-ct=altro] #dTypeRow{display:none}
+#v-detail.ct[data-ct=altro] #opAltro .row{justify-content:flex-start!important;margin-top:0!important}
+#v-detail.ct[data-ct=altro] #opFmt:has(#fmtBox[hidden]){display:none}
 /* Icone in tutti i tab (15 dic) */
 #calViews button,#cTabs button,#mTabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.tIc{width:18px;height:18px;flex:none}#calAddTabs .tIc{width:22px;height:22px}@media(max-width:979px){#calViews button,#cTabs button,#mTabs button{flex-direction:column;gap:3px;line-height:1.1;font-size:12px;padding:8px 2px}#calViews .tIc,#cTabs .tIc,#mTabs .tIc{width:20px;height:20px}}#calViews button[aria-pressed=true] .tIc,#cTabs button[aria-pressed=true] .tIc,#mTabs button[aria-pressed=true] .tIc{color:var(--accent)}
 /* Serie (15 dic) */
@@ -1053,20 +1063,23 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
     <div class="status" id="dStatus" aria-live="polite"></div>
     <div id="moreSlot"><div class="card" id="moreFmt"><span class="lbl" id="moreLbl">Crea anche da questa nota</span><div class="chips" id="moreChips"></div></div></div>
     <details class="dMore" id="dMore"><summary>⋯ Altro</summary><div class="dMoreBody">
+    <div class="opSec" id="opCli"><b class="opH">👤 Per quale cliente</b>
     <div class="organize" id="dOrg">
       <div style="grid-column:1/-1" id="dTypeRow"><span class="lbl">Tipo</span><select id="dType" hidden></select><div class="chips" id="dTypeChips" role="group" aria-label="Tipo di nota" style="margin-top:6px"></div></div>
       <div class="cliOpt" style="grid-column:1/-1"><label class="lbl" for="dClient">Cliente</label><input type="text" id="dClient" list="clientList" placeholder="Nessuno" autocomplete="off"></div>
     </div>
-    <div id="moreSlot2"></div>
+    </div>
+    <div class="opSec" id="opFmt"><b class="opH">🔄 Rifallo in un altro formato</b><p class="opP">Stessa idea, scritta da capo nel formato che scegli. Quello di adesso resta da parte e ci torni con un tocco.</p><div class="fmtBox" id="fmtBox" hidden></div></div>
+    <div class="opSec" id="opMore"><b class="opH">➕ Aggiungi un testo in più</b><p class="opP">Dalla stessa idea, un pezzo in più che si aggiunge sotto al testo (es. 5 ganci o una newsletter). Il contenuto resta com'è.</p><div id="moreSlot2"></div></div>
+    <div class="opSec" id="opAltro"><b class="opH">⋯ Altro</b>
     <button class="btn ghost sm" id="origBtn" type="button" hidden style="align-self:flex-start">🎙 Vedi cosa avevi detto</button>
-    <div class="fmtBox" id="fmtBox" hidden></div>
     <div class="composer" id="appendBox">
       <div class="lblRow"><label class="lbl" for="addText">Aggiungi alla nota</label><button type="button" class="photoBtn" data-for="addText">📷 Da una foto</button></div>
       <textarea id="addText" rows="3" placeholder="Ti è venuto in mente altro? Dettalo qui con il microfono della tastiera."></textarea>
       <div class="row"><span class="status" id="aStatus" aria-live="polite"></span><button class="btn" id="appendGo">Aggiungi e riscrivi</button></div>
     </div>
     <div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn ghost sm" id="mdSave">Scarica file</button><button class="btn danger sm" id="del">Elimina nota</button></div>
-    </div></details>
+    </div></div></details>
     <div class="comBox" id="comBox" hidden>
       <div class="lbl">💬 Commenti</div>
       <div id="comList" class="comList"></div>
@@ -1218,7 +1231,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 15 dic · Stato primo tab</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 15 dic · Opzioni più chiare</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
