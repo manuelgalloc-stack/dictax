@@ -933,6 +933,9 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .topicBox[hidden]{display:none}
 /* Icone nei tab del contenuto (15 dic) */
 .cSeg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}.cSeg button[hidden]{display:none}.cSeg .tabIc{width:20px;height:20px;flex:none}.cSeg button[aria-pressed=true] .tabIc{color:var(--accent)}
+/* Filtri link e note (16 dic) */
+body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
+.ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
 /* Posizionamento modificabile (16 dic) */
 .posBox{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}.posBox .posOut{min-height:140px}.posBox #cGen{align-self:flex-start}
 /* Opzioni più chiare (15 dic) */
@@ -1233,7 +1236,7 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 16 dic · posizionamento in cima alla scheda</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 16 dic · filtri per tag e cliente nei link</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3256,7 +3259,13 @@ function noteCard(n,el){
   (n.tags||[]).forEach(t=>{const s=document.createElement("span");s.className="pill tagLink";s.textContent="#"+faseLbl(t);s.title="Mostra le note con #"+t;s.onclick=e=>{if(el.id==="dHead")return;e.stopPropagation();e.preventDefault();setTag(t);$("tagChip").scrollIntoView({block:"center",behavior:"smooth"})};el.querySelector(".pills").append(s)});
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
-function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(X)X.remove();if(!isDesk()&&(tfilter==="nota"||tfilter==="link")&&clientsOn()&&clients().length){X=cliPickRow(cfilter,v=>{cfilter=v;const F=$("clientFilter");if(F)F.value=v;renderList()});X.id="ntCli";$("list").before(X)}}catch(e){console.warn(e)}try{renderBand()}catch(e){console.warn(e)}try{if(cfilter||(dfilter&&dfilter!=="")||query||gfilter){document.body.classList.add("fltOn");$("fltTog").setAttribute("aria-expanded",true)}}catch(e){}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
+function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(X)X.remove();document.body.classList.remove("ntF");if((tfilter==="nota"||tfilter==="link")&&!showArch){X=document.createElement("div");X.id="ntCli";X.className="ntFlt";
+    if(clientsOn()&&clients().length)X.append(cliPickRow(cfilter,v=>{cfilter=v;const F=$("clientFilter");if(F)F.value=v;renderList()}));
+    const cnt={};visNotes().filter(n=>typeOf(n)===tfilter&&cliMatch(n,cfilter)).forEach(n=>(n.tags||[]).forEach(t=>{const k=tagKey(t);if(k)cnt[k]=(cnt[k]||0)+1}));
+    const tags=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));if(gfilter&&!cnt[gfilter])tags.unshift(gfilter);
+    if(tags.length){const T=document.createElement("select");T.className="cfSel";T.setAttribute("aria-label","Filtra per tag");const o0=document.createElement("option");o0.value="";o0.textContent="🏷 Tutti i tag";T.append(o0);
+      tags.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent="#"+faseLbl(t)+(cnt[t]?" ("+cnt[t]+")":"");T.append(o)});T.value=gfilter||"";T.onchange=()=>setTag(T.value);X.append(T)}
+    if(X.children.length){$("list").before(X);document.body.classList.add("ntF")}}}catch(e){console.warn(e)}try{renderBand()}catch(e){console.warn(e)}try{if(cfilter||(dfilter&&dfilter!=="")||query||gfilter){document.body.classList.add("fltOn");$("fltTog").setAttribute("aria-expanded",true)}}catch(e){}try{renderOggi(false&&(cOnly||isDesk()),cfilter&&cfilter!=="__pers"?cfilter:cfilter==="__pers"?"":undefined)}catch(e){console.warn(e)}try{if(splitMixed()&&cur&&!$("v-detail").hidden){const x=allNotes().find(y=>y.id===cur.id);if(x)cur=x}}catch{}const L=$("list");L.innerHTML="";renderToday();renderRem();renderTagFilter();
   const tfR=tfilter,base=visNotes().filter(n=>(tfR==="tutte"||typeOf(n)===tfR)&&cliMatch(n,cfilter)&&(!gfilter||(n.tags||[]).some(t=>tagKey(t)===gfilter))&&(!query||haystack(n).includes(query))&&inPeriod(n)).sort((a,b)=>dfilter==="old"?(a.at||0)-(b.at||0):(b.at||0)-(a.at||0));
   const nArch=base.filter(n=>n.arch).length;const isDone=n=>typeOf(n)==="contenuto"&&isPub(n);const toW=query||showArch||mode!=="creator"||!cOnly?[]:base.filter(n=>typeOf(n)==="contenuto"&&unwritten(n)&&!n.arch);const ns0=base.filter(n=>query?true:showArch?n.arch:!n.arch&&!toW.includes(n)&&!n.stw&&!(typeOf(n)==="contenuto"&&unwritten(n))),ns=[...ns0.filter(n=>!isDone(n)),...ns0.filter(isDone)];
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
