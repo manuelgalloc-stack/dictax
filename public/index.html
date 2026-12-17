@@ -1029,6 +1029,10 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .apSeg button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:7px 14px;font:600 14px/1.2 Figtree,sans-serif;cursor:pointer}
 .apSeg button .snSvg{width:16px;height:16px;display:inline-flex}.apSeg button .snSvg svg{width:16px;height:16px}
 .apSeg button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+/* Brand già scelto in Opzioni (17 dic) */
+#opCli.has #dOrg .cliOpt{display:none}
+.opCliNow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;margin:4px 0 2px}
+.opCliNow .btn{flex:none}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1164,7 +1168,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
     <div class="status" id="dStatus" aria-live="polite"></div>
     <div id="moreSlot"><div class="card" id="moreFmt"><span class="lbl" id="moreLbl">Crea anche da questa nota</span><div class="chips" id="moreChips"></div></div></div>
     <details class="dMore" id="dMore"><summary>⋯ Altro</summary><div class="dMoreBody">
-    <div class="opSec" id="opCli"><b class="opH">👤 Per quale cliente</b>
+    <div class="opSec" id="opCli"><b class="opH">👤 Brand</b><div class="opCliNow" id="opCliNow" hidden><span>Questo contenuto è di <b></b></span><button type="button" class="btn ghost sm" id="opCliCh">Cambia</button></div>
     <div class="organize" id="dOrg">
       <div style="grid-column:1/-1" id="dTypeRow"><span class="lbl">Tipo</span><select id="dType" hidden></select><div class="chips" id="dTypeChips" role="group" aria-label="Tipo di nota" style="margin-top:6px"></div></div>
       <div class="cliOpt" style="grid-column:1/-1"><label class="lbl" for="dClient">Brand</label><input type="text" id="dClient" list="clientList" placeholder="Nessuno" autocomplete="off"></div>
@@ -1332,7 +1336,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · Clienti diventa Brand</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · brand già scelto in Opzioni</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3366,6 +3370,7 @@ function noteCard(n,el){
   (n.tags||[]).forEach(t=>{const s=document.createElement("span");s.className="pill tagLink";s.textContent="#"+faseLbl(t);s.title="Mostra le note con #"+t;s.onclick=e=>{if(el.id==="dHead")return;e.stopPropagation();e.preventDefault();setTag(t);$("tagChip").scrollIntoView({block:"center",behavior:"smooth"})};el.querySelector(".pills").append(s)});
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
+function opCliSet(){try{const O=$("opCli"),N=$("opCliNow"),has=!!(cur&&cur.client);O.classList.toggle("has",has);N.hidden=!has;if(has)N.querySelector("b").textContent=cur.client;$("opCliCh").onclick=()=>{O.classList.remove("has");N.hidden=true}}catch(e){console.warn(e)}}
 function apOk(n){const t=typeOf(n);return(t==="nota"||t==="link")&&(!apSub||t===apSub)}
 function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(X)X.remove();document.body.classList.remove("ntF");if(tfilter==="nota"||tfilter==="link"){apSub=tfilter;tfilter="appunti"}if(tfilter==="appunti"&&!showArch){X=document.createElement("div");X.id="ntCli";X.className="ntFlt";{const G=document.createElement("div");G.className="apSeg";G.setAttribute("role","group");G.setAttribute("aria-label","Quali appunti");[["","Tutti"],["nota","Note"],["link","Link"]].forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",apSub===v);if(v)b.append(snIc(v));b.append(t);b.onclick=()=>{apSub=v;gfilter="";try{renderTagFilter()}catch{}renderList()};G.append(b)});X.append(G)}
     if(clientsOn()&&clients().length)X.append(cliPickRow(cfilter,v=>{cfilter=v;const F=$("clientFilter");if(F)F.value=v;renderList()}));
@@ -3454,7 +3459,7 @@ function renderHead(){noteCard(cur,$("dHead"));$("dHead").querySelector("p").rem
     b.onclick=e=>{if(held){e.preventDefault();held=false;return}stop();setTag(t);show("home");$("tagChip").scrollIntoView({block:"center"})};P.append(b)});
   {const n=cur,k=typeOf(n)==="contenuto"&&mainKey(n);if(k&&n.check&&n.check.k===k){const v=n.check.voto|0,pl=document.createElement("span");pl.className="pill votePill"+(v>=8?" ok":"");pl.textContent="⭐ Voto "+v+"/10";pl.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(pl)}if(n.rev&&REV_P[n.rev.status]){const rp=document.createElement("span");rp.className="pill revPill rv-"+n.rev.status;rp.textContent=REV_P[n.rev.status];rp.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(rp)}}
   const T=$("dType");T.innerHTML="";Object.entries(TYPES).forEach(([k,t])=>{if(k==="contenuto"&&mode!=="creator"&&typeOf(cur)!=="contenuto")return;if((k==="link")!==(typeOf(cur)==="link"))return;const o=document.createElement("option");o.value=k;o.textContent=t.n;T.append(o)});T.value=typeOf(cur);const TC=$("dTypeChips");TC.innerHTML="";[...T.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip typeChip";b.textContent=o.textContent;b.style.setProperty("--c",TYPES[o.value].color);b.setAttribute("aria-pressed",o.value===T.value);b.onclick=()=>{if(T.value===o.value)return;T.value=o.value;T.dispatchEvent(new Event("change"))};TC.append(b)});$("dTypeRow").hidden=T.options.length<2;
-  $("archBtnD").textContent=cur.arch?"✓ Fatta · riapri":"◯ Segna come fatta";$("archBtnD").hidden=typeOf(cur)==="contenuto"&&!cur.arch;$("dClient").value=cur.client||"";cliChips($("dClient"),c=>{cur.client=c;saveNote(cur);renderHead()});const isC=typeOf(cur)==="contenuto";$("dStBox").hidden=!isC;if(isC){document.querySelectorAll(".stBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===(cur.st||"idea")));$("dPub").value=cur.pub||""}renderMore();if(isC)renderCTools()}
+  $("archBtnD").textContent=cur.arch?"✓ Fatta · riapri":"◯ Segna come fatta";$("archBtnD").hidden=typeOf(cur)==="contenuto"&&!cur.arch;$("dClient").value=cur.client||"";cliChips($("dClient"),c=>{cur.client=c;saveNote(cur);renderHead();opCliSet()});opCliSet();const isC=typeOf(cur)==="contenuto";$("dStBox").hidden=!isC;if(isC){document.querySelectorAll(".stBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===(cur.st||"idea")));$("dPub").value=cur.pub||""}renderMore();if(isC)renderCTools()}
 document.querySelectorAll(".stBtns button").forEach(b=>b.onclick=()=>{cur.st=b.dataset.s;if(isFatto(cur)&&!cur.pub)cur.pub=today();saveNote(cur);renderHead()});
 $("dPub").onchange=e=>{cur.pub=e.target.value||"";saveNote(cur);renderHead()};
 $("dType").onchange=e=>{cur.type=e.target.value;saveNote(cur);openNote(cur,true)};
