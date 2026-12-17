@@ -935,6 +935,76 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .cSeg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}.cSeg button[hidden]{display:none}.cSeg .tabIc{width:20px;height:20px;flex:none}.cSeg button[aria-pressed=true] .tabIc{color:var(--accent)}
 /* Consulenza (17 dic) */
 #cTabs{grid-template-columns:repeat(4,1fr)!important}.conPane .chat{display:flex;flex-direction:column;gap:8px}.conAct{align-self:flex-start;margin:-2px 0 4px}.conComp{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;z-index:5}.conComp textarea{border:0;resize:vertical;min-height:52px;font:inherit;outline:none}@media(min-width:980px){.conComp{bottom:12px}}
+/* Calendario computer (17 dic) */
+.calSide{display:contents}.calSideLeg{display:none}
+@media(min-width:980px){
+  section#v-cal.app{max-width:1640px!important;width:100%;box-sizing:border-box;display:grid!important;grid-template-columns:auto auto minmax(0,1fr) 340px;gap:18px 18px!important;align-items:center;align-content:start;padding:28px 36px 48px!important;margin-inline:auto}
+  #v-cal>*{grid-column:1/-1;min-width:0}
+  #v-cal>#calBack{display:none!important}
+  #v-cal>h1{grid-row:1;grid-column:1/4;margin:0;font-size:28px;white-space:nowrap}
+  #v-cal>#calCli{grid-row:2;grid-column:1;position:static}
+  #v-cal>#calViews{grid-row:2;grid-column:2/4;justify-self:start;width:auto;margin:0}
+  #v-cal>#calExport{grid-row:1;grid-column:4;justify-self:end;margin:0}
+  #v-cal>.mMonth,#v-cal>#wkNav{grid-row:3;grid-column:1/3;justify-self:start;gap:10px;margin:0}
+  #v-cal>#wkNav b,#v-cal>.mMonth b{font-size:20px;min-width:0;padding:0 6px}
+  #v-cal>#calObj{grid-row:3;grid-column:3/5;justify-self:end;font-size:15px}
+  #v-cal>#calObj b{font-size:15px;color:var(--muted);font-weight:600}
+  #v-cal>#calObj span{background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;padding:5px 12px}
+  #v-cal .xl{display:none}
+  #calExport{font-size:15px;padding:10px 16px}
+  #calViews button{font-size:15px;padding:9px 16px;white-space:nowrap}
+  section#v-cal.app{grid-template-columns:auto auto minmax(0,1fr) minmax(0,auto)}
+  .calCliBox .ccBar{padding:6px 16px 6px 6px;border-width:1px;border-radius:999px;gap:10px;box-shadow:none}
+  .calCliBox .ccBar .cIni{width:34px;height:34px;flex-basis:34px;font-size:15px;box-shadow:none}
+  .calCliBox .ccTxt small{display:none}.calCliBox .ccTxt b{font-size:17px}
+  .calCliBox .ccCh{font-size:0;padding:0;border:0;background:none}.calCliBox .ccCh::after{content:"▾";font-size:15px}
+  #v-cal:not([data-v=week]) #calSide>*{grid-column:1/-1}
+  #v-cal[data-v=week]>#calSide{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;order:9}
+  #v-cal[data-v=week]>#calSide>[hidden]{display:none}
+  #v-cal[data-v=week] #calSide>.card{margin:0;font-size:15px}
+  #v-cal[data-v=week] #calSide .help,#v-cal[data-v=week] #calSide p{font-size:14.5px;line-height:1.45}
+  #v-cal[data-v=week] #calSideLeg{display:flex;flex-direction:column;gap:8px;font-size:15px}
+  #calSideLeg b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  #calSideLeg span{display:flex;align-items:center;gap:9px}#calSideLeg span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+  #v-cal[data-v=week] .tswBox{border-width:1px}
+  #v-cal[data-v=week] #calWeekV{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;padding:0;margin:0;align-self:stretch}
+  #v-cal[data-v=week] #calWeekV .wkDay{border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;min-height:560px;padding:0 0 10px;gap:10px;opacity:1}
+  #v-cal[data-v=week] #calWeekV .wkDay:last-child{border-right:0}
+  #v-cal[data-v=week] #calWeekV .wkDay.past{background:#f8faf9}
+  #v-cal[data-v=week] #calWeekV .wkDH{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 12px 12px;border-bottom:1px solid var(--line)}
+  #v-cal[data-v=week] #calWeekV .wkDH b{font-size:17px;font-weight:700}
+  #v-cal[data-v=week] #calWeekV .wkDH small{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px}
+  #v-cal[data-v=week] #calWeekV .wkDH small:empty{display:none}
+  #v-cal[data-v=week] #calWeekV .wkDay.today .wkDH{background:var(--accent-soft,#eaf6ef)}
+  #v-cal[data-v=week] #calWeekV .wkDay.today .wkDH b{color:var(--accent-strong,#167f45)}
+  #v-cal[data-v=week] #calWeekV .wkDay>*:not(.wkDH){margin-inline:10px}
+  #v-cal[data-v=week] #calWeekV .calItem{border:1px solid var(--line);border-left:4px solid var(--c,#9aa39e);border-radius:10px;padding:10px 11px;background:#fff;cursor:pointer;gap:6px}
+  #v-cal[data-v=week] #calWeekV .calItem:hover{box-shadow:0 4px 12px rgba(17,23,20,.08)}
+  #v-cal[data-v=week] #calWeekV .calItem.doneC{opacity:.6}
+  #v-cal[data-v=week] #calWeekV .calItem b{font-size:15.5px;line-height:1.3}
+  #v-cal[data-v=week] #calWeekV .calItem small{font-size:14px}
+  #v-cal[data-v=week] #calWeekV .calItem .pill,#v-cal[data-v=week] #calWeekV .ideaTags *{font-size:13px}
+  #v-cal[data-v=week] #calWeekV .wkNo{font-size:13px;margin-top:-4px}
+  #v-cal[data-v=week] #calWeekV .wkFree{font-size:14.5px;padding:10px}
+  #v-cal[data-v=week] #calWeekV .wkEmpty{font-size:14px}
+  #v-cal[data-v=week] #calWeekV .wkAdd{margin-top:auto;font-size:14.5px;padding:9px;border-color:transparent;background:none;color:var(--muted)}
+  #v-cal[data-v=week] #calWeekV .wkDay:hover .wkAdd,#v-cal[data-v=week] #calWeekV .wkAdd[aria-pressed=true]{border-color:var(--t-contenuto);background:#f6faf7;color:var(--t-contenuto)}
+  #v-cal[data-v=week] #calWeekV .wkAdd[aria-pressed=true]{background:var(--t-contenuto);color:#fff}
+}
+@media(min-width:980px){
+  #calAllV .avSum{font-size:18px}#calAllV .avLeg,#calAllV .avHint{font-size:14.5px}
+  #calAllV .avH{font-size:15px}#calAllV .avName b{font-size:16px}#calAllV .avName small{font-size:13.5px}
+  #calAllV .avIt{font-size:14px;line-height:1.3}#calAllV .avFree{font-size:13.5px}
+}
+@media(min-width:1500px){
+  section#v-cal.app{grid-template-columns:auto auto minmax(0,1fr) 340px!important}
+  #v-cal>h1{grid-column:1}
+  #v-cal>#calCli{grid-row:1;grid-column:2}
+  #v-cal>#calViews{grid-row:1;grid-column:3;justify-self:center}
+  #v-cal>.mMonth,#v-cal>#wkNav,#v-cal>#calObj{grid-row:2}
+  #v-cal[data-v=week]>#calSide{display:flex;flex-direction:column;align-items:stretch;align-self:start;grid-column:4;grid-row:3/span 2;order:0}
+  #v-cal[data-v=week]>:not(h1):not(#calCli):not(#calViews):not(#calExport):not(#wkNav):not(.mMonth):not(#calObj):not(#calSide){grid-column:1/4}
+}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1127,10 +1197,10 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
     <h1>Calendario contenuti</h1>
     <div class="cliOpt calCliBox" id="calCli" hidden><select id="calCliSel" aria-label="Di chi vuoi vedere il calendario"></select></div>
     <div class="mMonth"><button id="calPrev" aria-label="Mese precedente">‹</button><b id="calLbl"></b><button id="calNext" aria-label="Mese successivo">›</button></div>
-    <button class="btn ghost sm" id="calExport" type="button" style="align-self:flex-start">📤 Esporta il mese: piano per il cliente o scaletta</button>
+    <button class="btn ghost sm" id="calExport" type="button" style="align-self:flex-start">📤 Esporta<span class="xl"> il mese: piano per il cliente o scaletta</span></button>
     <div class="calObj" id="calObj" hidden></div>
-    <div class="card tswBox" id="tswBox" hidden></div>
-    <div class="card planBox" id="planBox" hidden></div>
+    <div class="calSide" id="calSide"><div class="card tswBox" id="tswBox" hidden></div>
+    <div class="card planBox" id="planBox" hidden></div><div class="card calSideLeg" id="calSideLeg"><b>Colori</b><span style="--c:#9aa39e">Da scrivere</span><span style="--c:#e0a100">Da girare o da rifinire</span><span style="--c:#1e9a55">Pronto</span><span style="--c:#2f6fdb">Pubblicato</span><span style="--c:#c2362b">In ritardo</span></div></div>
     <div class="calViews" id="calViews" role="tablist"><button type="button" data-v="week"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Settimana</button><button type="button" data-v="month"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16M15 4v16"/></svg>Mese</button><button type="button" data-v="stato"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17" r="1.3"/><path d="M9 7h11M9 12h11M9 17h11"/></svg>Per stato</button><button type="button" data-v="nodate"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Senza data</button><button type="button" data-v="all"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 010 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></svg>Clienti</button></div>
     <div class="wkNav" id="wkNav"><button type="button" id="wkPrev" aria-label="Settimana precedente">‹</button><b id="wkLbl"></b><button type="button" id="wkNext" aria-label="Settimana successiva">›</button></div>
     <div id="calWeekV" class="calWeekV"></div>
@@ -1238,7 +1308,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · consulenza per ogni cliente</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · nuovo calendario sul computer</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2332,7 +2402,7 @@ function openTsw(pid){const ns=propNotes(pid).sort((a,b)=>(a.pub||"").localeComp
   ok.onclick=()=>{const L=propNotes(pid);L.forEach(n=>{delete n.prop;delete n.propT;delete n.propOk;delete n.propErr;saveNote(n)});calView="week";calWkS=monISO(L[0].pub);calDay="";tswMsg="✓ Fatto: "+L.length+" contenuti messi nel calendario.";tswClose();renderList()};
   const no=document.createElement("button");no.type="button";no.className="btn ghost sm tswNo";no.textContent="🗑 Scarta la proposta";no.onclick=()=>{if(!confirm("Scarto tutta la proposta? I contenuti scritti vengono cancellati."))return;propNotes(pid).forEach(deleteNote);tswClose();renderList()};
   F.append(ok,no);V.append(F);V.scrollTop=y}
-function calViewApply(){if(clientsOn()&&clients().length){if(calView==="week"&&!calCli)calView="all";else if(calView==="all"&&calCli)calView="week"}const V=calView,PERS=calCli==="__pers";try{renderTsw()}catch(e){console.error(e)}if(!calWkS)calWkS=monISO(today());
+function calViewApply(){if(clientsOn()&&clients().length){if(calView==="week"&&!calCli)calView="all";else if(calView==="all"&&calCli)calView="week"}const V=calView,PERS=calCli==="__pers";$("v-cal").dataset.v=V;try{renderTsw()}catch(e){console.error(e)}if(!calWkS)calWkS=monISO(today());
   document.querySelectorAll("#calViews button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===V);b.onclick=()=>{calView=b.dataset.v;try{localStorage.setItem("dx1_calView",calView)}catch{}if(clientsOn()){if(calView==="all"&&calCli){calCli="";raw.set("calCli","")}else if(calView==="week"&&(!calCli||calCli==="__pers")&&clients().length){calCli=clients()[0];raw.set("calCli",calCli)}}if(calView==="week"||calView==="all"){calWkS=monISO(calDay&&calDay.slice(0,7)===calM?calDay:(calM===today().slice(0,7)?today():calM+"-01"))}renderCal()}});
   const card=$("calDayLbl").closest(".card"),hint=$("calHint"),M=V==="month";
   $("calGrid").hidden=!M;$("calSum").hidden=!M;if(hint)hint.hidden=!M||!!calDay;const WK=V==="week"||V==="all";$("wkNav").hidden=!WK;document.querySelector("#v-cal .mMonth").hidden=WK;$("calAllV").hidden=V!=="all";
@@ -2359,7 +2429,7 @@ function renderWeekV(card){const W=$("calWeekV");W.innerHTML="";const td=today()
   let cardPlaced=false;
   for(let i=0;i<7;i++){const ds=addD(a,i),D=document.createElement("div");D.className="wkDay"+(ds===td?" today":"")+(ds<td?" past":"");D.dataset.ds=ds;
     D.innerHTML='<div class="wkDH"><b></b><small></small></div>';D.querySelector("b").textContent=new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});D.querySelector("small").textContent=ds===td?"Oggi":"";
-    const its=cs.filter(n=>n.pub===ds).sort((x,y)=>(x.client||"").localeCompare(y.client||""));its.forEach(n=>{const r=calRow(n),sm=r.querySelector(".calItem small");if(sm)sm.textContent=calCli?"":(n.client||"");D.append(r);
+    const its=cs.filter(n=>n.pub===ds).sort((x,y)=>(x.client||"").localeCompare(y.client||""));its.forEach(n=>{const r=calRow(n),sm=r.querySelector(".calItem small"),stt=stOf(n),lt=n.pub<td&&!isFatto(n)&&!n.memo;r.style.setProperty("--c",lt?"#c2362b":stt==="pubblicato"?"#2f6fdb":stt==="fatto"?"#1e9a55":stt==="lavoro"||stt==="gir"?"#e0a100":stt==="memo"?"#c4cac7":"#9aa39e");if(lt)r.classList.add("late");if(sm)sm.textContent=calCli?"":(n.client||"");D.append(r);
       if(!isPub(n)&&!n.memo&&ds>=td){const nb=document.createElement("button");nb.type="button";nb.className="wkNo";nb.textContent="👎 Non mi piace";nb.onclick=e=>{e.stopPropagation();wkDislike(n)};D.append(nb)}});
     free.filter(x=>x.ds===ds).forEach(x=>{const g=suggestFor(x.k,ds),f=document.createElement("div");f.className="wkFree";f.textContent="◇ Da fare"+(calCli?"":" · "+packName(x.k))+": "+fmtNice(g.f)+" per "+g.ob.toLowerCase();D.append(f)});
     if(!its.length&&!free.some(x=>x.ds===ds)&&ds<td){const e=document.createElement("p");e.className="wkEmpty";e.textContent="Niente";D.append(e)}
