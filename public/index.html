@@ -1074,7 +1074,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
   <div class="snTop"><button type="button" class="brand" id="snBrand" aria-label="Dictax, vai a Oggi">Dict<span>ax</span></button><span class="snBtns"><button type="button" class="snAcc" id="snHide" aria-label="Nascondi il menu" title="Nascondi il menu (tasto M)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button><button type="button" class="snAcc" id="snAcc" aria-label="Il tuo profilo" title="Il tuo profilo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></span></div>
   <button type="button" class="snNew" id="snNew" title="Nuova idea (tasto N)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Nuova idea<small>detta o scrivi</small></button>
   <nav id="snMain"></nav>
-  <div class="snSec cliOpt" id="snCliH"><button type="button" id="snCliAll">I miei clienti</button><button type="button" id="snCliAdd" aria-label="Nuovo cliente" title="Nuovo cliente">+</button></div>
+  <div class="snSec cliOpt" id="snCliH"><button type="button" id="snCliAll">I miei progetti/clienti</button><button type="button" id="snCliAdd" aria-label="Nuovo progetto/cliente" title="Nuovo progetto/cliente">+</button></div>
   <nav id="snCli" class="cliOpt"></nav>
   <nav id="snFoot"></nav>
 </aside>
@@ -1167,7 +1167,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
     <div class="opSec" id="opCli"><b class="opH">👤 Per quale cliente</b>
     <div class="organize" id="dOrg">
       <div style="grid-column:1/-1" id="dTypeRow"><span class="lbl">Tipo</span><select id="dType" hidden></select><div class="chips" id="dTypeChips" role="group" aria-label="Tipo di nota" style="margin-top:6px"></div></div>
-      <div class="cliOpt" style="grid-column:1/-1"><label class="lbl" for="dClient">Cliente</label><input type="text" id="dClient" list="clientList" placeholder="Nessuno" autocomplete="off"></div>
+      <div class="cliOpt" style="grid-column:1/-1"><label class="lbl" for="dClient">Progetto/Cliente</label><input type="text" id="dClient" list="clientList" placeholder="Nessuno" autocomplete="off"></div>
     </div>
     </div>
     <div class="opSec" id="opFmt"><b class="opH">🔄 Rifallo in un altro formato</b><p class="opP">Stessa idea, scritta da capo nel formato che scegli. Quello di adesso resta da parte e ci torni con un tocco.</p><div class="fmtBox" id="fmtBox" hidden></div></div>
@@ -1204,7 +1204,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
   <!-- CHIEDI -->
   <section id="v-ask" class="app" style="gap:14px" hidden>
     <h1>Chiedi alle tue note <span class="pro planBadge"></span></h1>
-    <div class="row tight" id="qClientRow" hidden><label class="lbl" for="qClient" style="flex:none">Per quale cliente?</label><select id="qClient" style="flex:1;min-width:0"></select></div>
+    <div class="row tight" id="qClientRow" hidden><label class="lbl" for="qClient" style="flex:none">Per quale progetto/cliente?</label><select id="qClient" style="flex:1;min-width:0"></select></div>
     <p class="lead">Fai una domanda: Dictax risponde usando solo quello che hai registrato in questo profilo.</p>
     <div class="sugg" id="sugg"></div>
     <div class="chat" id="chat"></div>
@@ -1221,11 +1221,11 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
     <h1>Calendario contenuti</h1>
     <div class="cliOpt calCliBox" id="calCli" hidden><select id="calCliSel" aria-label="Di chi vuoi vedere il calendario"></select></div>
     <div class="mMonth"><button id="calPrev" aria-label="Mese precedente">‹</button><b id="calLbl"></b><button id="calNext" aria-label="Mese successivo">›</button></div>
-    <button class="btn ghost sm" id="calExport" type="button" style="align-self:flex-start">📤 Esporta<span class="xl"> il mese: piano per il cliente o scaletta</span></button>
+    <button class="btn ghost sm" id="calExport" type="button" style="align-self:flex-start">📤 Esporta<span class="xl"> il mese: piano del progetto/cliente o scaletta</span></button>
     <div class="calObj" id="calObj" hidden></div>
     <div class="calSide" id="calSide"><div class="card tswBox" id="tswBox" hidden></div>
     <div class="card planBox" id="planBox" hidden></div><div class="card calSideLeg" id="calSideLeg"><b>Colori</b><span style="--c:#9aa39e">Da scrivere</span><span style="--c:#e0a100">Da girare o da rifinire</span><span style="--c:#1e9a55">Pronto</span><span style="--c:#2f6fdb">Pubblicato</span><span style="--c:#c2362b">In ritardo</span></div></div>
-    <div class="calViews" id="calViews" role="tablist"><button type="button" data-v="week"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Settimana</button><button type="button" data-v="month"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16M15 4v16"/></svg>Mese</button><button type="button" data-v="stato"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17" r="1.3"/><path d="M9 7h11M9 12h11M9 17h11"/></svg>Per stato</button><button type="button" data-v="nodate"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Senza data</button><button type="button" data-v="all"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 010 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></svg>Clienti</button></div>
+    <div class="calViews" id="calViews" role="tablist"><button type="button" data-v="week"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Settimana</button><button type="button" data-v="month"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16M15 4v16"/></svg>Mese</button><button type="button" data-v="stato"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17" r="1.3"/><path d="M9 7h11M9 12h11M9 17h11"/></svg>Per stato</button><button type="button" data-v="nodate"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Senza data</button><button type="button" data-v="all"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 010 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></svg>Progetti/Clienti</button></div>
     <div class="wkNav" id="wkNav"><button type="button" id="wkPrev" aria-label="Settimana precedente">‹</button><b id="wkLbl"></b><button type="button" id="wkNext" aria-label="Settimana successiva">›</button></div>
     <div id="calWeekV" class="calWeekV"></div>
     <div id="calStatoV" class="calStatoV"></div>
@@ -1332,7 +1332,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · note e link insieme in Appunti</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · Clienti diventa Progetti/Clienti</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1391,13 +1391,13 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
   <section id="v-voice" class="app" style="gap:14px" hidden>
     <div id="cliSec" style="display:flex;flex-direction:column;gap:14px">
       <div id="cliHome" style="display:flex;flex-direction:column;gap:14px">
-      <h1 class="agencyOnly">Clienti</h1>
-      <p class="lead agencyOnly">Tocca un cliente per creare idee, storie e contenuti su misura per lui.</p>
+      <h1 class="agencyOnly">Progetti/Clienti</h1>
+      <p class="lead agencyOnly">Tocca un progetto/cliente per creare idee, storie e contenuti su misura.</p>
       <div class="list agencyOnly" id="cliList"></div>
-      <button class="btn ghost agencyOnly" id="cliNew">+ Nuovo cliente</button>
+      <button class="btn ghost agencyOnly" id="cliNew">+ Nuovo progetto/cliente</button>
       </div>
       <div id="cliEdit" class="cliPage" hidden>
-        <button class="back agencyOnly" id="cliBack" type="button">← Tutti i clienti</button>
+        <button class="back agencyOnly" id="cliBack" type="button">← Tutti i progetti/clienti</button>
         <div class="cliHead"><h1 id="cTitle">Nuovo cliente</h1><div id="cWkLine" class="cliCard" style="all:unset"></div></div>
         <div class="seg cTabs" id="cTabs" role="tablist"><button type="button" data-p="crea" aria-pressed="true"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Crea</button><button type="button" data-p="metodo" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Metodo</button><button type="button" data-p="scheda" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Scheda</button><button type="button" data-p="chat" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Consulenza</button></div>
         <div id="cPaneCrea" class="cPane">
@@ -1472,13 +1472,13 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
             <div class="shotSec"><span class="lbl">🎥 Riprese da fare</span><p class="help" style="margin:0">Tutte le riprese ancora da girare per i reel di questo cliente. Spuntale mentre giri.</p><div id="shotAll"></div></div>
             <div class="shotSec"><span class="lbl">📦 Da avere sempre</span><p class="help" style="margin:0">Riprese di scorta da fare una volta e tenere da parte: servono in qualunque video.</p><div id="brollList"></div><button class="btn ghost sm" id="brollGen" type="button">✨ Preparala per questo cliente</button></div>
           </div>
-          <button type="button" class="back cCal" id="cCal">📅 Calendario di questo cliente</button>
+          <button type="button" class="back cCal" id="cCal">📅 Calendario di questo progetto/cliente</button>
           <div id="cRecent" class="cRecent"></div>
         </div>
         <div id="cPaneScheda" class="cPane composer" hidden>
-          <label class="lbl agencyOnly" for="cName">Nome del cliente</label><input type="text" class="agencyOnly" id="cName" placeholder="Es. Ristorante sul Lago">
+          <label class="lbl agencyOnly" for="cName">Nome del progetto/cliente</label><input type="text" class="agencyOnly" id="cName" placeholder="Es. Ristorante sul Lago">
           <label class="lbl" for="cNiche">Di cosa si occupa</label><input type="text" id="cNiche" placeholder="Es. ristorante di pesce sul lago, cucina di stagione">
-          <button class="btn big newOnly" id="cCreate" type="button">✨ Crea il cliente</button>
+          <button class="btn big newOnly" id="cCreate" type="button">✨ Crea il progetto/cliente</button>
           <p class="help newOnly" style="margin:0">Dictax crea subito il posizionamento. Tutto il resto lo aggiungi dopo, quando vuoi.</p>
           <div class="notNew" style="display:contents">
           <div class="posBox" id="posMore"><span class="lbl">📄 Posizionamento</span>
@@ -1524,7 +1524,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
         <label class="lbl" for="cZone">Zona (facoltativa)</label><input type="text" id="cZone" placeholder="Es. Agrigento">
         <label class="lbl" for="cAvoid">Da evitare (facoltativo)</label><input type="text" id="cAvoid" placeholder="Parole, temi o toni da non usare">
         </div></details>
-          <button class="back danger agencyOnly" id="cDel" type="button" style="align-self:center;margin-top:10px">Elimina questo cliente</button>
+          <button class="back danger agencyOnly" id="cDel" type="button" style="align-self:center;margin-top:10px">Elimina questo progetto/cliente</button>
           </div>
           <button class="btn" id="cSave" hidden>Salva</button>
         </div>
@@ -1762,7 +1762,7 @@ const MODES={
     ph:"Parla con il pulsante verde, oppure scrivi o incolla qui un testo da riordinare.",mergeLead:"Scegli più note e Dictax le unisce in un unico riassunto con punti chiave e prossime azioni.",mergeHow:"Es. resoconto per il mio socio",
     qph:"Es. Cosa devo fare questa settimana?",sugg:["Unisci in un riassunto le note di questa settimana","Cosa devo fare questa settimana?","Quali scadenze ho annotato?","Riassumi le mie ultime note"]},
   creator:{badge:"Creator · gratis",formats:["pulito","email","todo","verbale","riassunto","diario","linkedin","facebook","instagram","carosello","caso","reel","tiktok","storie","ganci","newsletter","idee","piano"],def:["pulito"],styles:["chiaro","descrittivo","elenco","professionale","amichevole","mio","diretto","ironico","ispirazionale"],folders:["Idee","Lavoro","Personale","Diario","Contenuti","Clienti","Pubblicati"],
-    tabs:[["home","Home"],["cal","Calendario"],["voice","Clienti"],["conti","Conti"]],writer:"Sei un assistente di scrittura e social media manager italiano.",fmtLabel:"Trasforma in",
+    tabs:[["home","Home"],["cal","Calendario"],["voice","Progetti/Clienti"],["conti","Conti"]],writer:"Sei un assistente di scrittura e social media manager italiano.",fmtLabel:"Trasforma in",
     ph:"Racconta l'idea del contenuto a voce, oppure incolla appunti, un vecchio post o un brief.",mergeLead:"Scegli più note e Dictax le unisce in un piano: riassunto, messaggi chiave e contenuti da pubblicare.",mergeHow:"Es. piano editoriale della settimana per il cliente",
     qph:"Es. Quali idee non ho ancora pubblicato?",sugg:["Quali idee non ho ancora pubblicato?","Fammi un piano per la prossima settimana","Cosa ho detto sul cliente del ristorante?"]}
 };
@@ -2183,7 +2183,7 @@ function renderCalCli(){const C=$("calCli"),S=$("calCliSel"),cl=clientsOn()?clie
   [["",cl.length?"Tutti i clienti":"Tutto"],...cl.map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});S.value=calCli;
   C.innerHTML="";const bar=document.createElement("div");bar.className="ccBar"+(calCli?" on":"");const all=!calCli;
   if(all){const i=document.createElement("span");i.className="cIni ccAll";i.textContent="👥";bar.append(i)}else{const i=cliIni(calCli);bar.append(i);const[b]=cliCol(calCli);bar.style.setProperty("--cb",b)}
-  const t=document.createElement("div");t.className="ccTxt";t.innerHTML='<small>'+(all?"Stai guardando":"Stai guardando il calendario di")+'</small><b></b>';t.querySelector("b").textContent=all?(cl.length?"Tutti i clienti":"Il tuo calendario"):calCli;bar.append(t);
+  const t=document.createElement("div");t.className="ccTxt";t.innerHTML='<small>'+(all?"Stai guardando":"Stai guardando il calendario di")+'</small><b></b>';t.querySelector("b").textContent=all?(cl.length?"Tutti i progetti/clienti":"Il tuo calendario"):calCli;bar.append(t);
   const ch=document.createElement("span");ch.className="ccCh";ch.textContent=cl.length?"Cambia ▾":"";bar.append(ch);bar.append(S);C.append(bar);
   const v=$("v-cal");if(v){if(calCli)v.style.setProperty("--ccb",cliCol(calCli)[0]);else v.style.removeProperty("--ccb");v.classList.toggle("ccOn",!!calCli)}
   S.onchange=()=>{calCli=S.value;raw.set("calCli",calCli);calDay="";if(clientsOn()){if(!calCli&&calView==="week")calView="all";else if(calCli&&calView==="all")calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}}renderCal()}}
@@ -2282,7 +2282,7 @@ function updAuto(){const box=$("autoBox");if(!box)return;const A=AUTO;box.innerH
   if(!A){const slots=autoScope().reduce((s,k)=>s+weekSlots(k).ds.length,0),stMiss=autoScope().filter(k=>!storyWeekFor(packCli(k),stTarget(k))).length,N=slots+stMiss;if(!N&&!autoScope().length){box.hidden=true;return}box.hidden=false;
     box.innerHTML='<button type="button" class="btn big autoGo"></button><p class="help" style="margin:0"></p>';const b=box.querySelector("button");
     b.textContent=N?"⚡ Prepara tutta la settimana ("+N+")":"✓ Settimana già preparata";b.disabled=!N;
-    box.querySelector("p").textContent=N?(calCli?"Solo "+calCli+": ":"Tutti i clienti: ")+"per ogni giorno da fare sceglie formato, obiettivo e idea, più le storie della settimana. I testi li scrivi dopo, quando vuoi.":"Non ci sono giorni da riempire"+(calCli?" per "+calCli:"")+".";
+    box.querySelector("p").textContent=N?(calCli?"Solo "+calCli+": ":"Tutti i progetti/clienti: ")+"per ogni giorno da fare sceglie formato, obiettivo e idea, più le storie della settimana. I testi li scrivi dopo, quando vuoi.":"Non ci sono giorni da riempire"+(calCli?" per "+calCli:"")+".";
     b.onclick=autoWeek;return}
   box.hidden=false;const pct=A.tot?Math.round(100*A.done/A.tot):0;
   box.innerHTML='<b class="autoT"></b><div class="shotBar"><i></i></div><p class="help autoNow" style="margin:0"></p>';box.querySelector(".shotBar i").style.width=(A.end?100:pct)+"%";
@@ -2481,11 +2481,11 @@ function renderAllV(){const B=$("calAllV");B.innerHTML="";const td=today(),a=cal
   if(avMove){const M=document.createElement("div");M.className="avMoveBar";M.innerHTML='<span></span><button type="button">Annulla</button>';M.querySelector("span").textContent="Sposta «"+avMove.t+"»: tocca il nuovo giorno nella sua riga";M.querySelector("button").onclick=()=>{avMove=null;renderCal()};B.append(M)}
   else{const H=document.createElement("p");H.className="avHint";H.textContent=matchMedia("(hover:hover)").matches?"Trascina un contenuto o un riquadro tratteggiato per cambiargli giorno (oppure tienilo premuto).":"Tieni premuto un contenuto o un riquadro tratteggiato per cambiargli giorno.";B.append(H)}
   const W=document.createElement("div");W.className="avWrap";const G=document.createElement("div");G.className="avGrid";W.append(G);B.append(W);
-  const h0=document.createElement("div");h0.className="avH avC0";h0.textContent=solo?"":"Cliente";G.append(h0);
+  const h0=document.createElement("div");h0.className="avH avC0";h0.textContent=solo?"":"Progetto/Cliente";G.append(h0);
   for(let i=0;i<7;i++){const ds=addD(a,i),h=document.createElement("div");h.className="avH"+(ds===td?" today":"");h.dataset.ds=ds;h.textContent=new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});G.append(h)}
   const stC=n=>{const t=stOf(n);return n.pub<td&&!isFatto(n)&&!n.memo?"#c2362b":t==="pubblicato"?"#2f6fdb":t==="fatto"?"#1e9a55":t==="lavoro"||t==="gir"?"#e0a100":t==="memo"?"#c4cac7":"#9aa39e"};
   rows.forEach(([k,c,its])=>{const P=cliProfiles()[k]||{},tg=wkOf(P);
-    const h=document.createElement("button");h.type="button";h.className="avC0 avName";const nm=c||(solo?"Il mio brand":"Senza cliente");h.append(cliIni(nm));const t=document.createElement("span");t.innerHTML="<b></b><small></small>";t.querySelector("b").textContent=nm;
+    const h=document.createElement("button");h.type="button";h.className="avC0 avName";const nm=c||(solo?"Il mio brand":"Senza progetto/cliente");h.append(cliIni(nm));const t=document.createElement("span");t.innerHTML="<b></b><small></small>";t.querySelector("b").textContent=nm;
     const dn=its.filter(n=>isFatto(n)).length;t.querySelector("small").textContent=tg?its.length+" di "+tg+" previsti":its.length?its.length+(its.length===1?" contenuto":" contenuti"):"Niente";
     if(tg&&its.length<tg)h.classList.add("short");h.append(t);h.title="Apri il calendario di "+nm;
     h.onclick=()=>{if(!solo&&!c)return;calCli=solo?"":c;raw.set("calCli",calCli);calView="week";try{localStorage.setItem("dx1_calView",calView)}catch{}calDay="";renderCal();$("v-cal").scrollIntoView?.({block:"start"})};G.append(h);
@@ -2543,7 +2543,7 @@ function renderPlanBox(){const B=$("planBox");if(mode!=="creator"||calCli==="__p
     else h.textContent="Un piano per cliente: per ogni giorno da riempire metto formato, obiettivo, idea e gancio.";
     b.onclick=()=>{planOpen=true;renderPlanBox()};B.append(b,h);return}
   const head=document.createElement("b");head.textContent="✨ Piano di "+mN;B.append(head);
-  if(!isSolo()){const st=document.createElement("p");st.className="pbStep";st.textContent="Per quale cliente?";const S=document.createElement("select");const o0=document.createElement("option");o0.value="";o0.textContent="Scegli il cliente";S.append(o0);calAddKeys().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=packName(x);S.append(o)});S.value=k;S.onchange=()=>{calCli=S.value;raw.set("calCli",calCli);calDay="";renderCal()};B.append(st,S);if(!k)return}
+  if(!isSolo()){const st=document.createElement("p");st.className="pbStep";st.textContent="Per quale progetto/cliente?";const S=document.createElement("select");const o0=document.createElement("option");o0.value="";o0.textContent="Scegli il progetto/cliente";S.append(o0);calAddKeys().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=packName(x);S.append(o)});S.value=k;S.onchange=()=>{calCli=S.value;raw.set("calCli",calCli);calDay="";renderCal()};B.append(st,S);if(!k)return}
   const P=cliProfiles(),p=P[k]||{},ideas=(p.ideas||[]).filter(x=>x&&x.titolo&&!x.fatta);
   const s1=document.createElement("p");s1.className="pbStep";s1.textContent="1 · Quali idee uso?";B.append(s1);
   const IL=document.createElement("div");IL.className="pbIdeas";if(!ideas.length){IL.innerHTML='<p class="help" style="margin:0">Nessuna idea salvata: le preparo io, giorno per giorno.</p>'}
@@ -2659,7 +2659,7 @@ function renderClients(){const L=$("cliList");L.innerHTML="";L.classList.add("cl
     const ps=c.querySelector(".ctPos");ps.textContent=p.pos?"✓ Posizionamento pronto":"Posizionamento da creare";if(!p.pos)ps.classList.add("no");
     {const k=newOf(nm);if(k){const ib=c.querySelector(".ctNew");ib.hidden=false;ib.textContent=k+(k>1?" nuovi materiali":" nuovo materiale")}}
     c.setAttribute("aria-label","Apri "+nm);c.onclick=()=>editClient(nm);L.append(c)});
-  const add=document.createElement("button");add.type="button";add.className="cliTile cliAdd";add.innerHTML='<span class="ctPlus">+</span><b>Nuovo cliente</b>';add.onclick=()=>$("cliNew").click();L.append(add)}
+  const add=document.createElement("button");add.type="button";add.className="cliTile cliAdd";add.innerHTML='<span class="ctPlus">+</span><b>Nuovo progetto/cliente</b>';add.onclick=()=>$("cliNew").click();L.append(add)}
 function editClient(nm,pane){cliCur=nm||null;const p=(nm&&cliProfiles()[nm])||{};setTimeout(renderCliLinks,0);setTimeout(renderInbox,0);$("cliEdit").hidden=false;$("cliHome").hidden=true;$("cliEdit").classList.toggle("isNew",!nm);renderIdeas(p);$("cName").value=nm||"";$("cNiche").value=p.niche||"";$("cWk").value=p.wk||"";$("cReq").value=p.req||"";$("cCall").value=p.call||"";$("cCallStat").textContent="";$("cServ").value=p.serv||"";$("cFocus").value=p.focus||"";$("cDiary").value="";$("cDiaryStat").textContent="";cVid=new Set(p.vid||[]);renderVid();cComp=(p.comp||[]).map(c=>({...c}));renderComp();cTop=(p.top||[]).map(c=>({...c}));renderTop();stImgs=[];renderSt();$("stStat").textContent="";try{sgReset()}catch{}$("cTarget").value=p.target||"";$("cOffer").value=p.offer||"";$("cZone").value=p.zone||"";$("cAvoid").value=p.avoid||"";$("cPos").value=p.pos||"";$("cDr").value=p.dritte||(p.fissi||[]).map(f=>`${f.cosa} (${f.n} volte al mese)`).join("\n");$("cliMore").open=false;$("cReqWrap").style.display=p.req?"contents":"none";if(!p.serv&&p.offer)$("cServ").value=p.offer;cDays=new Set(p.days||[]);renderDays();$("cStat").textContent="";$("cDel").hidden=!nm;$("posMore").open=false;renderMetodo(p);setCPane(nm?(pane||"crea"):"scheda");refreshCrea();scrollTo(0,0);if(!nm)$("cName").focus()}
 function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cPaneChat").hidden=k!=="chat";if(k==="chat")renderCon();$("cTabs").hidden=!cliCur}
 $("cTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.p==="crea")refreshCrea();setCPane(b.dataset.p)});
@@ -2677,17 +2677,17 @@ $("cTiles").querySelectorAll(".cTile").forEach(b=>b.onclick=()=>{const t=b.datas
 $("cCal").onclick=()=>{calCli=cliCur&&cliCur!=="__me"?cliCur:"";raw.set("calCli",calCli);calDay="";show("cal")};
 $("cliBack").onclick=()=>{cliCur=null;$("cliEdit").hidden=true;$("cliHome").hidden=false;$("cIdeasBox").hidden=true;$("stBox").hidden=true;$("shotBox").hidden=true;renderClients();scrollTo(0,0)};
 $("cGoPos").onclick=()=>{setCPane("scheda");$("posMore").open=true;$("cGen").click()};
-$("cCreate").onclick=()=>{const nm=$("cName").value.trim(),ni=$("cNiche").value.trim();if(!nm){$("cStat").textContent="Scrivi il nome del cliente.";$("cName").focus();return}if(!ni){$("cStat").textContent="Scrivi di cosa si occupa.";$("cNiche").focus();return}
-  if(cliProfiles()[nm]){$("cStat").textContent="Hai già un cliente con questo nome.";return}if(!saveClient())return;editClient(nm,"crea");$("cGen").click()};
+$("cCreate").onclick=()=>{const nm=$("cName").value.trim(),ni=$("cNiche").value.trim();if(!nm){$("cStat").textContent="Scrivi il nome del progetto/cliente.";$("cName").focus();return}if(!ni){$("cStat").textContent="Scrivi di cosa si occupa.";$("cNiche").focus();return}
+  if(cliProfiles()[nm]){$("cStat").textContent="Hai già un progetto/cliente con questo nome.";return}if(!saveClient())return;editClient(nm,"crea");$("cGen").click()};
 let cSaveT=null;const autoSave=()=>{if(!cliCur)return;clearTimeout(cSaveT);cSaveT=setTimeout(()=>{if(saveClient()){$("cStat").textContent="Salvato ✓";refreshCrea()}},700)};
 $("cPaneScheda").addEventListener("input",e=>{if(e.target.id!=="cName")autoSave();if(e.target.id==="cPos"){$("cPosSt").textContent="Salvo…";clearTimeout(window._psT);window._psT=setTimeout(()=>{$("cPosSt").textContent="Salvato ✓"},900)}});
 $("cPaneScheda").addEventListener("click",e=>{if(e.target.closest("#cComp button,#cTop button,#cDays"))autoSave()});
-$("cName").addEventListener("change",()=>{if(!cliCur||cliCur==="__me")return;const nm=$("cName").value.trim();if(!nm){$("cName").value=cliCur;return}if(nm!==cliCur&&cliProfiles()[nm]){$("cStat").textContent="Hai già un cliente con questo nome.";$("cName").value=cliCur;return}if(saveClient()){$("cStat").textContent="Salvato ✓";refreshCrea()}});
+$("cName").addEventListener("change",()=>{if(!cliCur||cliCur==="__me")return;const nm=$("cName").value.trim();if(!nm){$("cName").value=cliCur;return}if(nm!==cliCur&&cliProfiles()[nm]){$("cStat").textContent="Hai già un progetto/cliente con questo nome.";$("cName").value=cliCur;return}if(saveClient()){$("cStat").textContent="Salvato ✓";refreshCrea()}});
 $("cliNew").onclick=()=>editClient(null);
 let cDays=new Set();const DAYN=["L","Ma","Me","G","V","S","D"];
 function renderDays(){const D=$("cDays");D.innerHTML="";DAYN.forEach((t,i)=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=t;c.setAttribute("aria-pressed",cDays.has(i));c.onclick=()=>{cDays.has(i)?cDays.delete(i):cDays.add(i);renderDays();autoSave()};D.append(c)})}
 const cliForm=()=>({vid:[...cVid],call:$("cCall").value.trim(),serv:$("cServ").value.trim(),focus:$("cFocus").value.trim(),req:$("cReq").value.trim(),top:cTop.filter(c=>(c.url||"").trim()||(c.nota||"").trim()).map(c=>({url:(c.url||"").trim(),num:(c.num||"").trim(),nota:(c.nota||"").trim()})),comp:cComp.filter(c=>(c.url||"").trim()||(c.nota||"").trim()).map(c=>({url:(c.url||"").trim(),nota:(c.nota||"").trim()})),wk:Math.max(0,Math.min(30,parseInt($("cWk").value)||0)),dritte:$("cDr").value.trim(),days:[...cDays].sort(),niche:$("cNiche").value.trim(),target:$("cTarget").value.trim(),offer:$("cOffer").value.trim(),zone:$("cZone").value.trim(),avoid:$("cAvoid").value.trim(),pos:$("cPos").value.trim(),up:Date.now()});
-function saveClient(){const nm=$("cName").value.trim();if(!nm){$("cStat").textContent="Scrivi il nome del cliente.";$("cName").focus();return false}
+function saveClient(){const nm=$("cName").value.trim();if(!nm){$("cStat").textContent="Scrivi il nome del progetto/cliente.";$("cName").focus();return false}
   const P=cliProfiles();if(cliCur&&cliCur!==nm){inboxRename(cliCur,nm);delete P[cliCur];store.get("notes",[]).forEach(n=>{if(n.client===cliCur){n.client=nm;saveNote(n)}})}
   const old=P[nm]||(cliCur&&P[cliCur])||{},f=cliForm();if(!f.pos&&old.pos)f.pos=old.pos;P[nm]={...old,...f,ideas:old.ideas};store.set("clients",P);cliCur=nm;renderClients();renderList();renderIdeas(P[nm]);$("cDel").hidden=false;return true}
 $("cSave").onclick=()=>{if(saveClient())$("cStat").textContent="Cliente salvato ✓"};
@@ -2982,7 +2982,7 @@ function applyKind(){const u=usoNow();$("kindHelp").textContent=u==="personale"?
   if(!clientsOn())cfilter="";document.querySelectorAll("#kindSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===u));
   const vb=document.querySelector('#dockNav button[data-view=voice] span');if(vb)vb.textContent=isSolo()?"Brand":"Clienti"}
 document.querySelectorAll("#kindSeg button").forEach(b=>b.onclick=()=>{setUso(b.dataset.k);show("account")});
-function renderQClient(){const on=qClientOn();$("qClientRow").hidden=!on;if(!on)return;const S=$("qClient"),cur0=S.value;S.innerHTML='<option value="">Tutti i clienti</option>';
+function renderQClient(){const on=qClientOn();$("qClientRow").hidden=!on;if(!on)return;const S=$("qClient"),cur0=S.value;S.innerHTML='<option value="">Tutti i progetti/clienti</option>';
   clients().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;S.append(o)});S.value=clients().includes(cur0)?cur0:"";renderSugg()}
 $("qClient").onchange=()=>{turns=[];$("chat").innerHTML="";renderSugg()};
 
@@ -3189,7 +3189,7 @@ $("dataDel").onclick=async()=>{if(!confirm("Eliminare TUTTE le tue note, conti e
 
 /* Viste */
 let curV="home",navSt=[],navPop=false;
-function navLbl(p){if(p==="cal")return"Calendario";if(p==="voice")return cliCur&&!$("cliEdit").hidden?(cliCur==="__me"?"Il mio brand":cliCur):"Clienti";return{conti:"Conti",account:"Profilo",ask:"Chiedi",merge:"Unisci",detail:"Indietro"}[p]||"Home"}
+function navLbl(p){if(p==="cal")return"Calendario";if(p==="voice")return cliCur&&!$("cliEdit").hidden?(cliCur==="__me"?"Il mio brand":cliCur):"Progetti/Clienti";return{conti:"Conti",account:"Profilo",ask:"Chiedi",merge:"Unisci",detail:"Indietro"}[p]||"Home"}
 function navBack(){navPop=true;show(navSt.pop()||"home")}
 function goBack(){if(navSt.length)history.back();else show("home")}
 addEventListener("popstate",()=>{const o=[...document.querySelectorAll("#delAsk,#remSheet,#linkSheet")].find(x=>!x.hidden);if(o){o.hidden=true;try{history.pushState({dx:1},"")}catch(e){}return}if(navSt.length)navBack()});
@@ -3303,7 +3303,7 @@ function renderTabs(){const T=$("tabs");T.innerHTML="";
   opts.forEach(([v,t])=>{const b=document.createElement("button");const on=v[0]==="@"?dview===v.slice(1):(dview==="list"&&!showArch&&v===tfilter);b.setAttribute("aria-pressed",on);b.append(t);
     b.onclick=()=>{if(v[0]==="@")setDv(v.slice(1));else setDv("list",v);T.querySelector('[aria-pressed="true"]')?.scrollIntoView({block:"nearest",inline:"nearest"})};T.append(b)});
 
-  const cl=clients(),S=$("clientFilter");S.innerHTML="";[["","Tutti i clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...cl.map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});
+  const cl=clients(),S=$("clientFilter");S.innerHTML="";[["","Tutti i progetti/clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...cl.map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});
   if(!noCli(cfilter)&&!cl.includes(cfilter))cfilter="";S.value=cfilter;S.hidden=!cl.length;
   const D=$("clientList");D.innerHTML="";cl.forEach(c=>{const o=document.createElement("option");o.value=c;D.append(o)})}
 $("clientFilter").onchange=e=>{cfilter=e.target.value;renderList()};
@@ -3379,7 +3379,7 @@ function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(
   const archBtn=()=>{if(!nArch&&!showArch)return;const a=document.createElement("button");a.className="btn ghost archBtn";a.textContent=showArch?"← Torna alle note":`✓ Note fatte (${nArch})`;a.onclick=()=>{showArch=!showArch;renderTabs();renderList();if(showArch)a.scrollIntoView?.({block:"start"})};L.append(a)};
   if(showArch&&!query){const h=document.createElement("div");h.className="archHead";h.textContent="✓ Note fatte";L.append(h)}
   if(!ns.length){if(toW.length){archBtn();return}L.insertAdjacentHTML("beforeend",`<div class="empty">${query?"Nessuna nota trovata.":dfilter&&dfilter!=="old"?"Nessuna nota in questo periodo.":showArch?"Nessuna nota fatta.":"Nessuna nota qui. Tocca il microfono per crearne una."}</div>`);archBtn();return}
-  if(isDesk())L.insertAdjacentHTML("beforeend",tfR==="contenuto"?'<div class="rHead"><span>Titolo</span><span>Cliente</span><span>Formato</span><span>Stato</span><span>Uscita</span></div>':'<div class="rHead"><span>Titolo</span><span>Cliente</span><span>Tag</span><span>Stato</span><span>Data</span></div>');
+  if(isDesk())L.insertAdjacentHTML("beforeend",tfR==="contenuto"?'<div class="rHead"><span>Titolo</span><span>Progetto/Cliente</span><span>Formato</span><span>Stato</span><span>Uscita</span></div>':'<div class="rHead"><span>Titolo</span><span>Progetto/Cliente</span><span>Tag</span><span>Stato</span><span>Data</span></div>');
   ns.forEach(n=>{const w=document.createElement("div");w.className="swipeWrap";const del=document.createElement("button");del.className="swipeDel";del.innerHTML="🗑<span>Elimina</span>";del.setAttribute("aria-label","Elimina "+n.title);
     const b=document.createElement("button");b.className="note"+(isDone(n)?" doneC":"");noteCard(n,b);b.onclick=e=>{if(w.classList.contains("open")){e.preventDefault();closeSwipes();return}openNote(n)};
     del.onclick=()=>delUndo(n,renderList);w.append(del,b);swipeable(w,b,n);L.append(w)});archBtn()}
@@ -4185,7 +4185,7 @@ function rowBits(n,el){const t=typeOf(n),td=today(),mk=(c,x)=>{const e=document.
   const c=mk("rCli");if(t!=="contenuto"&&isDesk()&&clientsOn()&&clients().length){const S=cliSel(n,()=>renderList());["pointerdown","mousedown","touchstart"].forEach(ev=>S.addEventListener(ev,e=>e.stopPropagation()));c.append(S)}else if(n.client){c.append(cliIni(n.client));c.append(document.createTextNode(n.client))}else c.textContent="—";
   const dd=mk("rDate",n.pub?dl(n.pub):fmtDate(n.at));if(late)dd.classList.add("late")}
 function cliPickRow(cur,onPick){const S=document.createElement("select");S.className="cfSel cliOpt";S.setAttribute("aria-label","Filtra per cliente");
-  [["","👥 Tutti i clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...clients().map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});S.value=cur||"";S.onchange=()=>onPick(S.value);return S}
+  [["","👥 Tutti i progetti/clienti"],["__pers","🙋 Personale"],["__lav","💼 Lavoro"],...clients().map(c=>[c,c])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;S.append(o)});S.value=cur||"";S.onchange=()=>onPick(S.value);return S}
 function cliSel(n,after){const S=document.createElement("select");S.className="rowCli cliOpt";S.setAttribute("aria-label","Cliente");S.innerHTML='<option value="">🙋 Personale</option><option value="__lav">💼 Lavoro</option>';clients().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;S.append(o)});S.value=n.client||(n.area==="lavoro"?"__lav":"");
   S.onclick=e=>e.stopPropagation();S.onchange=()=>{const v=S.value;if(v==="__lav"){n.client="";n.area="lavoro"}else{n.client=v;delete n.area}n.up=Date.now();saveNote(n);after&&after()};return S}
 function cliMatch(n,cf){return !cf||(cf==="__pers"?!n.client&&n.area!=="lavoro":cf==="__lav"?!n.client&&n.area==="lavoro":n.client===cf)}
@@ -4254,7 +4254,7 @@ function renderDv(){const H=$("dvHead"),X=$("dvBox");if(!H||!X)return;const desk
   else{const cl=cfilter,nL=$("list").querySelectorAll(".note").length;
     if(showArch){h.textContent="✓ Fatte"}else if(cl&&!noCli(cl)){h.textContent="";h.append(cliIni(cl),cl);h.className="dvCliH"}else if(cl==="__pers")h.textContent="Personale";else if(cl==="__lav")h.textContent="Lavoro";else h.textContent={contenuto:"Contenuti",appunti:"Appunti"}[tfilter]||"Tutto";
     p.textContent=query?"Risultati della ricerca":nL+" "+(tfilter==="contenuto"?"contenuti":tfilter==="appunti"?(apSub==="nota"?(nL===1?"nota":"note"):apSub==="link"?"link":(nL===1?"appunto":"appunti")+" · note e link"):"tra contenuti, note e link");
-    if(cl&&!noCli(cl)&&!showArch){const b=document.createElement("button");b.type="button";b.className="btn ghost sm dvOpenCli";b.textContent="Apri la scheda del cliente →";b.onclick=()=>{show("voice");editClient(cl);renderNav()};H.append(b)}}
+    if(cl&&!noCli(cl)&&!showArch){const b=document.createElement("button");b.type="button";b.className="btn ghost sm dvOpenCli";b.textContent="Apri la scheda del progetto/cliente →";b.onclick=()=>{show("voice");editClient(cl);renderNav()};H.append(b)}}
   renderNav()}
 function navKey(){const v=["home","detail","merge","ask","voice","conti","account","cal"].find(x=>{const e=$("v-"+x);return e&&!e.hidden});
   if(v==="home"){if(dview!=="list")return dview;if(cfilter&&!noCli(cfilter))return"cli:"+cfilter;return{contenuto:"cont",appunti:"app"}[tfilter]||"cerca"}
@@ -4279,10 +4279,10 @@ function renderNav(){const M=$("snMain");if(!M||!isDesk())return;const k=navKey(
   if(isSolo())it(M,"brand",lnIc("brand"),"Il mio brand","",()=>show("voice"));
   const C=$("snCli");C.innerHTML="";const on=clientsOn();$("snCliH").hidden=!on;C.hidden=!on;
   if(on){$("snCliAll").setAttribute("aria-current",act("cliAll"));clients().forEach(c=>it(C,"cli:"+c,cliIni(c),c,vis.filter(n=>n.client===c).length,()=>setDv("list","tutte",c)));
-    if(!clients().length)it(C,"cliNew","＋","Aggiungi il primo cliente","",()=>{show("voice");$("cliNew").click()})}
+    if(!clients().length)it(C,"cliNew","＋","Aggiungi il primo progetto/cliente","",()=>{show("voice");$("cliNew").click()})}
   const F=$("snFoot");F.innerHTML="";it(F,"conti",lnIc("conti"),"Conti","",()=>show("conti"));it(F,"account",lnIc("account"),"Impostazioni","",()=>show("account"));F.insertAdjacentHTML("beforeend",'<p class="snKeys">Tasti rapidi: <b>N</b> nuova idea · <b>/</b> cerca · <b>O</b> oggi · <b>C</b> calendario · <b>M</b> menu</p>');
   $("snAcc").setAttribute("aria-current",act("account"));
-  try{const nm={oggi:"Oggi",rem:"Promemoria",cal:"Calendario",cont:"Contenuti",app:"Appunti",cerca:"Cerca",conti:"Conti",account:"Impostazioni",cliAll:"Clienti",brand:"Il mio brand",detail:cur&&cur.title||"Nota"}[k]||(k.startsWith("cli:")?k.slice(4):""),nT=G.late.length+G.tod.length;document.title=(nT?"("+nT+") ":"")+(nm?nm+" · ":"")+"Dictax"}catch{}}
+  try{const nm={oggi:"Oggi",rem:"Promemoria",cal:"Calendario",cont:"Contenuti",app:"Appunti",cerca:"Cerca",conti:"Conti",account:"Impostazioni",cliAll:"Progetti/Clienti",brand:"Il mio brand",detail:cur&&cur.title||"Nota"}[k]||(k.startsWith("cli:")?k.slice(4):""),nT=G.late.length+G.tod.length;document.title=(nT?"("+nT+") ":"")+(nm?nm+" · ":"")+"Dictax"}catch{}}
 function snSet(off){document.body.classList.toggle("snOff",!!off);try{localStorage.setItem("dx1_snOff",off?"1":"")}catch{}}
 try{snSet(localStorage.getItem("dx1_snOff")==="1")}catch{}
 document.addEventListener("keydown",e=>{if(!isDesk()||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tag=(t&&t.tagName)||"";if(/INPUT|TEXTAREA|SELECT/.test(tag)||t.isContentEditable)return;
