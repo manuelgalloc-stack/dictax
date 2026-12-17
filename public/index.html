@@ -1046,6 +1046,8 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 #calAdd.needCli>*:not(#calAddCliRow){display:none!important}
 #calAddCliRow{background:#f2f7f4;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}#calAddCliRow #calAddCliLbl{font-weight:700;color:var(--fg)}#calAddCliRow select{font-weight:700;font-size:15px}
 #calAddCliRow.pick{border-color:#d9741e;background:#fff6ec}#calAddCliRow.pick select{border-color:#d9741e}
+/* 2 serie per brand (17 dic) */
+.rub2Box{display:flex;flex-direction:column;gap:8px;background:var(--accent-soft,#eaf6ef);border-radius:12px;padding:12px 14px;margin:6px 0 10px;font-size:14px;line-height:1.45}.rub2Box>span{color:var(--fg)}.rub2Box .btn{align-self:flex-start}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1349,7 +1351,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · il brand si sceglie una volta sola</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · 2 serie per brand</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1579,7 +1581,8 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
             </details>
             <div id="mGanci" class="mGanci"></div>
             <div class="row tight" style="gap:8px"><input type="text" id="mGancioIn" placeholder="Aggiungi un gancio che ha funzionato" style="flex:1"><button class="btn sm" id="mGancioAdd" type="button">+</button></div></div>
-          <div class="card mtd"><span class="lbl">📌 La serie del cliente</span><p class="help">Una serie è un appuntamento fisso che la gente riconosce e torna a cercare: un <b>nome</b>, una <b>domanda</b> a cui ogni puntata risponde, un <b>inizio sempre uguale</b> e il <b>numero della puntata</b> in copertina. La forma resta uguale, gli argomenti cambiano. Basta una puntata a settimana, sempre lo stesso giorno: quando prepari il mese, Dictax la mette da sola nel suo giorno.</p>
+          <div class="card mtd"><span class="lbl">📌 Le serie del brand</span><p class="help">Una serie è un appuntamento fisso che la gente riconosce e torna a cercare: un <b>nome</b>, una <b>domanda</b> a cui ogni puntata risponde, un <b>inizio sempre uguale</b> e il <b>numero della puntata</b> in copertina. La forma resta uguale, gli argomenti cambiano. Basta una puntata a settimana, sempre lo stesso giorno: quando prepari il mese, Dictax la mette da sola nel suo giorno.</p>
+            <div class="rub2Box"><b>Il consiglio: 2 serie per ogni brand, ognuna con il suo compito</b><span>1 · Una per <b>farsi conoscere</b>: risponde a una domanda che la gente si fa davvero.<br>2 · Una per <b>creare fiducia</b>: dietro le quinte, mani al lavoro, casi veri.<br>La vendita non è una serie: va nel giorno libero (con 2 contenuti a settimana, una settimana sì e una no al posto della seconda serie).</span><button class="btn sm" id="mRub2" type="button">✨ Proponimi le 2 serie</button><small id="mRub2St" class="help"></small></div>
             <div id="mRubs" class="mGanci"></div>
             <input type="text" id="mRubN" placeholder="Nome della serie (es. In cabina con Simona)">
             <div class="mGrid"><div><label class="lbl" for="mRubG">Ogni</label><select id="mRubG"></select></div><div><label class="lbl" for="mRubF">Formato</label><select id="mRubF"></select></div></div>
@@ -3830,7 +3833,7 @@ $("mRepCopy").onclick=()=>copyText($("mRep").textContent,$("mRepCopy"));
 $("mRepShare").onclick=async()=>{const t=$("mRep").textContent;if(navigator.share){try{await navigator.share({text:t})}catch{}}else copyText(t,$("mRepShare"))};
 /* 🗓 Prepara il mese: mette nei giorni da fare formato + obiettivo; l'idea la scegli tu dopo */
 function monthSlots(){return packFree(calM).filter(x=>(!calCli||packCli(x.k)===calCli)&&x.ds>=today()).sort((a,b)=>a.ds.localeCompare(b.ds))}
-function prepMonth(){let i=0;rubDays().forEach(({k,ds,r})=>{saveNote({id:"s"+Date.now()+"_r"+(i++),at:Date.now(),type:"contenuto",client:packCli(k),st:"lavoro",pub:ds,out:{},rub:r.nome,slot:{f:r.f,ob:r.ob,why:"è la rubrica fissa «"+r.nome+"»"+(r.descr?": "+r.descr:""),rub:r.nome,descr:r.descr||""},title:"📌 "+r.nome,tags:[fmtLabel(r.f),r.ob,r.nome],tr:""})});
+function prepMonth(){let i=0;rubDays().forEach(({k,ds,r,sale})=>{if(sale){saveNote({id:"s"+Date.now()+"_v"+(i++),at:Date.now(),type:"contenuto",client:packCli(k),st:"lavoro",pub:ds,out:{},slot:{f:"instagram",ob:"Vendere",why:"una settimana sì e una no, al posto della serie della fiducia, serve un post che venda"},title:"Post per vendere",tags:["Post","Vendere"],tr:""});return}saveNote({id:"s"+Date.now()+"_r"+(i++),at:Date.now(),type:"contenuto",client:packCli(k),st:"lavoro",pub:ds,out:{},rub:r.nome,slot:{f:r.f,ob:r.ob,why:"è la rubrica fissa «"+r.nome+"»"+(r.descr?": "+r.descr:""),rub:r.nome,descr:r.descr||""},title:"📌 "+r.nome,tags:[fmtLabel(r.f),r.ob,r.nome],tr:""})});
   periodDays().forEach(({k,ds,x})=>{saveNote({id:"s"+Date.now()+"_p"+(i++),at:Date.now(),type:"contenuto",client:packCli(k),st:"lavoro",pub:ds,out:{},periodo:x.n,slot:{f:"instagram",ob:"Vendere",why:"il "+new Date(x.date+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" è "+x.n+": serve un contenuto che venda per il periodo",periodo:x.n,pdate:x.date},title:"🎁 "+x.n+" · Post per vendere",tags:["Post","Vendere",x.n],tr:""})});
   const S=monthSlots();S.forEach(({k,ds})=>{const g=suggestFor(k,ds),cl=packCli(k);
   saveNote({id:"s"+Date.now()+"_"+(i++),at:Date.now(),type:"contenuto",client:cl,st:"lavoro",pub:ds,out:{},slot:{f:g.f,ob:g.ob,why:g.why},title:fmtNice(g.f)+" per "+g.ob.toLowerCase(),tags:[fmtLabel(g.f),g.ob],tr:""})});
@@ -3877,6 +3880,20 @@ function renderRub(p){const L=$("mRubs");L.innerHTML="";const R=(p||{}).rubriche
     const t=d.querySelector(".rTg");t.textContent=r.on===false?"Spenta":"Accesa";t.setAttribute("aria-pressed",r.on!==false);t.onclick=()=>{cliUpd(q=>{q.rubriche[i].on=q.rubriche[i].on===false});renderRub(cliProfiles()[cliCur])};
     d.querySelector(".rDel").onclick=()=>{if(!confirm("Togliere la rubrica «"+r.nome+"»?"))return;cliUpd(q=>q.rubriche.splice(i,1));renderRub(cliProfiles()[cliCur])};L.append(d,ed)})}
 (()=>{const g=$("mRubG"),f=$("mRubF"),o=$("mRubO");WD.forEach((w,i)=>g.add(new Option(w,i)));FMT3.forEach(([k,l])=>f.add(new Option(l,k)));OB3.forEach(x=>o.add(new Option(x,x)));g.value=3})();
+$("mRub2").onclick=async()=>{const k=cliCur;if(!k)return;const P=cliProfiles(),p=P[k]||{},cl=packCli(k),B=$("mRub2"),St=$("mRub2St");
+  const on=(p.rubriche||[]).filter(x=>x.on!==false&&x.nome),has=new Set(on.map(x=>faseLbl(x.ob))),need=["Farsi conoscere","Creare fiducia"].filter(o=>!has.has(o));
+  if(!need.length){St.textContent="Questo brand ha già una serie per farsi conoscere e una per la fiducia.";return}
+  const W=wkOf(p),days=(p.days&&p.days.length?[...p.days].map(Number).sort():WK_DEF[Math.min(Math.max(W,2),6)]),used=new Set(on.map(x=>+x.giorno)),free=days.filter(d=>!used.has(d)),dayFor=i=>free[i]!=null?free[i]:[1,3,4,0,2].find(d=>!used.has(d))??3;
+  B.disabled=true;St.textContent="Penso alle serie…";
+  const prompt=`Proponi ${need.length===2?"2 serie fisse":"1 serie fissa"} di Reel per questo brand. Una serie è un appuntamento che la gente riconosce: un nome breve e semplice, una domanda vera a cui ogni puntata risponde, un inizio sempre uguale facile da girare, 2-3 riprese che si ripetono ogni volta. La forma resta, gli argomenti cambiano ogni puntata.
+${need.map((o,i)=>`Serie ${i+1}: obiettivo «${o}». ${o==="Farsi conoscere"?"Risponde a domande e curiosità che la gente si fa davvero su questo settore, per arrivare a persone nuove.":"Mostra il lavoro vero: dietro le quinte, mani al lavoro, scelte, casi veri, per far fidare chi già segue."}`).join("\n")}
+Regole: parole semplici, niente slogan, niente inventato, si gira in una sessione con il telefono, adatta al settore e al tono del brand.${on.length?"\nSerie che il brand ha già (non ripeterle): "+on.map(x=>x.nome).join(", "):""}
+Rispondi solo con JSON: {"serie":[{"obiettivo":"…","nome":"…","domanda":"…","inizio":"…","riprese":["…"],"descr":"una riga"}]}${ctxFor(cl)}${dritteCtx()}`;
+  try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,tier:"quick"})});const j=parseJSON(String(d.text||""))||{};
+    const S=(j.serie||[]).filter(x=>x&&x.nome).slice(0,need.length);if(!S.length)throw new Error("Non sono riuscito a proporre le serie: riprova.");
+    cliUpd(q=>{q.rubriche=[...(q.rubriche||[]),...S.map((x,i)=>({nome:String(x.nome).trim().slice(0,60),giorno:dayFor(i),f:"reel",ob:need[i],descr:String(x.descr||"").trim(),dom:String(x.domanda||"").trim(),ap:String(x.inizio||"").trim(),rip:(Array.isArray(x.riprese)?x.riprese:[x.riprese||""]).map(String).filter(Boolean).join("\n"),on:true}))]});
+    renderRub(cliProfiles()[k]);St.textContent="Fatto: "+S.length+(S.length===1?" serie aggiunta":" serie aggiunte")+". Puoi cambiare nome, giorno e domanda qui sotto. Quando prepari il piano del mese le metto da sole nei loro giorni."}
+  catch(e){St.textContent=errMsg(e)}finally{B.disabled=false}};
 $("mRubAdd").onclick=()=>{const nome=$("mRubN").value.trim();if(!nome){$("mRubN").focus();return}cliUpd(p=>{p.rubriche=[...(p.rubriche||[]),{nome,giorno:+$("mRubG").value,f:$("mRubF").value,ob:$("mRubO").value,descr:$("mRubD").value.trim(),dom:$("mRubQ").value.trim(),ap:$("mRubA").value.trim(),rip:$("mRubS").value.trim(),on:true}]});["mRubN","mRubD","mRubQ","mRubA","mRubS"].forEach(i=>$(i).value="");renderRub(cliProfiles()[cliCur])};
 /* 🎁 Periodi di vendita: Natale, San Valentino… Il piano del mese mette un contenuto che vende qualche giorno prima */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
@@ -3893,7 +3910,11 @@ function renderPer(p){const B=$("mPer");if(!B)return;B.innerHTML="";p=p||{};
 $("mPerAdd").onclick=()=>{const n=$("mPerN").value.trim(),d=$("mPerD").value;if(!n||!d){(n?$("mPerD"):$("mPerN")).focus();return}cliUpd(p=>{p.periodi=[...(p.periodi||[]),{n,d}]});$("mPerN").value="";$("mPerD").value="";renderPer(cliProfiles()[cliCur])};
 function rubDays(){const out=[],P=cliProfiles(),keys=isSolo()?["__me"]:Object.keys(P).filter(k=>k!=="__me"&&(!calCli||k===calCli)),[y,m]=calM.split("-").map(Number),dim=new Date(y,m,0).getDate(),td=today();
   keys.forEach(k=>(P[k]?.rubriche||[]).filter(r=>r.on!==false&&r.nome).forEach(r=>{const cl=packCli(k);for(let d=1;d<=dim;d++){const ds=calM+"-"+String(d).padStart(2,"0");if(ds<td||(new Date(ds+"T12:00").getDay()+6)%7!==+r.giorno)continue;
-    if(contents().some(n=>(n.client||"")===cl&&n.pub===ds&&(n.rub===r.nome||n.slot?.rub===r.nome)))continue;out.push({k,ds,r})}}));return out}
+    if(contents().some(n=>(n.client||"")===cl&&n.pub===ds&&(n.rub===r.nome||n.slot?.rub===r.nome)))continue;
+    if(rubSaleWk(P[k],r,ds)){if(contents().some(n=>(n.client||"")===cl&&n.pub===ds))continue;out.push({k,ds,sale:true});continue}out.push({k,ds,r})}}));return out}
+/* 2 serie per brand: con 2 contenuti a settimana, una settimana sì e una no la serie della fiducia lascia il posto a un post per vendere */
+function rubSaleWk(p,r,ds){p=p||{};if(faseLbl(r.ob)!=="Creare fiducia"||wkOf(p)>2)return false;const on=(p.rubriche||[]).filter(x=>x.on!==false&&x.nome),obs=on.map(x=>faseLbl(x.ob));if(!obs.includes("Farsi conoscere"))return false;
+  const d=new Date(ds+"T12:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return Math.floor(d.getTime()/(7*864e5))%2===1}
 /* 🔄 Stessa idea, altro formato (la versione di prima resta da parte) */
 function curFmt(n){return n.idea?.formato||(reelOf(n)?"reel":/carosel|caso/.test(mainKey(n)||"")?"carosello":"instagram")}
 async function switchFmt(n,f,b){const k=mainKey(n),old=String(n.out?.[k]||"");b.disabled=true;const t0=b.textContent;b.textContent="Lo riscrivo…";
