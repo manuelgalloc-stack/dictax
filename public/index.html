@@ -933,6 +933,8 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .topicBox[hidden]{display:none}
 /* Icone nei tab del contenuto (15 dic) */
 .cSeg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}.cSeg button[hidden]{display:none}.cSeg .tabIc{width:20px;height:20px;flex:none}.cSeg button[aria-pressed=true] .tabIc{color:var(--accent)}
+/* Consulenza (17 dic) */
+#cTabs{grid-template-columns:repeat(4,1fr)!important}.conPane .chat{display:flex;flex-direction:column;gap:8px}.conAct{align-self:flex-start;margin:-2px 0 4px}.conComp{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;z-index:5}.conComp textarea{border:0;resize:vertical;min-height:52px;font:inherit;outline:none}@media(min-width:980px){.conComp{bottom:12px}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1236,7 +1238,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 16 dic · filtri per tag e cliente nei link</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 17 dic · consulenza per ogni cliente</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1303,7 +1305,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div id="cliEdit" class="cliPage" hidden>
         <button class="back agencyOnly" id="cliBack" type="button">← Tutti i clienti</button>
         <div class="cliHead"><h1 id="cTitle">Nuovo cliente</h1><div id="cWkLine" class="cliCard" style="all:unset"></div></div>
-        <div class="seg cTabs" id="cTabs" role="tablist"><button type="button" data-p="crea" aria-pressed="true"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Crea</button><button type="button" data-p="metodo" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Metodo</button><button type="button" data-p="scheda" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Scheda</button></div>
+        <div class="seg cTabs" id="cTabs" role="tablist"><button type="button" data-p="crea" aria-pressed="true"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Crea</button><button type="button" data-p="metodo" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Metodo</button><button type="button" data-p="scheda" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Scheda</button><button type="button" data-p="chat" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Consulenza</button></div>
         <div id="cPaneCrea" class="cPane">
           <div id="cNoPos" class="cNoPos" hidden><p class="lead" style="margin:0">Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da cosa fa il cliente.</p><button class="btn big" id="cGoPos" type="button">✨ Crea il posizionamento</button></div>
           <div id="cInbox" class="inboxBox" hidden></div>
@@ -1431,6 +1433,16 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
           <button class="back danger agencyOnly" id="cDel" type="button" style="align-self:center;margin-top:10px">Elimina questo cliente</button>
           </div>
           <button class="btn" id="cSave" hidden>Salva</button>
+        </div>
+        <div id="cPaneChat" class="cPane conPane" hidden>
+          <div class="card conHead"><b>💬 Consulenza su questo cliente</b><p class="lead" style="margin:0">Parla con un consulente che conosce già scheda, posizionamento, contenuti e risultati di questo cliente. Chiedi cosa pubblicare, come va, come gestire una richiesta del cliente o come preparare una call. La conversazione resta salvata qui.</p></div>
+          <div class="sugg" id="conSugg"></div>
+          <div class="chat" id="conChat"></div>
+          <div class="composer conComp">
+            <textarea id="conQ" rows="2" placeholder="Scrivi o detta la tua domanda…"></textarea>
+            <div class="row tight" style="flex-wrap:wrap;gap:8px;justify-content:space-between"><div class="row tight" style="gap:8px"><button class="btn ghost sm" id="conRec" type="button">🎙 Detta</button><button class="btn ghost sm" id="conNew" type="button">Nuova conversazione</button></div><button class="btn" id="conGo" type="button">Invia</button></div>
+            <span class="status" id="conSt"></span>
+          </div>
         </div>
         <div id="cPaneMetodo" class="cPane mtdPane" hidden>
           <div class="card mtd"><span class="lbl">🎯 Perché sceglierlo</span><p class="help">Una riga sola: a chi parla e perché dovrebbero scegliere proprio lui. Dictax la rilegge prima di ogni contenuto e te la mostra in ogni contenuto.</p>
@@ -2555,7 +2567,7 @@ function renderClients(){const L=$("cliList");L.innerHTML="";L.classList.add("cl
     c.setAttribute("aria-label","Apri "+nm);c.onclick=()=>editClient(nm);L.append(c)});
   const add=document.createElement("button");add.type="button";add.className="cliTile cliAdd";add.innerHTML='<span class="ctPlus">+</span><b>Nuovo cliente</b>';add.onclick=()=>$("cliNew").click();L.append(add)}
 function editClient(nm,pane){cliCur=nm||null;const p=(nm&&cliProfiles()[nm])||{};setTimeout(renderCliLinks,0);setTimeout(renderInbox,0);$("cliEdit").hidden=false;$("cliHome").hidden=true;$("cliEdit").classList.toggle("isNew",!nm);renderIdeas(p);$("cName").value=nm||"";$("cNiche").value=p.niche||"";$("cWk").value=p.wk||"";$("cReq").value=p.req||"";$("cCall").value=p.call||"";$("cCallStat").textContent="";$("cServ").value=p.serv||"";$("cFocus").value=p.focus||"";$("cDiary").value="";$("cDiaryStat").textContent="";cVid=new Set(p.vid||[]);renderVid();cComp=(p.comp||[]).map(c=>({...c}));renderComp();cTop=(p.top||[]).map(c=>({...c}));renderTop();stImgs=[];renderSt();$("stStat").textContent="";try{sgReset()}catch{}$("cTarget").value=p.target||"";$("cOffer").value=p.offer||"";$("cZone").value=p.zone||"";$("cAvoid").value=p.avoid||"";$("cPos").value=p.pos||"";$("cDr").value=p.dritte||(p.fissi||[]).map(f=>`${f.cosa} (${f.n} volte al mese)`).join("\n");$("cliMore").open=false;$("cReqWrap").style.display=p.req?"contents":"none";if(!p.serv&&p.offer)$("cServ").value=p.offer;cDays=new Set(p.days||[]);renderDays();$("cStat").textContent="";$("cDel").hidden=!nm;$("posMore").open=false;renderMetodo(p);setCPane(nm?(pane||"crea"):"scheda");refreshCrea();scrollTo(0,0);if(!nm)$("cName").focus()}
-function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cTabs").hidden=!cliCur}
+function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cPaneChat").hidden=k!=="chat";if(k==="chat")renderCon();$("cTabs").hidden=!cliCur}
 $("cTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.p==="crea")refreshCrea();setCPane(b.dataset.p)});
 function refreshCrea(){const nm=cliCur,p=(nm&&cliProfiles()[nm])||{};$("cTitle").textContent=nm==="__me"?"Il mio brand":nm||"Nuovo cliente";
   const L=$("cWkLine");L.innerHTML="";if(nm)L.append(wkEl(nm==="__me"?"":nm,p));
@@ -4562,6 +4574,44 @@ $("mGo").onclick=async()=>{
   finally{$("mGo").disabled=false}
 };
 
+
+/* 💬 Consulenza per cliente (17 dic) */
+function conList(k){const p=cliProfiles()[k];return (p&&Array.isArray(p.cons))?p.cons:[]}
+function conSave(k,arr){const P=cliProfiles(),p=P[k]||(P[k]={});p.cons=arr.slice(-40);p.up=Date.now();store.set("clients",P)}
+function conCtx(k){const p=cliProfiles()[k]||{},td=today();
+  const cs=allNotes().filter(n=>!n.ex&&typeOf(n)==="contenuto"&&!n.stw&&(n.client||"")===(k==="__me"?"":k)).sort((a,b)=>((b.pub||"")+(b.at||0))>((a.pub||"")+(a.at||0))?1:-1).slice(0,30);
+  const st=n=>{try{return (ST[stOf(n)]||"").replace(/^[^A-Za-zÀ-ú]+/,"")}catch{return ""}};
+  const rows=cs.map(n=>`- ${n.pub||"senza data"} · ${n.title||"senza titolo"} · ${(typeof fmtOfN==="function"&&fmtOfN(n))||""} · ${(typeof obOfN==="function"&&obOfN(n))||""} · ${st(n)}${n.pub&&n.pub<td&&!isPub(n)?" (in ritardo)":""}${n.check&&n.check.voto?" · voto "+n.check.voto:""}${n.res?" · risultato: "+({top:"andato bene",meh:"così così",lead:"ha portato messaggi/clienti"}[n.res]||n.res):""}`).join("\n");
+  const ideas=(p.ideas||[]).filter(x=>!x.fatta).slice(0,12).map(x=>"- "+(x.titolo||x.tema||"")).join("\n");
+  let wk="";try{const w=weekCount(k),t=wkOf(p);wk=`\nQUESTA SETTIMANA: ${w.done||0} fatti${t?" su "+t+" previsti":""}.`}catch{}
+  let c="";try{c=clientCtx(k)}catch{}let pc="";try{pc=perfCtx(k==="__me"?"":k)}catch{}let dr="";try{dr=dritteCtx()}catch{}
+  return `${c}${wk}\n\nCONTENUTI DI QUESTO CLIENTE (più recenti prima):\n${rows||"(nessuno)"}\n\nIDEE PRONTE NON ANCORA USATE:\n${ideas||"(nessuna)"}${pc}${dr}`}
+function conBub(t,cls){const C=$("conChat"),d=document.createElement("div");d.className="bub "+cls;d.textContent=t;C.append(d);
+  if(cls==="ai"){const r=document.createElement("div");r.className="conAct";const b=document.createElement("button");b.type="button";b.className="calBack";b.textContent="📋 Copia";b.onclick=()=>{try{navigator.clipboard.writeText(d.textContent);b.textContent="✓ Copiato";setTimeout(()=>b.textContent="📋 Copia",1500)}catch{}};r.append(b);C.append(r);d._act=r}
+  return d}
+function renderCon(){const k=cliCur;if(!k)return;const C=$("conChat"),S=$("conSugg");C.innerHTML="";S.innerHTML="";const L=conList(k);
+  L.forEach(m=>conBub(m.t,m.r==="me"?"me":"ai"));
+  const nm=k==="__me"?"il mio brand":k;
+  if(!L.length)[`Come sta andando ${nm}? Dimmi la verità`,`Cosa dovrei pubblicare la prossima settimana e perché?`,`Quali contenuti hanno funzionato e cosa ne imparo?`,`Il cliente non è contento: come lo gestisco?`,`Preparami i punti per la prossima call con il cliente`].forEach(q=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=q;b.onclick=()=>{$("conQ").value=q;$("conGo").click()};S.append(b)});
+  $("conNew").hidden=!L.length;$("conSt").textContent=""}
+$("conNew").onclick=()=>{const k=cliCur;if(!k||!confirm("Cancello questa conversazione e ne inizio una nuova?"))return;conSave(k,[]);renderCon()};
+$("conQ").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();$("conGo").click()}};
+$("conGo").onclick=async()=>{const k=cliCur,q=$("conQ").value.trim();if(!k||!q)return;
+  const L=[...conList(k),{r:"me",t:q,at:Date.now()}];conSave(k,L);$("conQ").value="";$("conSugg").innerHTML="";conBub(q,"me");const a=conBub("Ci penso un attimo…","ai");a.scrollIntoView({block:"nearest",behavior:"smooth"});$("conGo").disabled=true;
+  const nm=k==="__me"?"il brand personale dell'autore":"il cliente "+k;
+  const sys=`Sei un consulente esperto di social media marketing e di gestione clienti, molto concreto. Stai parlando con l'autore, un social media manager, che ti chiede consiglio su ${nm}. Conosci già tutto quello che c'è qui sotto: usalo, cita contenuti e dati veri quando servono, e non inventare numeri o fatti che non ci sono (se mancano dati utili, dillo e chiedi). Rispondi in italiano semplice, diretto e onesto, come un consulente che ci tiene: prima la risposta, poi 2-4 passi pratici da fare. Breve (massimo circa 180 parole) a meno che ti chieda un testo lungo. Se ti chiede testi da pubblicare, scrivili pronti. Niente markdown con asterischi o cancelletti.\n\nTUTTO QUELLO CHE SAI SU QUESTO CLIENTE:${conCtx(k)}`.slice(0,60000);
+  const msgs=[{role:"user",content:sys},{role:"assistant",content:"Ok, ho letto tutto. Dimmi."},...L.slice(-12).map(m=>({role:m.r==="me"?"user":"assistant",content:m.t}))];
+  try{const{text}=await sampleFn(msgs,{cache:false,onText:({text})=>{a.textContent=text}});const t=String(text||"").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").trim();a.textContent=t;conSave(k,[...conList(k),{r:"ai",t,at:Date.now()}]);$("conNew").hidden=false}
+  catch(e){a.textContent=errMsg(e);if(a._act)a._act.remove()}
+  finally{$("conGo").disabled=false}};
+let conMr=null;
+$("conRec").onclick=async()=>{const b=$("conRec");if(conMr){conMr.stop();return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$("conSt").textContent="Questo browser non permette di registrare: scrivi qui sopra.";return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{$("conSt").textContent="Serve il permesso del microfono.";return}
+  const type=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(t=>window.MediaRecorder.isTypeSupported?.(t))||"";const ch=[];conMr=new MediaRecorder(stream,type?{mimeType:type}:undefined);
+  conMr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};conMr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());conMr=null;b.textContent="🎙 Detta";b.classList.remove("recOn");
+    try{await callToText(new Blob(ch,{type:ch[0]?.type||type||"audio/webm"}),{ta:$("conQ"),stat:$("conSt"),diary:true,msg:"✓ Fatto. Controlla e tocca Invia."})}catch(e){$("conSt").textContent="Non sono riuscito a trascrivere: "+errMsg(e)}};
+  conMr.start(1000);b.textContent="⏹ Ferma";b.classList.add("recOn");$("conSt").textContent="Ti ascolto… tocca Ferma quando hai finito."};
 /* Chiedi alle note */
 function renderSugg(){$("sugg").innerHTML="";if(turns.length)return;const qc=qClientOn()?$("qClient").value:"";(qc?[`Dammi 3 idee di contenuto per ${qc}`,`Cosa ho già fatto per ${qc}?`,`Scrivi una caption Instagram per ${qc}`]:isSolo()?["Dammi 3 idee per i miei prossimi contenuti","Quali idee non ho ancora pubblicato?","Scrivi una caption sul mio tema principale"]:M().sugg).forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=s;b.onclick=()=>{$("q").value=s;$("qGo").click()};$("sugg").append(b)})}
 function bubble(cls,t){const d=document.createElement("div");d.className="bub "+cls;d.textContent=t;$("chat").append(d);return d}
