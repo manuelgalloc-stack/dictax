@@ -1052,6 +1052,11 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .cnvRow{flex-direction:column;align-items:flex-start;gap:6px}.cnvH{margin:0;font-size:14px}.cnvH a{color:var(--accent-strong,#167f45);font-weight:700}
 .soloSer{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:12px 14px;border:1.5px solid var(--accent);border-radius:14px;background:var(--accent-soft);cursor:pointer}.soloSer input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}.soloSer span{display:flex;flex-direction:column;gap:3px}.soloSer small{color:var(--muted);font-size:13.5px;line-height:1.4}
 .soloW{margin:-4px 0 10px;font-size:14px;color:var(--accent-strong)}.soloW:first-letter{}
+.giroSec{background:var(--accent-soft);border-radius:14px;padding:14px;display:grid;gap:10px}
+.giroSec .btn{width:100%}
+.doc .dSub{color:var(--muted);margin-top:-6px}
+.doc a.btn{text-decoration:none;color:#fff}
+.doc .dChk{list-style:none;padding-left:0}.doc .dChk li{padding:6px 0;border-bottom:1px solid var(--line)}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1355,7 +1360,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 19 dic · formati per brand</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 19 dic · materiale e giorno di riprese</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1492,6 +1497,8 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
           <span class="status" id="stStat" aria-live="polite"></span></div>
         </div>
           <div id="shotBox" class="cPanel shotPanel" hidden>
+            <div class="shotSec giroSec"><span class="lbl">🎬 Giorno di riprese</span><p class="help" style="margin:0">Tutte le riprese dei reel della settimana in una lista sola, divise per posto: vai una volta e giri tutto. Con cosa portare e cosa chiedere al cliente prima.</p>
+              <div class="chips" id="giroWk"></div><button class="btn" id="giroGo" type="button">🎬 Prepara il giorno di riprese</button><p class="status" id="giroSt" aria-live="polite"></p></div>
             <div class="shotSec"><span class="lbl">🎥 Riprese da fare</span><p class="help" style="margin:0">Tutte le riprese ancora da girare per i reel di questo cliente. Spuntale mentre giri.</p><div id="shotAll"></div></div>
             <div class="shotSec"><span class="lbl">📦 Da avere sempre</span><p class="help" style="margin:0">Riprese di scorta da fare una volta e tenere da parte: servono in qualunque video.</p><div id="brollList"></div><button class="btn ghost sm" id="brollGen" type="button">✨ Preparala per questo cliente</button></div>
           </div>
@@ -1570,6 +1577,11 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
             <div class="row tight" style="gap:8px"><button class="btn ghost sm" id="mPercheAi" type="button">✨ Scrivila tu</button><span class="status" id="mPercheSt" style="margin:0"></span></div></div>
           <div class="card mtd"><span class="lbl">🚫 Mai</span><p class="help">Cosa il cliente non vuole mai dire, mostrare o sembrare. Una cosa per riga: il voto la controlla prima di dire che un contenuto è pronto.</p>
             <textarea id="mMai" rows="3" placeholder="Es. Mai parlare di sconti&#10;Mai foto con i loghi dei fornitori&#10;Mai sembrare una catena"></textarea></div>
+          <div class="card mtd"><span class="lbl">📦 Materiale e posti</span><p class="help">Cosa avete già e cosa si può girare davvero. Dictax propone solo contenuti che riesci a fare con questo, e quando manca qualcosa te lo mette nella lista da chiedere al cliente.</p>
+            <label class="lbl" for="mPosti">Dove si gira e chi c'è</label>
+            <textarea id="mPosti" rows="3" placeholder="Es. Negozio (banco, vetrina, laboratorio sul retro)&#10;Saro c'è sempre, Veronica solo il sabato&#10;Il titolare non vuole parlare in camera&#10;Niente clienti in faccia senza permesso"></textarea>
+            <label class="lbl" for="mMat">Materiale che avete già</label>
+            <textarea id="mMat" rows="3" placeholder="Es. 40 foto dei prodotti nuovi (novembre)&#10;Video del laboratorio di ottobre&#10;3 recensioni scritte di clienti"></textarea></div>
           <div class="card mtd"><span class="lbl">✍️ Come scrivi tu</span><p class="help">Ogni volta che correggi un testo con «Modifica», Dictax guarda cosa hai cambiato e si segna qui come preferisci scrivere per questo brand. Le prossime volte scrive già così. Puoi cambiare o cancellare le righe, e aggiungerne di tue: una regola per riga.</p>
             <textarea id="mStile" rows="4" placeholder="Si riempie da sola con le tue correzioni. Es. Frasi corte, niente punti esclamativi&#10;Mai «scopri», «incredibile», «magia»"></textarea><p class="help" id="mStileN"></p></div>
           <div class="card mtd"><span class="lbl">🪝 Banca dei ganci</span><p class="help">Le prime frasi che hanno funzionato. Si riempie da sola quando segni 🔥 o 🤝 su un contenuto; Dictax le riusa cambiando il contesto.</p>
@@ -2641,7 +2653,7 @@ function novTxt(k,n){try{const P=cliProfiles(),p=P[k]||{},cl=packCli(k),u=p.angU
 - Prima di rispondere chiediti: "il pubblico di questo cliente l'ha già sentita da lui?" Se sì, cambiala.${temi.length?"\n- TEMI GIÀ USATI MOLTE VOLTE (non ripartire da questi): "+temi.join("; ")+".":""}${worn.length?"\n- PAROLE E CONCETTI CONSUMATI (puoi citarli, ma non come argomento centrale): "+worn.join(", ")+".":""}${txt.length?"\n- Non rifare nessuna di queste idee, nemmeno con parole diverse o lo stesso concetto: "+txt.slice(-40).map(t=>t.trim()).join("; ")+".":""}
 - BUON SENSO DELL'IDEA (vale più di tutto il resto): ogni idea deve essere qualcosa che una persona vera del pubblico vorrebbe sapere, guardare o salvare, e che il titolare direbbe davvero ai suoi clienti in negozio. Niente collegamenti forzati (una festa, un gioco, un piatto tipico agganciati a un dettaglio tecnico), niente misure, numeri o termini tecnici come argomento se il pubblico non parla così, niente situazioni inventate per far quadrare il tema. Prova: "se lo racconto a un cliente al banco, annuisce o mi guarda strano?" Se ti guarderebbe strano, scartala e trovane un'altra.
 - Le dritte e i risultati dicono COME farla (formato, stile, tipo di video), non limitano gli argomenti.
-${IDEA_LS}${fmtTxt(k)}
+${IDEA_LS}${fmtTxt(k)}${matTxt(k)}
 - Aggiungi nel JSON di ogni idea "tipo":"${pick.map(a=>a[0]).join("|")}" con la chiave dell'angolo usato.`}catch(e){console.warn(e);return""}}
 const PROD_STORIES=`
 SCHEMI DI RACCONTO (5 storie che creano fiducia e vendono: usali soprattutto nei CAROSELLI, anche nei Reel e nei post). Nati per i gioielli ma vanno ADATTATI al settore di questo cliente, come fai con gli altri schemi: cambia il "pezzo" con il suo prodotto, piatto, servizio, trattamento o lavoro. La slide 1 / il gancio è la frase che si interrompe con "…", dentro c'è la storia vera, il messaggio si capisce senza dirlo, l'ultima slide è l'invito:
@@ -3099,6 +3111,8 @@ function fmtFrom(k,l){const a=fmtOk(k),g=l.find(f=>a.includes(f))||"reel";return
 function obFmtK(k,ob){return fmtFrom(k,OB_PREF[faseLbl(ob)]||OB_PREF[ob]||FMT_FB.reel)}
 function fixFmt(k,f){if(!FMT_FB[f])return f;if(f==="carosello"?fmtOkCar(k):fmtOk(k).includes(f))return f;return fmtFrom(k,FMT_FB[f])}
 function carNk(k,c){const a=fmtOk(k),mi=a.includes("mini"),ca=a.includes("carosello");if(mi&&!ca)return Math.max(2,Math.min(c||3,3));if(ca&&!mi&&c)return Math.max(c,4);return c}
+function matTxt(k){const p=cliProfiles()[k]||{};if(!p.posti&&!p.mat)return"";const one=s=>String(s||"").replace(/\s*\n+\s*/g,"; ").trim();
+  return "\n- FATTIBILITÀ (regola fissa): ogni idea deve potersi girare con questi posti e persone: "+(one(p.posti)||"non indicati")+(p.mat?". Materiale già pronto da usare quando serve: "+one(p.mat):"")+". Niente idee che richiedono posti, persone o cose che non ci sono."}
 function fmtTxt(k){const a=(cliProfiles()[k]||{}).fmtOk||[];if(!a.length||a.length===FMT_OK.length)return"";const L=FMT_OK.filter(x=>a.includes(x[0])).map(x=>x[1]).join(", ");
   return "\n- FORMATI CHE QUESTO BRAND FA (regola fissa): "+L+". Proponi SOLO questi formati, mai altri."+(a.includes("mini")&&!a.includes("carosello")?" I caroselli sono sempre mini: 2 o 3 slide.":"")+(a.includes("carosello")&&!a.includes("mini")?" I caroselli hanno almeno 4 slide.":"")}
 const fmtNice=f=>f==="instagram"?"Post":fmtLabel(f);
@@ -3710,7 +3724,46 @@ function shotsCard(n){const d=document.createElement("article");d.className="car
   [["end","In fondo"],["0","All'inizio"],...S.map((x,i)=>[String(i+1),"Dopo la "+(i+1)+": "+String(x.t).slice(0,28)+(String(x.t).length>28?"…":"")])].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;po.append(o)});
   const add=()=>{let t=inp.value.trim();if(!t)return;const tp=ty.value;raw.set("shType",tp);if(tp&&!/^[^:]{2,32}:/.test(t))t=tp+": "+t;const it={t,done:false,mine:true},at=po.value==="end"?S.length:+po.value;S.splice(at,0,it);n.shots=S;saveNote(n);openNote(n,true)};d.querySelector(".shotAdd button").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter")add()};
   const rb=d.querySelector(".redo");rb.onclick=()=>makeShots(n,rb);return d}
-function renderShotPanel(){const nm=cliCur;if(!nm)return;const cl=nm==="__me"?"":nm,A=$("shotAll");A.innerHTML="";
+
+/* 🎬 Giorno di riprese (19 dic) */
+let giroW=0;
+function giroWeek(w){const m=monOf(today()),d=new Date(m+"T12:00");d.setDate(d.getDate()+7*w);const mon=isoD(d);d.setDate(d.getDate()+6);return{mon,sun:isoD(d)}}
+function renderGiro(){const W=$("giroWk");if(!W)return;W.innerHTML="";[["Questa settimana",0],["La prossima",1]].forEach(([t,v])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",giroW===v);b.onclick=()=>{giroW=v;renderGiro()};W.append(b)});
+  const nm=cliCur;if(!nm)return;const g=giroList(nm,giroW);$("giroGo").disabled=!g.reels.length;$("giroSt").textContent=g.reels.length?g.reels.length+(g.reels.length===1?" reel":" reel")+" in questa settimana"+(g.todo.length?" · "+g.todo.length+" ancora da scrivere":""):"Nessun reel in questa settimana.";}
+function giroList(nm,w){const cl=nm==="__me"?"":nm,{mon,sun}=giroWeek(w);
+  const isR=n=>!!reelOf(n)||n.idea?.formato==="reel"||n.slot?.f==="reel";
+  const all=contents().filter(n=>(n.client||"")===cl&&!isPub(n)&&!n.stw&&!n.memo&&n.pub&&n.pub>=mon&&n.pub<=sun&&isR(n)).sort((a,b)=>a.pub.localeCompare(b.pub));
+  return{mon,sun,reels:all,todo:all.filter(n=>!reelOf(n)),ready:all.filter(n=>reelOf(n))}}
+$("giroGo").onclick=async()=>{const nm=cliCur;if(!nm)return;const b=$("giroGo"),st=$("giroSt"),g=giroList(nm,giroW),p=cliProfiles()[nm]||{};
+  b.disabled=true;st.textContent="Metto insieme le riprese…";
+  const rows=g.ready.map((n,i)=>({i:i+1,t:n.title||"Reel",d:n.pub,shots:(n.shots&&n.shots.length?n.shots.filter(x=>!x.done).map(x=>x.t):[]),serie:n.rub||"",script:(n.shots&&n.shots.length)?"":String(reelOf(n)).slice(0,1200)}));
+  const ser=(p.rubriche||[]).filter(r=>r.on!==false&&r.set).map(r=>r.nome+": "+r.set).join("; ");
+  const broll=(p.broll||[]).filter(x=>!x.done).map(x=>x.t);
+  let r=null;
+  if(rows.length){try{r=await sampleFn.json(`Sei l'assistente di produzione di un social media manager. Prepara il GIORNO DI RIPRESE per ${nm==="__me"?"il brand personale dell'autore":nm}: tutte le riprese dei reel della settimana raggruppate per POSTO, così si gira tutto in una volta senza spostarsi avanti e indietro.
+REEL DELLA SETTIMANA (numero, titolo, giorno di uscita, riprese da fare; se non ci sono riprese c'è lo script: ricavale tu, brevi, con il tipo di inquadratura davanti come "Dettaglio:", "In camera:", "Campo largo:"):
+${rows.map(x=>`${x.i}. ${x.t} (esce ${x.d})${x.serie?" · serie «"+x.serie+"»":""}\n${x.shots.length?x.shots.map(s=>"  - "+s).join("\n"):"  SCRIPT: "+x.script}`).join("\n")}
+${p.posti?"POSTI E PERSONE DEL BRAND: "+p.posti:""}
+${p.mat?"MATERIALE GIÀ PRONTO (se una ripresa si può sostituire con questo, dillo): "+p.mat:""}
+${ser?"SET FISSI DELLE SERIE: "+ser:""}
+${broll.length?"RIPRESE DI SCORTA ANCORA DA FARE (mettile nel posto giusto, segnate come scorta): "+broll.join("; "):""}
+REGOLE: non inventare posti o persone che non ci sono; ogni ripresa compare una volta sola; dentro ogni posto metti prima le riprese con la stessa luce/set e le persone che servono; se una ripresa vale per più reel uniscila; "porta" = cose pratiche da portare (cavalletto, luce, oggetti di scena, cambi d'abito) solo se servono davvero; "chiedi" = cose da chiedere al cliente PRIMA del giorno (persone presenti, prodotti pronti, permessi, materiale mancante), frasi brevi e gentili da mandare su WhatsApp; "durata" una stima realistica.
+Rispondi solo con JSON: {"posti":[{"posto":"...","chi":"chi serve","riprese":[{"t":"Dettaglio: ...","reel":[1,2],"scorta":false,"gia":"materiale già pronto che la sostituisce, se c'è"}]}],"porta":["..."],"chiedi":["..."],"durata":"circa 1 ora e mezza","ordine":"una frase su da dove partire"}`)}catch(e){console.warn(e)}}
+  b.disabled=false;
+  if(!r||!Array.isArray(r.posti)){r={posti:[{posto:"Riprese della settimana",riprese:g.ready.flatMap((n,i)=>(n.shots||[]).filter(x=>!x.done).map(x=>({t:x.t,reel:[i+1]})))}],porta:[],chiedi:[]};if(rows.length)st.textContent="Non sono riuscito a dividerle per posto: ti mostro la lista per reel."}else st.textContent="";
+  const nmT=nm==="__me"?"Il mio brand":nm,dd=s=>new Date(s+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"});
+  const ref=a=>(Array.isArray(a)?a:[a]).filter(x=>rows[x-1]).map(x=>esc(rows[x-1].t)).join(", ");
+  let h=`<h1>🎬 Giorno di riprese · ${esc(nmT)}</h1><p class="dSub">Reel della settimana dal ${dd(g.mon)} al ${dd(g.sun)}${r.durata?" · "+esc(r.durata):""}</p>`;
+  if(r.ordine)h+=`<p><b>Da dove partire:</b> ${esc(r.ordine)}</p>`;
+  h+=`<h2>I reel</h2><ol>${g.ready.map(n=>`<li>${esc(n.title||"Reel")} · esce ${dd(n.pub)}</li>`).join("")}</ol>`;
+  if(g.todo.length)h+=`<p><b>⚠️ Ancora da scrivere</b> (scrivili prima, così entrano nella lista): ${g.todo.map(n=>esc(n.title||"Reel")).join(", ")}</p>`;
+  r.posti.forEach(P=>{h+=`<h2>📍 ${esc(P.posto||"")}</h2>${P.chi?`<p class="dSub">Serve: ${esc(P.chi)}</p>`:""}<ul class="dChk">${(P.riprese||[]).map(x=>`<li>☐ ${esc(x.t)}${x.reel&&ref(x.reel)?` <small>· ${ref(x.reel)}</small>`:""}${x.scorta?" <small>· di scorta</small>":""}${x.gia?` <small>· oppure usa: ${esc(x.gia)}</small>`:""}</li>`).join("")}</ul>`});
+  if((r.porta||[]).length)h+=`<h2>🎒 Da portare</h2><ul class="dChk">${r.porta.map(x=>`<li>☐ ${esc(x)}</li>`).join("")}</ul>`;
+  if((r.chiedi||[]).length){const wt="Ciao! Per le riprese di questa settimana mi servirebbe:\n"+r.chiedi.map(x=>"• "+x).join("\n")+"\nGrazie!";
+    h+=`<h2>💬 Da chiedere al cliente prima</h2><ul>${r.chiedi.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><a class="btn" href="https://wa.me/?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">💬 Mandalo su WhatsApp</a></p>`}
+  h+=`<p class="dSub">Le spunte le trovi in Brand › Crea › Da girare: segnale lì mentre giri.</p>`;
+  openDoc("Giorno di riprese · "+nmT,h)};
+function renderShotPanel(){const nm=cliCur;if(!nm)return;try{renderGiro()}catch(e){console.warn(e)}const cl=nm==="__me"?"":nm,A=$("shotAll");A.innerHTML="";
   const list=contents().filter(n=>(n.client||"")===cl&&(n.shots||[]).some(x=>!x.done)&&!isPub(n)).sort((a,b)=>(a.pub||"9").localeCompare(b.pub||"9"));
   const tot=list.reduce((s,n)=>s+n.shots.filter(x=>!x.done).length,0);$("cShotCount").textContent=tot?tot+(tot===1?" ripresa":" riprese")+" da fare":"riprese dei reel";
   if(!list.length)A.innerHTML='<p class="status" style="margin:0">Nessuna ripresa in sospeso. Le liste nascono quando crei un reel.</p>';
@@ -3872,9 +3925,9 @@ $("backIdea").onclick=()=>{const n=cur;if(!n)return;const written=!unwritten(n)&
   const who=backToIdea(n);renderList();show("home");setTimeout(()=>alert(who?"✓ È tornato tra le idee di "+who+" (pagina del cliente → 💡 Idee).":"✓ Tolto dal calendario: ora è un'idea senza giorno."),50)};
 /* 🧭 Metodo del cliente: perché, lista mai, banca ganci, punto di partenza, resoconto settimanale */
 function cliUpd(fn){const k=cliCur;if(!k)return;const P=cliProfiles(),p=P[k]||(P[k]={});fn(p);p.up=Date.now();store.set("clients",P)}
-let mtdT=0;const mtdSave=()=>{clearTimeout(mtdT);mtdT=setTimeout(()=>cliUpd(p=>{p.perche=$("mPerche").value.trim();p.mai=$("mMai").value.trim();p.stile=$("mStile").value.trim();p.prima={...(p.prima||{}),d:$("mPd").value,fol:$("mPf").value,vis:$("mPv").value,ric:$("mPr").value,nota:$("mPn").value.trim()}}),500)};
-["mPerche","mMai","mStile","mPd","mPf","mPv","mPr","mPn"].forEach(id=>$(id).addEventListener("input",mtdSave));
-function renderMetodo(p){try{mtdFold()}catch(e){}p=p||{};$("mPerche").value=p.perche||"";$("mMai").value=p.mai??(p.avoid?String(p.avoid).split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).join("\n"):"");$("mPercheSt").textContent="";$("mStile").value=p.stile||"";{const e=(p.edits||[]).length;$("mStileN").textContent=e?(e===1?"Imparato dalla tua prima correzione.":"Imparato dalle tue ultime "+e+" correzioni."):""}
+let mtdT=0;const mtdSave=()=>{clearTimeout(mtdT);mtdT=setTimeout(()=>cliUpd(p=>{p.perche=$("mPerche").value.trim();p.mai=$("mMai").value.trim();p.stile=$("mStile").value.trim();p.posti=$("mPosti").value.trim();p.mat=$("mMat").value.trim();p.prima={...(p.prima||{}),d:$("mPd").value,fol:$("mPf").value,vis:$("mPv").value,ric:$("mPr").value,nota:$("mPn").value.trim()}}),500)};
+["mPerche","mMai","mStile","mPosti","mMat","mPd","mPf","mPv","mPr","mPn"].forEach(id=>$(id).addEventListener("input",mtdSave));
+function renderMetodo(p){try{mtdFold()}catch(e){}p=p||{};$("mPerche").value=p.perche||"";$("mMai").value=p.mai??(p.avoid?String(p.avoid).split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).join("\n"):"");$("mPercheSt").textContent="";$("mPosti").value=p.posti||"";$("mMat").value=p.mat||"";$("mStile").value=p.stile||"";{const e=(p.edits||[]).length;$("mStileN").textContent=e?(e===1?"Imparato dalla tua prima correzione.":"Imparato dalle tue ultime "+e+" correzioni."):""}
   const pr=p.prima||{};$("mPd").value=pr.d||"";$("mPf").value=pr.fol||"";$("mPv").value=pr.vis||"";$("mPr").value=pr.ric||"";$("mPn").value=pr.nota||"";
   const I=$("mPimgs");I.innerHTML="";(pr.img||[]).forEach((u,i)=>{const f=document.createElement("figure");f.innerHTML='<img alt="Screenshot"><button type="button" aria-label="Togli">✕</button>';f.querySelector("img").src=u;f.querySelector("button").onclick=()=>{cliUpd(q=>{q.prima.img.splice(i,1)});renderMetodo(cliProfiles()[cliCur])};I.append(f)});
   const G=$("mGanci");G.innerHTML="";const gs=p.ganci||[];if(!gs.length)G.innerHTML='<p class="help" style="margin:0">Ancora vuota: segna 🔥 o 🤝 sui contenuti andati bene.</p>';
@@ -4727,6 +4780,7 @@ function v3Cli(cl){const k=cl||(isSolo()?"__me":"");const p=k&&cliProfiles()[k];
   if(p.focus)L.push("Su cosa puntare adesso: "+one(p.focus));
   {const mai=[...String(p.mai??"").split(/\n+/),p.avoid||""].map(s=>s.trim()).filter(Boolean);if(mai.length)L.push('LISTA "MAI": '+mai.join("; "))}
   if(p.req)L.push("Richieste del cliente: "+one(p.req));
+  if(p.posti||p.mat)L.push("MATERIALE E POSTI (scrivi solo cose che si possono girare o mostrare con questo; se serve altro, scrivilo tra [parentesi] come cosa da chiedere al cliente): "+[p.posti&&"posti e persone: "+one(p.posti).slice(0,600),p.mat&&"materiale già pronto: "+one(p.mat).slice(0,500)].filter(Boolean).join(" · "))
   if(p.dritte)L.push("DRITTE DELL'AUTORE (come scrivere per questo cliente, non di cosa parlare): "+one(p.dritte).slice(0,1200));
   if(p.stile)L.push("COME SCRIVE L'AUTORE PER QUESTO BRAND (imparato dalle sue correzioni: rispettalo sempre, vale più di ogni altra regola di stile): "+one(p.stile).slice(0,1200));
   {const E=(p.edits||[])[0];if(E)L.push("ULTIMA CORREZIONE DELL'AUTORE (impara il modo, non l'argomento). PRIMA: «"+one(E.a).slice(0,450)+"» DOPO: «"+one(E.b).slice(0,450)+"»")}
