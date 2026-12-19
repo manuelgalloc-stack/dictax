@@ -1058,6 +1058,11 @@ h1{letter-spacing:-.02em}h2,h3{letter-spacing:-.01em}
 .doc a.btn{text-decoration:none;color:#fff}
 .doc .dChk{list-style:none;padding-left:0}.doc .dChk li{padding:6px 0;border-bottom:1px solid var(--line)}
 .tswFor{margin:4px 0 8px;font-size:15px;color:var(--muted)}.tswFor b{color:var(--fg)}
+.igSec{margin-top:12px}.igSec>b,.igSec>summary{display:block;font-size:15px;margin-bottom:6px;cursor:pointer}
+.igRow{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;display:grid;gap:3px;background:#fff}
+.igRow.up{border-left-color:var(--accent)}.igRow.down{border-left-color:#d9a21e}
+.igT{font-weight:700;font-size:14.5px}.igM{font-size:13px;color:var(--muted)}.igN{font-size:13.5px}.igA{font-size:13px;color:var(--accent-strong)}
+.igNote{margin:8px 0 0;font-size:14px;background:var(--accent-soft);border-radius:10px;padding:8px 12px}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1361,7 +1366,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 19 dic · tema della settimana del brand giusto</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 19 dic · risultati veri da Instagram</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1573,6 +1578,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
           </div>
         </div>
         <div id="cPaneMetodo" class="cPane mtdPane" hidden>
+          <div class="card mtd igCard"><span class="lbl">📊 Com'è andata davvero su Instagram</span><div id="mIg"></div></div>
           <div class="card mtd"><span class="lbl">🎯 Perché sceglierlo</span><p class="help">Una riga sola: a chi parla e perché dovrebbero scegliere proprio lui. Dictax la rilegge prima di ogni contenuto e te la mostra in ogni contenuto.</p>
             <textarea id="mPerche" rows="2" placeholder="Es. Parla alle coppie che si sposano in Puglia e vogliono una torta che racconti la loro storia, non una torta da catalogo."></textarea>
             <div class="row tight" style="gap:8px"><button class="btn ghost sm" id="mPercheAi" type="button">✨ Scrivila tu</button><span class="status" id="mPercheSt" style="margin:0"></span></div></div>
@@ -3814,6 +3820,27 @@ function perfStats(same){const agg=f=>{const m={};same.forEach(n=>{const k=f(n);
   if(S.length){t+="\n- Per scopo: "+fmt(S)+".";const best=S.find(([,v])=>v.b>v.c);if(best)t+=` Dai più spazio a "${best[0]}".`}
   if(Z.length){const good=Z.filter(([,v])=>v.b>v.c).map(([k])=>k),bad=Z.filter(([,v])=>v.c>v.b).map(([k])=>k);if(good.length)t+="\n- Temi andati bene (riprendi lo spirito, senza ripeterli uguali): "+good.join("; ")+".";if(bad.length)t+="\n- Temi andati male (evita): "+bad.join("; ")+"."}
   return t}
+/* 📊 Risultati veri da Instagram (Metricool, 19 dic): p.ig={at,items:[{d,t,u,f,v,r,s,sh,c,l,vr,wt}]} nel profilo del brand */
+const igOf=k=>{const p=cliProfiles()[k]||{};return p.ig&&Array.isArray(p.ig.items)&&p.ig.items.length?p.ig:null};
+const IGF={reel:"Reel",carosello:"Carosello",post:"Post"};
+const nIt=x=>Math.round(+x||0).toLocaleString("it-IT");
+function igMarks(items){const by={};items.forEach(x=>(by[x.f]=by[x.f]||[]).push(+x.v||0));const med={};Object.entries(by).forEach(([f,a])=>{a=[...a].sort((x,y)=>x-y);med[f]=a.length>=3?a[Math.floor(a.length/2)]:0});return x=>{const m=med[x.f];if(!m)return"";const v=+x.v||0;return v>=m*1.3?"up":v<=m*0.7?"down":""}}
+const igLine=x=>String(x.t||"").split(/\n/).map(s=>s.trim()).find(Boolean)||"(senza testo)";
+const igP=(v,a,b)=>nIt(v)+" "+(Math.round(+v)===1?a:b);
+const igNums=x=>[x.v!=null&&igP(x.v,"visualizzazione","visualizzazioni"),x.r!=null&&igP(x.r,"persona raggiunta","persone raggiunte"),+x.s&&igP(x.s,"salvataggio","salvataggi"),+x.sh&&igP(x.sh,"condivisione","condivisioni"),+x.c&&igP(x.c,"commento","commenti"),+x.vr?Math.round(+x.vr)+"% guarda oltre i 3 secondi":""].filter(Boolean).join(" · ");
+function renderIg(k){const B=$("mIg");if(!B)return;B.innerHTML="";const ig=k&&igOf(k);
+  if(!ig){B.innerHTML='<p class="help">Qui arrivano i numeri veri dei contenuti pubblicati su Instagram (da Metricool): visualizzazioni, salvataggi, condivisioni, commenti. Dictax li usa per capire cosa funziona con questo pubblico.</p><p class="help"><b>Ancora nessun dato per questo brand.</b></p>';return}
+  const it=[...ig.items].sort((a,b)=>String(b.d).localeCompare(String(a.d))),mk=igMarks(it);
+  const h=document.createElement("p");h.className="help";h.textContent=it.length+" contenuti dal "+shortDate(it[it.length-1].d)+" · numeri aggiornati il "+new Date(ig.at).toLocaleDateString("it-IT",{day:"numeric",month:"long"})+". Dictax li usa per scrivere i prossimi contenuti: punta su quello che è andato meglio.";B.append(h);
+  const top=[...it].sort((a,b)=>(+b.v||0)-(+a.v||0)).slice(0,3);
+  const sec=(t,list,fold)=>{if(!list.length)return;const s=document.createElement(fold?"details":"div");s.className="igSec";const hh=document.createElement(fold?"summary":"b");hh.textContent=t;s.append(hh);
+    list.forEach(x=>{const m=mk(x),r=document.createElement("div");r.className="igRow"+(m?" "+m:"");r.innerHTML='<span class="igT"></span><span class="igM"></span><span class="igN"></span>';r.querySelector(".igT").textContent=igLine(x).slice(0,140);r.querySelector(".igM").textContent=shortDate(x.d)+" · "+(IGF[x.f]||"Contenuto")+(m==="up"?" · 🔥 sopra la media":m==="down"?" · sotto la media":"");r.querySelector(".igN").textContent=igNums(x);
+      if(x.u){const a=document.createElement("a");a.href=x.u;a.target="_blank";a.rel="noopener";a.textContent="Apri su Instagram";a.className="igA";r.append(a)}s.append(r)});B.append(s)};
+  sec("🔥 Andati meglio",top);sec("Tutti gli altri ("+(it.length-top.length)+"), dal più recente",it.filter(x=>!top.includes(x)),true)}
+function igCtx(cl){const k=cl||(isSolo()?"__me":"");const ig=igOf(k);if(!ig||ig.items.length<3)return"";const s=[...ig.items].sort((a,b)=>(+b.v||0)-(+a.v||0));
+  const f=x=>`«${igLine(x).replace(/^[«"“]+|[»"”]+$/g,"").slice(0,110)}» (${IGF[x.f]||"contenuto"}, ${shortDate(x.d)}: ${igNums(x)})`;
+  return `\nRISULTATI VERI SU INSTAGRAM di questo brand (numeri da Metricool). ANDATI MEGLIO: ${s.slice(0,3).map(f).join(" · ")}. ANDATI PEGGIO: ${s.slice(-2).map(f).join(" · ")}. Capisci cosa hanno in comune quelli andati meglio (tipo di gancio, argomento, formato, tono, chi parla) e vai in quella direzione; evita i punti deboli di quelli andati peggio. Mai copiare frasi o idee.`}
+function igForNote(n){if(!n||!n.pub)return null;const ig=igOf(n.client||(isSolo()?"__me":""));if(!ig)return null;const f=reelOf(n)!=null?"reel":/^(carosello|caso)/.test(baseK(String(mainKey(n)||"")))?"carosello":"";return ig.items.find(x=>x.d===n.pub&&(!f||x.f===f))||null}
 function perfCtx(cl){const same=allNotes().filter(n=>!n.ex&&typeOf(n)==="contenuto"&&n.res&&(n.client||"")===(cl||""));
   const lead=same.filter(n=>n.res==="lead").sort((a,b)=>(b.resAt||0)-(a.resAt||0)).slice(0,3);
   const top=same.filter(n=>n.res==="top").sort((a,b)=>(b.resAt||0)-(a.resAt||0)).slice(0,3),meh=same.filter(n=>n.res==="meh").slice(-4);let t="";
@@ -3821,8 +3848,8 @@ function perfCtx(cl){const same=allNotes().filter(n=>!n.ex&&typeOf(n)==="contenu
   if(top.length)t+="\nCONTENUTI CHE HANNO FUNZIONATO BENE con questo pubblico: prendi spunto da gancio, tema, tono e struttura, senza copiarli.\n"+top.map(n=>`- ${n.title}: ${cleanPub(n.out[mainKey(n)]).slice(0,400).replace(/\n+/g," ")}`).join("\n");
   if(meh.length)t+="\nCONTENUTI ANDATI POCO BENE (evita angoli e ganci simili): "+meh.map(n=>n.title).join("; ")+".";
   const ps=perfStats(same);if(ps)t+=ps;
-  return t}
-function renderCTools(){const n=cur,isF=isPub(n);$("dRes").hidden=!isF;document.querySelectorAll(".resBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===n.res));
+  return t+igCtx(cl)}
+function renderCTools(){const n=cur,isF=isPub(n);$("dRes").hidden=!isF;{let E=$("dIg");if(!E){E=document.createElement("p");E.id="dIg";E.className="igNote";$("dRes").after(E)}const x=isF&&igForNote(n);E.hidden=!x;if(x)E.textContent="📊 Su Instagram: "+igNums(x)+"."}document.querySelectorAll(".resBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===n.res));
   $("gobboBtn").hidden=!reelOf(n);$("checkBtn").hidden=!mainKey(n);renderCheck(n)}
 document.querySelectorAll(".resBtns button").forEach(b=>b.onclick=()=>{cur.res=cur.res===b.dataset.r?undefined:b.dataset.r;if(!cur.res)delete cur.res;cur.resAt=Date.now();saveNote(cur);try{bankHook(cur)}catch{}renderCTools();$("dStatus").textContent=cur.res==="lead"?"Ottimo: è il risultato che conta. Dictax punterà su contenuti come questo"+(cur.client?" per "+cur.client:"")+".":cur.res?"Grazie: Dictax ne terrà conto nei prossimi contenuti"+(cur.client?" per "+cur.client:"")+".":""});
 let ctab="testo",ctabId=null;
@@ -3930,7 +3957,7 @@ $("backIdea").onclick=()=>{const n=cur;if(!n)return;const written=!unwritten(n)&
 function cliUpd(fn){const k=cliCur;if(!k)return;const P=cliProfiles(),p=P[k]||(P[k]={});fn(p);p.up=Date.now();store.set("clients",P)}
 let mtdT=0;const mtdSave=()=>{clearTimeout(mtdT);mtdT=setTimeout(()=>cliUpd(p=>{p.perche=$("mPerche").value.trim();p.mai=$("mMai").value.trim();p.stile=$("mStile").value.trim();p.posti=$("mPosti").value.trim();p.mat=$("mMat").value.trim();p.prima={...(p.prima||{}),d:$("mPd").value,fol:$("mPf").value,vis:$("mPv").value,ric:$("mPr").value,nota:$("mPn").value.trim()}}),500)};
 ["mPerche","mMai","mStile","mPosti","mMat","mPd","mPf","mPv","mPr","mPn"].forEach(id=>$(id).addEventListener("input",mtdSave));
-function renderMetodo(p){try{mtdFold()}catch(e){}p=p||{};$("mPerche").value=p.perche||"";$("mMai").value=p.mai??(p.avoid?String(p.avoid).split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).join("\n"):"");$("mPercheSt").textContent="";$("mPosti").value=p.posti||"";$("mMat").value=p.mat||"";$("mStile").value=p.stile||"";{const e=(p.edits||[]).length;$("mStileN").textContent=e?(e===1?"Imparato dalla tua prima correzione.":"Imparato dalle tue ultime "+e+" correzioni."):""}
+function renderMetodo(p){try{mtdFold()}catch(e){}try{renderIg(cliCur)}catch(e){}p=p||{};$("mPerche").value=p.perche||"";$("mMai").value=p.mai??(p.avoid?String(p.avoid).split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).join("\n"):"");$("mPercheSt").textContent="";$("mPosti").value=p.posti||"";$("mMat").value=p.mat||"";$("mStile").value=p.stile||"";{const e=(p.edits||[]).length;$("mStileN").textContent=e?(e===1?"Imparato dalla tua prima correzione.":"Imparato dalle tue ultime "+e+" correzioni."):""}
   const pr=p.prima||{};$("mPd").value=pr.d||"";$("mPf").value=pr.fol||"";$("mPv").value=pr.vis||"";$("mPr").value=pr.ric||"";$("mPn").value=pr.nota||"";
   const I=$("mPimgs");I.innerHTML="";(pr.img||[]).forEach((u,i)=>{const f=document.createElement("figure");f.innerHTML='<img alt="Screenshot"><button type="button" aria-label="Togli">✕</button>';f.querySelector("img").src=u;f.querySelector("button").onclick=()=>{cliUpd(q=>{q.prima.img.splice(i,1)});renderMetodo(cliProfiles()[cliCur])};I.append(f)});
   const G=$("mGanci");G.innerHTML="";const gs=p.ganci||[];if(!gs.length)G.innerHTML='<p class="help" style="margin:0">Ancora vuota: segna 🔥 o 🤝 sui contenuti andati bene.</p>';
@@ -4336,7 +4363,7 @@ function renderAppr(n){const B=$("apprBox");if(!B)return;if(!canAppr(n)||isPub(n
 function revQueue(cl){return contents().filter(n=>n.client===cl&&canAppr(n)&&!unwritten(n)&&!isPub(n)&&(!n.rev||n.rev.status==="changes"))}
 
 /* Metodo: ogni riquadro si apre toccando il titolo (resta aperto il primo), così la scheda non è un muro di campi */
-let mtdOpen=new Set([0]);
+let mtdOpen=new Set([0,1]);
 function mtdFold(){$("cPaneMetodo").querySelectorAll(".card.mtd").forEach((c,i)=>{const h=c.querySelector(":scope>.lbl");if(!h)return;c.classList.add("mtdF");c.classList.toggle("open",mtdOpen.has(i));if(h._f)return;h._f=1;h.setAttribute("role","button");h.tabIndex=0;
   const t=()=>{const o=!c.classList.contains("open");c.classList.toggle("open",o);o?mtdOpen.add(i):mtdOpen.delete(i)};h.onclick=t;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}})}
 
