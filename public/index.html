@@ -1360,7 +1360,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 19 dic · materiale e giorno di riprese</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 19 dic · istruzioni più corte</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -2084,7 +2084,7 @@ async function loadVirali(){try{const r=await fetch(SB_URL+"/rest/v1/virali?sele
 if(Date.now()-raw.get("viraliAt",0)>36e5)loadVirali();
 function viraliCtx(){const v=(virali||[]).filter(x=>x&&x.meccanismo).slice(0,15);if(!v.length)return"";return "\nMECCANISMI DI CONTENUTI VIRALI (studiati da ManuLab su contenuti veri andati forte: prendi solo il meccanismo, cioè tipo di gancio, struttura, ritmo ed emozione, e adattalo al cliente; non copiare mai testi, idee o battute; usa quelli per tutti o per il settore di questo cliente, ignora gli altri):\n"+v.map(x=>`- [clienti: ${x.settore||"Tutti"}${x.formato?" · formato: "+x.formato:""}] ${String(x.meccanismo).replace(/\s+/g," ").slice(0,500)}`).join("\n")}
 function dritteCtx(){return dritteCtx0()+viraliCtx()}
-function dritteCtx0(){const d=(dritte||[]).filter(x=>x&&x.testo);if(!d.length)return"";return "\nDRITTE DEL MOMENTO (indicazioni aggiornate di ManuLab su cosa funziona adesso sui social: hanno la priorità sulle altre indicazioni di stile; usa solo quelle che riguardano tutti o il settore di questo cliente/brand, ignora le altre):\n"+d.map(x=>`- [clienti: ${x.settore||"Tutti"} · formato: ${x.formato||"Tutti"} · contenuti: ${x.obiettivo&&x.obiettivo!=="Tutti"?"solo quelli per "+x.obiettivo.toLowerCase():"tutti"}] ${x.testo}`).join("\n")+"\nLe indicazioni con un formato (es. Caption, Reel, Carosello) valgono solo quando scrivi quel formato. Quelle con un obiettivo (es. Vendere) valgono solo per i contenuti con quell'obiettivo: se il contenuto vende (presenta un servizio o un prodotto, chiede di comprare o prenotare) applica sempre quelle per Vendere."}
+function dritteCtx0(){const d=(dritte||[]).filter(x=>x&&x.testo);if(!d.length)return"";return "\nDRITTE DEL MOMENTO di ManuLab (come scrivere adesso sui social; vengono dopo i fatti, il brief e le correzioni dell'autore; usa solo quelle per tutti o per il settore di questo brand):\n"+d.map(x=>`- [clienti: ${x.settore||"Tutti"} · formato: ${x.formato||"Tutti"} · contenuti: ${x.obiettivo&&x.obiettivo!=="Tutti"?"solo quelli per "+x.obiettivo.toLowerCase():"tutti"}] ${x.testo}`).join("\n")+"\nUna dritta con un formato vale solo per quel formato; una con un obiettivo solo per quei contenuti (se il contenuto presenta un servizio o chiede di comprare, applica quelle per Vendere)."}
 async function checkAdmin(){if(!user||!sb){isAdm=false;$("admBox").hidden=true;$("admVir").hidden=true;$("admUsers").hidden=true;return}try{const{data,error}=await sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();if(error)throw error;isAdm=!!data}catch(e){if(isAdm)return;isAdm=false}$("admBox").hidden=!isAdm||mode!=="creator";$("admVir").hidden=!isAdm||mode!=="creator";if(isAdm&&mode==="creator"){renderAdm();renderVir()}$("admUsers").hidden=!isAdm;if(isAdm)renderUsers()}
 /* 👥 Contatore accessi (solo admin): funzione admin_stats su Supabase */
 let auAll=false;
@@ -3540,7 +3540,7 @@ function outCard(k,text,n){const d=document.createElement("article");d.className
 /* Controllo di fedeltà */
 $("useFid").onchange=e=>{store.set("fid",e.target.checked)};
 $("useLang").checked=raw.get("lang",true);$("useLang").onchange=e=>{raw.set("lang",e.target.checked)};
-const langRule=()=>raw.get("lang",true)?" Correggi la lingua: errori di grammatica, ortografia, accenti e apostrofi, concordanze, verbi, punteggiatura e maiuscole, e le parole capite male dalla trascrizione vocale (scegli la parola giusta dal contesto). Non cambiare il senso né il tono.":"";
+const langRule=()=>raw.get("lang",true)?" Correggi grammatica, ortografia, accenti, punteggiatura e le parole capite male dal vocale, senza cambiare senso né tono.":"";
 function fidOn(){return $("useFid").checked}
 function highlight(el,text,list){el.textContent="";const rs=[];list.forEach(x=>{const i=text.indexOf(x.testo);if(i>=0)rs.push([i,i+x.testo.length,x.motivo])});rs.sort((a,b)=>a[0]-b[0]);let p=0;
   rs.forEach(([s,e,m])=>{if(s<p)return;el.append(text.slice(p,s));const mk=document.createElement("mark");mk.textContent=text.slice(s,e);mk.title=m||"";el.append(mk);p=e});el.append(text.slice(p))}
@@ -4173,7 +4173,7 @@ async function fixContent(n,b,mine,auto){const k=mainKey(n);if(!k)return;const r
   const sl=String(mine||"").match(/(\d{1,2})\s*slide/i);if(sl&&/^carosello|^caso/.test(baseK(k)))n.carN=Math.max(1,Math.min(10,+sl[1]));const c0=carN;if(n.carN)carN=n.carN;
   const topic=String(n.tr||"").replace(/\nSTESSA IDEA,[\s\S]*$/,"").slice(0,1500);
   try{const c=n.check&&n.check.k===k?n.check:null,probs=c?[["BUON SENSO (frasi illogiche, consigli che non si possono fare davvero o errori inventati: riscrivile in modo sensato e realistico)",c.senso],["gancio",c.gancio],["posizionamento",c.pos],["invito all'azione",c.cta],...(c.loop?[[/^carosello/.test(baseK(k))?"sistema carosello (gancio con promessa chiara; ogni slide chiude la curiosità di prima, dà valore e ne apre una nuova; massimo 40 parole per slide; una sola azione finale ripetuta nella caption)":/^caso/.test(baseK(k))?"voglia di scorrere (slide 1 semplice, ogni slide chiude con una piccola curiosità risolta nella successiva, il pezzo migliore verso la fine)":"loop aperto (apri una curiosità nei primi secondi e chiudila solo alla fine)",c.loop]]:[])].filter(([,x])=>x!==undefined&&!x?.ok).map(([l,x])=>l+": "+(x?.nota||"")).join("; "):"";
-    const{text}=await sampleFn(`${isV3(k)?V3_BASE+v3Mod(k,String(n.tr||"")+(loopOn(n)?"\nLOOP: sì":n.idea&&n.idea.loop===false?"\nLOOP: no":""))+v3Cli(n.client):MANULAB_VOICE+"\n\nFormato da rispettare: "+(FORMATS[baseK(k)]?.p||k)+"."+kwRule(baseK(k))+ctxFor(n.client)}${perfCtx(n.client)}${dritteCtx()}\nMigliora questo contenuto.${topic?`\nARGOMENTO DA NON CAMBIARE (l'idea di partenza dell'autore): ${topic}\nResta su questo argomento, con la stessa offerta, gli stessi prodotti, prezzi e date: non cambiare tema e non proporne uno diverso. Le dritte, i risultati e i virali servono solo per il modo di scriverlo.${isPromo(topic)?PROMO_RULE:""}`:""}${mine?`\nINDICAZIONI DELL'AUTORE (hanno la priorità su tutto il resto, anche sul formato: se chiedono un numero di slide, righe o una lunghezza, rispettalo esattamente; seguile alla lettera): ${mine}`:""}${c?`\nRevisione: ${probs?"problemi: "+probs+". ":""}consiglio principale: ${c.consiglio}.`:""}\n${c?(()=>{const ok=[["buon senso",c.senso],["gancio",c.gancio],["posizionamento",c.pos],["invito all'azione",c.cta],["loop aperto",c.loop]].filter(([,x])=>x&&x.ok).map(([l])=>l);return ok.length?`\nQUESTE PARTI ERANO GIÀ BUONE: ${ok.join(", ")}. Lasciale uguali o quasi: cambia solo quello che serve per i problemi indicati${mine?" e per le indicazioni dell'autore":""}.`:""})():""}\nMantieni le idee e il tipo di contenuto, non inventare fatti.${n.fun&&String(k).startsWith("reel")?FUN_ON:FUN_OFF}${QUALITY}${langRule()} Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nCONTENUTO:\n${n.out[k]}`);
+    const{text}=await sampleFn(`${isV3(k)?V3_BASE+v3Mod(k,String(n.tr||"")+(loopOn(n)?"\nLOOP: sì":n.idea&&n.idea.loop===false?"\nLOOP: no":""))+v3Cli(n.client):MANULAB_VOICE+"\n\nFormato da rispettare: "+(FORMATS[baseK(k)]?.p||k)+"."+kwRule(baseK(k))+ctxFor(n.client)}${perfCtx(n.client)}${dritteCtx()}\nMigliora questo contenuto.${topic?`\nARGOMENTO DA NON CAMBIARE (l'idea di partenza dell'autore): ${topic}\nResta su questo argomento, con la stessa offerta, gli stessi prodotti, prezzi e date: non cambiare tema e non proporne uno diverso. Le dritte, i risultati e i virali servono solo per il modo di scriverlo.${isPromo(topic)?PROMO_RULE:""}`:""}${mine?`\nINDICAZIONI DELL'AUTORE (hanno la priorità su tutto il resto, anche sul formato: se chiedono un numero di slide, righe o una lunghezza, rispettalo esattamente; seguile alla lettera): ${mine}`:""}${c?`\nRevisione: ${probs?"problemi: "+probs+". ":""}consiglio principale: ${c.consiglio}.`:""}\n${c?(()=>{const ok=[["buon senso",c.senso],["gancio",c.gancio],["posizionamento",c.pos],["invito all'azione",c.cta],["loop aperto",c.loop]].filter(([,x])=>x&&x.ok).map(([l])=>l);return ok.length?`\nQUESTE PARTI ERANO GIÀ BUONE: ${ok.join(", ")}. Lasciale uguali o quasi: cambia solo quello che serve per i problemi indicati${mine?" e per le indicazioni dell'autore":""}.`:""})():""}\nMantieni le idee e il tipo di contenuto, non inventare fatti.${n.fun&&String(k).startsWith("reel")?FUN_ON:isV3(k)?"":FUN_OFF}${isV3(k)?"":QUALITY}${langRule()} Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nCONTENUTO:\n${n.out[k]}`);
     const fn=n.fun;genFun=!!fn;const txt0=n.out[k],chk0=c;n.out[k]=text;if(mine)n.myFix=[...(n.myFix||[]),mine].slice(-5);delete n.check;saveNote(n);if(cur===n){openNote(n,true);$("dStatus").textContent="Contenuto sistemato. Ricontrollo il voto…"}
     let kept=true;try{await runCheck(n,chk0);
       if(chk0&&n.check.voto<chk0.voto){const nv=n.check.voto;
@@ -4677,60 +4677,40 @@ const useML=k=>CREATOR_PRO&&(k.endsWith(ML)||SOCIAL.includes(baseK(k))); // voce
 /* ⚙️ Motore V3 (9 dic): istruzioni corte con un solo ordine di priorità. Base + scheda cliente + brief + un solo modulo del formato. */
 const V3_ON=true;
 const isV3=k=>V3_ON&&/^(reel|tiktok|carosello|caso|instagram|facebook|linkedin)/.test(baseK(String(k||"")));
-const loopOf=tr=>/\bLOOP:\s*s[iì]\b/i.test(tr||"")?"si":/\bLOOP:\s*no\b/i.test(tr||"")?"no":"";
+const loopOf=tr=>/\bLOOP:\s*s[iì](?![a-zà-ù])/i.test(tr||"")?"si":/\bLOOP:\s*no(?![a-zà-ù])/i.test(tr||"")?"no":"";
 const loopOn=n=>n&&(n.idea&&n.idea.loop===true||loopOf(n.tr)==="si");
-const V3_BASE=`Scrivi in italiano, con la voce del cliente, per una persona che potrebbe entrare davvero nella sua attività. Parti dal brief di questo contenuto (la NOTA in fondo).
+const V3_BASE=`Scrivi in italiano, con la voce del cliente, a una persona sola (dai del "tu") che potrebbe diventare sua cliente. Il brief è la NOTA in fondo.
 
-ORDINE DELLE REGOLE (se due regole si scontrano vince quella più in alto):
-1. Fatti veri, limiti professionali e LISTA "MAI" del cliente.
-2. La richiesta di questo contenuto: idea, obiettivo, formato, numero di slide, loop sì/no, tipo di video, cose da tenere uguali.
-3. La scheda cliente: pubblico, tono, servizi, azioni possibili.
-4. Dritte, risultati passati, esempi e reel che hanno funzionato: suggerimenti sul COME scrivere, mai sul DI COSA parlare.
-La scheda cliente non cambia mai da sola il tema, il taglio o il tipo di video richiesti.
+PRIORITÀ (se due indicazioni si scontrano vince quella più in alto):
+1. Fatti veri e LISTA "MAI" del cliente. Non inventare prezzi, date, risultati, aneddoti, recensioni, condizioni né esperienze del cliente. Se manca un dato accessorio scrivi senza; se è essenziale (es. le condizioni di una promo) aggiungi in fondo una riga "DA VERIFICARE: …", mai dentro il testo. Salute, vista, nutrizione, estetica: niente diagnosi né garanzie.
+2. Il brief: idea, obiettivo, formato, slide, loop, tipo di video, serie, copertina. Le frasi dell'autore nella nota restano quasi uguali.
+3. "Come scrive l'autore per questo brand" (dalle sue correzioni).
+4. Scheda cliente: pubblico, tono, servizi, materiale. Il posizionamento è il punto di vista, non l'argomento.
+5. Dritte, risultati, ganci e reel che hanno funzionato: solo per il COME scrivere, mai per il DI COSA parlare.
 
-BUON SENSO PRIMA DI TUTTO: ogni frase deve avere senso nella vita reale e ogni consiglio deve essere fattibile nel momento in cui lo dai. Prova: "se lo dico a un cliente al banco, annuisce o mi guarda strano?". Non inventare un errore, un problema o una curiosità per creare tensione. Niente legami forzati tra una festa o un gioco e un dettaglio tecnico. Niente misure o numeri tecnici come argomento se il cliente non li vive davvero.
-
-DATI MANCANTI: niente prezzi, date, indirizzi, risultati, aneddoti, recensioni, disponibilità o condizioni inventati. Se manca un dato accessorio, scrivi senza. Se manca un dato essenziale (per esempio le condizioni di una promo), scrivi una bozza prudente e aggiungi in fondo una riga "DA VERIFICARE: …" (mai dentro parlato, slide o caption). Salute, vista, nutrizione ed estetica: niente diagnosi, garanzie o soglie inventate.
-
-PREZZI: nei contenuti del feed (Reel, caroselli, post) niente prezzi né cifre in euro: racconta l'offerta e il vantaggio e invita a scrivere in privato. Il prezzo va solo nell'ads a pagamento.
-
-VOCE UMANA:
-- Prima scegli una situazione che la persona riconosce e una cosa concreta che si porta via, poi scrivi il gancio.
-- Parole da conversazione, frasi corte. Niente superlativi, promesse generiche, verità assolute, battute automatiche, parole da marketing.
-- Dopo il gancio dai presto un pezzo della risposta.
-- Se il testo andrebbe bene per qualunque attività, metti un dettaglio vero del cliente; se non c'è, resta semplice. Non attribuire al cliente esperienze o modi di lavorare che non ti sono stati dati.
-- Rileggi ogni battuta a voce: se inciampi o sembra uno slogan, riscrivila più semplice.
-Esempio di tono (non da copiare): «Quando leggi il menu, ti capita di toglierti gli occhiali?» funziona perché è una scena che si vede; «Scopri il segreto per rivoluzionare la tua visione» no.
-
-REGOLE DEL CONTENUTO CHE FUNZIONA:
-- Parla al "tu": a una persona sola ("ti capita", "se hai"), mai "voi", "chi", "le persone".
-- Curiosità nei primi 3 secondi (o nella prima riga, nella slide 1): la persona deve voler sapere come va a finire.
-- Prima aiuta, poi vendi: anche un contenuto per vendere regala prima un pezzo utile o una scena vera, poi chiede.
-- Consigli azionabili: chi guarda deve poter fare una cosa precisa già oggi (un gesto, una domanda da fare, un controllo), non solo "è importante…".
-- Cose che solo questo cliente può dire: un'esperienza, un metodo, un punto di vista suo che un concorrente non potrebbe copiare. Se non li conosci, non inventarli.
-- Le parole dell'autore valgono più delle tue: se la nota contiene frasi dette dall'autore, tienile il più possibile uguali e non trasformarle in stile da intelligenza artificiale.
-- Non avere paura di vendere: quando l'obiettivo è Vendere, l'invito è chiaro e diretto, senza scuse e senza giri di parole.
-
-UNA SOLA AZIONE FINALE: quella del brief; altrimenti quella giusta per l'obiettivo (scrivere in privato con una parola "Scrivimi [PAROLA]", chiamare, passare in negozio, salvare). Link e risorse promesse devono esistere. Slide finale e caption usano lo stesso invito.`;
+COME SCRIVERE:
+- Buon senso: ogni frase deve far annuire un cliente al banco. Niente errori, problemi o curiosità inventati; niente legami forzati tra una festa o un gioco e un dettaglio tecnico; niente misure tecniche come argomento.
+- Apri con una scena che la persona riconosce, in parole da conversazione; subito dopo dai un pezzo della risposta.
+- Frasi corte. Niente superlativi, slogan, promesse generiche, parole da marketing. Se inciampi leggendo ad alta voce, semplifica.
+- Un dettaglio vero del cliente vale più di dieci aggettivi; lascia una cosa precisa da fare già oggi.
+- Prima aiuta, poi chiedi. Se l'obiettivo è Vendere, l'invito è chiaro e diretto.
+- Prezzi e cifre in euro non vanno nel feed (salvo che il brief li chieda e siano scritti nei servizi): racconta il vantaggio e invita a scrivere in privato.
+- Una sola azione finale, uguale anche nella caption: per farsi conoscere una domanda a cui si risponde in una parola (meglio "X o Y?"); per creare fiducia o vendere "Scrivimi [PAROLA]", chiamare o passare. Link e risorse solo se esistono.
+Tono giusto: «Quando leggi il menu, ti capita di toglierti gli occhiali?». Sbagliato: «Scopri il segreto per rivoluzionare la tua visione».`;
 const V3_KW="\nIn fondo: 3-5 hashtag pertinenti su una riga, poi su una riga a parte 5-8 parole chiave separate da \" | \", come le cercherebbe una persona.";
 /* Trucchi di montaggio + presa di posizione (17 dic) */
-const REEL_EDIT=`MONTAGGIO NELLO SCRIPT (chi gira e monta deve sapere cosa fare senza pensarci):
-- Dentro il CORPO, tra parentesi quadre accanto alla frase, segna: [A schermo: "…"] per le 2-4 parole chiave o i numeri da far leggere (massimo 5 parole); [Mostra: …] quando nomini una cosa concreta (un prodotto, un posto, un oggetto, una persona, un prima e dopo): chi guarda deve vedere quello che sente; [Cambia inquadratura] circa ogni 3-5 secondi di parlato (più stretta, più larga, un dettaglio); [Dettaglio: …] per alternare il parlato con riprese ravvicinate di mani, oggetti, gesti.
-- Il gancio va detto e anche scritto a schermo nel primo secondo: [A schermo: "<il gancio>"].
-- Solo cose davvero girabili dal cliente: niente effetti speciali, niente immagini che non può avere.
-- Se il tipo di video è Emozionale (o ASMR) il ritmo cambia: inquadrature lunghe (6-10 secondi), lente, che restano sui volti, sulle mani e sui dettagli; [Cambia inquadratura] solo quando cambia il momento del racconto; a schermo al massimo una frase breve in tutto il video, nel punto più forte (oltre al gancio); [Musica: …] con il tipo di musica e dove sale; pause di silenzio segnate [Pausa]. Niente presa di posizione polemica: l'emozione nasce da un momento vero raccontato bene. CTA morbida: una domanda personale ("A te è mai successo?") o un invito gentile, mai una scelta tra due cose.
-PRESA DI POSIZIONE (non sempre): se il tema permette un'opinione vera e sincera dell'autore o del cliente, mettila in una frase netta e semplice, con cui si può essere d'accordo o no (es. "Secondo me … e chi dice il contrario sbaglia"). Mai inventata, mai offensiva, mai polemica forzata. Su tutorial, promo, ASMR, testo a schermo + musica o temi senza un'opinione vera non metterla.
-CTA: se l'obiettivo è far commentare o farsi conoscere, chiudi con una domanda facile a cui si risponde in una parola, meglio una scelta tra due cose ("Tu preferisci X o Y?"). Se l'obiettivo è vendere, resta l'invito chiaro a scrivere.`;
-const CAR_CUR=`CURIOSITÀ CHE FA FERMARE E COMMENTARE (come nei reel che dividono):
-- Slide 1, se il tema lo permette: una situazione riconoscibile che divide o un'opinione netta e vera dell'autore, detta semplice (es. "Spendi 2000 euro per le vacanze e lasci il cane chiuso in casa?"), oppure un bivio "X o Y?". Chi legge deve pensare subito "io sono d'accordo" o "io no". Mai inventata, mai offensiva, mai polemica forzata: su tutorial, promo o temi senza un'opinione vera usa una promessa semplice.
-- Nelle slide centrali: prima dai ragione a chi la pensa diversamente in una riga, poi spiega con un fatto o un esempio concreto perché la vedi così.
-- Ogni slide ha una riga Immagine: cosa mostrare di concreto (la cosa di cui parla la slide: il prodotto, il posto, il gesto, la persona, il prima e dopo), girabile o fotografabile dal cliente; nel Titolo, se aiuta, una parola chiave in MAIUSCOLO da evidenziare.
-- Ultima slide: se l'obiettivo è farsi conoscere o far commentare, una domanda a cui si risponde in una parola, meglio una scelta tra due ("Tu da che parte stai: A o B? Scrivilo nei commenti"); se l'obiettivo è vendere o creare fiducia, l'invito a scrivere in privato. Una sola cosa.`;
+const REEL_EDIT=`MONTAGGIO, tra parentesi quadre nel CORPO accanto alla frase: [A schermo: "…"] per il gancio (nel primo secondo) e per 2-4 parole chiave (massimo 5 parole); [Mostra: …] ogni volta che nomini una cosa concreta; [Dettaglio: …] per riprese ravvicinate di mani e oggetti; [Cambia inquadratura] ogni 3-5 secondi. Solo cose che il cliente può girare davvero.
+Emozionale o ASMR: inquadrature lunghe e lente (6-10 secondi), [Musica: …], [Pausa], al massimo una frase a schermo oltre al gancio, chiusura con una domanda personale ("A te è mai successo?").
+Presa di posizione: solo se c'è un'opinione vera e sincera, in una frase netta; mai inventata, mai su tutorial, promo o ASMR.`;
+const CAR_CUR=`- Slide 1: una scena riconoscibile, un'opinione vera che divide o un bivio "X o Y?"; se il tema non lo permette, una promessa semplice. Sotto, se aiuta, "Scorri →".
+- Slide 2 mantiene subito una parte della promessa. Se c'è un'opinione, una slide dà prima ragione a chi la pensa diversamente, poi spiega con un fatto.
+- Ogni slide chiude la curiosità della precedente e, se viene naturale, ne apre una nuova vera. Massimo 40 parole per slide.
+- Ogni slide ha una riga Immagine: cosa mostrare di concreto, fotografabile dal cliente. Nel Titolo, se aiuta, una parola chiave in MAIUSCOLO.`;
 function v3Mod(k,tr){const b=baseK(String(k)),lp=loopOf(tr);
   if(/^(reel|tiktok)/.test(b))return `\n\nFORMATO: ${b==="tiktok"?"video TikTok":"Reel Instagram"}.
-Rispetta tipo di video e durata del brief; se manca la durata, circa 30 secondi di parlato. Se manca il tipo, scegli quello che rende meglio l'idea (Parlato in camera, Voce fuori campo + immagini, Stile intervista, ASMR, Dietro le quinte, Emozionale, Testo a schermo + musica).
-Scrivi 3 ganci alternativi, massimo 10 parole ciascuno, con 3 approcci diversi sullo stesso tema, e scegline uno. Il gancio fa capire subito l'argomento. Il triplo gancio ManuLab (argomento, domanda, ribaltamento) può stare tra immagine, frase detta e testo a schermo, oppure tra la prima e la seconda frase: detto semplice, le tre parti non devono sembrare una formula. Nei video senza voce apre il gesto, il suono o l'immagine.
-${lp==="si"?"LOOP APERTO: sì. Subito dopo il gancio apri una curiosità precisa e vera, chiudila con una risposta concreta poco prima della CTA. Segna [🔁 loop aperto] e [✅ loop chiuso].":lp==="no"?"LOOP APERTO: no. Niente loop: il video va dritto al punto.":"LOOP APERTO: mettilo solo se il tema contiene una curiosità vera da svelare (un dettaglio, un prima e dopo, il risultato di una prova); in quel caso segna [🔁 loop aperto] e [✅ loop chiuso]. Altrimenti vai dritto al punto."}
+Durata: quella del brief, altrimenti circa 30 secondi di parlato. Tipo di video: quello del brief, altrimenti scegli dalla lista più sotto.
+3 ganci alternativi (massimo 10 parole, 3 approcci diversi), poi scegline uno. Il gancio fa capire subito l'argomento; il triplo gancio (argomento, domanda, ribaltamento) va detto semplice, anche diviso tra immagine, voce e testo a schermo. Nei video senza voce apre il gesto, il suono o l'immagine.
+${lp==="si"?"LOOP APERTO: sì. Dopo il gancio apri una curiosità vera e chiudila poco prima della CTA. Segna [🔁 loop aperto] e [✅ loop chiuso].":lp==="no"?"LOOP APERTO: no. Vai dritto al punto.":"LOOP APERTO: solo se c'è una curiosità vera da svelare; in quel caso segna [🔁 loop aperto] e [✅ loop chiuso]."}
 ${REEL_EDIT}
 Rispondi in questo formato, testo semplice senza markdown:
 TIPO DI VIDEO: <tipo>
@@ -4745,16 +4725,12 @@ CTA: …
 COPERTINA
 TESTO: massimo 6 parole
 FOTOGRAMMA: …
-POSIZIONE: nella fascia centrale, leggibile anche nel ritaglio della griglia
+POSIZIONE: fascia centrale, leggibile nel ritaglio della griglia (se il brief dà una copertina fissa della serie, segui quella)
 STILE: …${V3_KW}`;
   if(/^carosello/.test(b)){const N=Math.max(2,Math.min(10,carN|0||5));return `\n\nFORMATO: carosello Instagram di ESATTAMENTE ${N} slide.
-- Slide 1: una sola promessa o una situazione riconoscibile, in una frase semplice; sotto, se aiuta, "Scorri →".
-- Slide 2: mantieni subito una parte della promessa.
-- Ogni slide ha un compito diverso${N>=6?" (per esempio: gancio, problema, perché il solito modo non funziona, il metodo, esempi, errore da evitare, invito)":" (unisci i passaggi: poche slide, ognuna essenziale)"}.
-- Voglia di scorrere: ogni slide chiude la curiosità della precedente e, se viene naturale, ne apre una nuova vera. Mai curiosità finte.
-- Massimo 40 parole per slide.
-- Ultima slide: un solo invito, lo stesso della caption.
+- Ogni slide ha un compito diverso${N>=6?" (per esempio: gancio, problema, perché il solito modo non funziona, il metodo, esempi, errore da evitare, invito)":" (poche slide, ognuna essenziale)"}.
 ${CAR_CUR}
+- Ultima slide: la sola azione finale, la stessa della caption.
 Rispondi in questo formato, testo semplice senza markdown:
 SLIDE 1 · GANCIO
 Immagine: …
@@ -4780,15 +4756,15 @@ function v3Cli(cl){const k=cl||(isSolo()?"__me":"");const p=k&&cliProfiles()[k];
   if(p.focus)L.push("Su cosa puntare adesso: "+one(p.focus));
   {const mai=[...String(p.mai??"").split(/\n+/),p.avoid||""].map(s=>s.trim()).filter(Boolean);if(mai.length)L.push('LISTA "MAI": '+mai.join("; "))}
   if(p.req)L.push("Richieste del cliente: "+one(p.req));
-  if(p.posti||p.mat)L.push("MATERIALE E POSTI (scrivi solo cose che si possono girare o mostrare con questo; se serve altro, scrivilo tra [parentesi] come cosa da chiedere al cliente): "+[p.posti&&"posti e persone: "+one(p.posti).slice(0,600),p.mat&&"materiale già pronto: "+one(p.mat).slice(0,500)].filter(Boolean).join(" · "))
+  if(p.posti||p.mat)L.push("MATERIALE E POSTI (scrivi solo cose girabili con questo; il resto tra [parentesi] come cosa da chiedere al cliente): "+[p.posti&&"posti e persone: "+one(p.posti).slice(0,600),p.mat&&"materiale già pronto: "+one(p.mat).slice(0,500)].filter(Boolean).join(" · "))
   if(p.dritte)L.push("DRITTE DELL'AUTORE (come scrivere per questo cliente, non di cosa parlare): "+one(p.dritte).slice(0,1200));
-  if(p.stile)L.push("COME SCRIVE L'AUTORE PER QUESTO BRAND (imparato dalle sue correzioni: rispettalo sempre, vale più di ogni altra regola di stile): "+one(p.stile).slice(0,1200));
+  if(p.stile)L.push("COME SCRIVE L'AUTORE PER QUESTO BRAND (dalle sue correzioni): "+one(p.stile).slice(0,1200));
   {const E=(p.edits||[])[0];if(E)L.push("ULTIMA CORREZIONE DELL'AUTORE (impara il modo, non l'argomento). PRIMA: «"+one(E.a).slice(0,450)+"» DOPO: «"+one(E.b).slice(0,450)+"»")}
   if(p.call)L.push("Come parla il cliente (estratto della call, per il registro; non inventare fatti): "+one(p.call).slice(0,600));
   {const tp=(p.top||[]).filter(c=>c.nota).slice(0,4);if(tp.length)L.push("Reel che hanno funzionato (modello per ritmo e tipo di gancio, mai per l'argomento): "+tp.map(c=>c.nota+(c.num?" ("+c.num+")":"")).join(" · "))}
   {const g=(p.ganci||[]).slice(0,5);if(g.length)L.push("Ganci che hanno funzionato (struttura, non da ricopiare): "+g.map(x=>"«"+x.t+"»").join(" · "))}
   {const S=cliLinks(cl).slice(0,5);if(S.length)L.push("Spunti salvati dall'autore (spirito, non copiare): "+S.map(n=>n.title+(n.nota?" ("+n.nota+")":"")).join(" · "))}
-  L.push(`Schemi di racconto utili per Creare fiducia e Vendere, solo con fatti veri e adattati al settore: «Il [prodotto] che non faccio più perché…» · «Nessuno lo sceglieva finché…» · «Mi hanno chiesto di fare come altri e…» · «Questo cliente mi ha emozionato quando…» · «L'ho creato per [persona cara] e poi…».`);
+  L.push(`Schemi di racconto per fiducia e vendita (solo con fatti veri): «Il [prodotto] che non faccio più perché…» · «Nessuno lo sceglieva finché…» · «Mi hanno chiesto di fare come altri e…» · «Questo cliente mi ha emozionato quando…» · «L'ho creato per [persona cara] e poi…».`);
   return "\n\nSCHEDA CLIENTE:\n- "+L.join("\n- ")}
 const v3Prompt=(k,tr,cl)=>`${V3_BASE}${v3Mod(k,tr)}${v3Cli(cl)}${perfCtx(cl)}${dritteCtx()}${/^(reel|tiktok)/.test(baseK(k))?vidCtx(cl)+(genFun?FUN_ON:""):""}${langRule()}\nRispondi solo con il testo finale, senza preamboli.\n\nNOTA (il brief di questo contenuto):\n${tr}`;
 const IDEA_LS=`\nPER OGNI IDEA decidi anche, e aggiungilo nel JSON: "loop": true solo se il tema contiene una curiosità vera da svelare (un dettaglio, un prima e dopo, il risultato di una prova), false se è una risposta diretta, una promo o un consiglio veloce; "slide": solo per i caroselli, un numero da 2 a 8, tante quante servono senza allungare (2-3 per una promo o un'idea semplice, 5-7 per un metodo o un confronto).`;
