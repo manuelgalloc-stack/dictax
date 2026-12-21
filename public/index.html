@@ -1091,7 +1091,7 @@ body.kb .askBar{bottom:8px}
 .askBar.busy .askIn{opacity:.6}.askSt{margin:0;font-size:14px;color:var(--muted)}.askSt:empty{display:none}
 #list .dayG{display:contents}#list .dayH{margin:18px 0 4px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}#list .dayG.late .dayH{color:#c0392b}#list details.dayG{display:block}#list details.dayG>summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px}#list details.dayG>summary::after{content:"›";margin-left:8px;transform:rotate(90deg);display:inline-block}#list details.dayG[open]>summary::after{transform:rotate(-90deg)}
 .dSide{display:none}
-@media(min-width:980px){.askBar{bottom:16px}
+@media(min-width:980px){.askBar{bottom:16px;box-shadow:0 16px 0 #fff}
  section#v-detail.app.dsl:not([hidden]){display:grid!important;grid-template-columns:320px minmax(0,760px);column-gap:40px;row-gap:14px;max-width:1160px!important;width:100%;margin:0 auto!important;padding-left:28px!important;padding-right:28px!important;box-sizing:border-box;align-content:start;align-items:start}
  #v-detail.dsl>*{grid-column:2}#v-detail.dsl>.dSide{grid-column:1;grid-row:1/span 60;display:flex;flex-direction:column;gap:2px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;border-right:1px solid var(--line);padding-right:16px;align-self:start}
  #v-detail.dsl>*:not(.dSide){max-width:760px;min-width:0}
@@ -1621,7 +1621,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · promemoria in vista</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · promemoria nei contenuti, storie più pulite</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3888,6 +3888,7 @@ function renderHead(){noteCard(cur,$("dHead"));$("dHead").querySelector("p").rem
     b.onclick=e=>{if(held){e.preventDefault();held=false;return}stop();setTag(t);show("home");$("tagChip").scrollIntoView({block:"center"})};P.append(b)});
   {const n=cur,k=typeOf(n)==="contenuto"&&mainKey(n);if(k&&n.check&&n.check.k===k){const v=n.check.voto|0,pl=document.createElement("span");pl.className="pill votePill"+(v>=8?" ok":"");pl.textContent="⭐ Voto "+v+"/10";pl.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(pl)}if(n.rev&&REV_P[n.rev.status]){const rp=document.createElement("span");rp.className="pill revPill rv-"+n.rev.status;rp.textContent=REV_P[n.rev.status];rp.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(rp)}}
   {const H=$("dHead"),n=cur,isC=typeOf(n)==="contenuto";H.classList.toggle("docHead",isC);if(isC){const st=stOf(n),late=!!n.pub&&n.pub<today()&&!isPub(n)&&!n.memo,sp=document.createElement("span");sp.className="pill st-"+st+(late?" late":"");sp.textContent=late?"In ritardo":ST[st];sp.onclick=()=>setCTab("stato");P.prepend(sp);
+    {const r=document.createElement("button");r.type="button";const on=n.rem&&!n.rem.done;r.className="pill "+(on?"ntRem"+(remDue(n)?" late":""):"ntRemAdd");r.textContent=on?"🔔 "+remLbl(n.rem.at):"🔔 Aggiungi un promemoria";r.onclick=()=>openRem(n);P.insertBefore(r,P.querySelector(".tagBtn"))}
     const m=document.createElement("p");m.className="dMeta";m.textContent=[n.client,fmtOfN(n),obOfN(n),n.pub?"esce "+new Date(n.pub+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"short"}):"senza giorno"].filter(Boolean).join(" · ");H.querySelector("h3").after(m)}
     else if(typeOf(n)==="nota")ntHead(H,n,P)}
   const T=$("dType");T.innerHTML="";Object.entries(TYPES).forEach(([k,t])=>{if(k==="contenuto"&&mode!=="creator"&&typeOf(cur)!=="contenuto")return;if((k==="link")!==(typeOf(cur)==="link"))return;const o=document.createElement("option");o.value=k;o.textContent=t.n;T.append(o)});T.value=typeOf(cur);const TC=$("dTypeChips");TC.innerHTML="";[...T.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip typeChip";b.textContent=o.textContent;b.style.setProperty("--c",TYPES[o.value].color);b.setAttribute("aria-pressed",o.value===T.value);b.onclick=()=>{if(T.value===o.value)return;T.value=o.value;T.dispatchEvent(new Event("change"))};TC.append(b)});$("dTypeRow").hidden=T.options.length<2;
@@ -4238,7 +4239,7 @@ function renderAsk(){const A=$("askBar"),n=cur;if(!A)return;if(n&&typeOf(n)==="n
   const chip=(t,f)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=f;C.append(b)};const k=mainKey(n),c=n.check&&n.check.k===k?n.check:null;
   const u=undoOf(n);if(u)chip("↩︎ Torna alla versione di prima",()=>undoDo(n,u));if(c&&c.voto<8)chip("✨ Miglioralo",()=>askRun(""));
   chip("Più corto",()=>askRun("Fallo più corto: togli quello che non serve e tieni il senso."));if(!/^storie/.test(baseK(k)))chip("Cambia il gancio",()=>askRun("Cambia solo il gancio (l'apertura): uno diverso, semplice e più forte. Il resto lascialo uguale."));
-  const cf=curFmt(n),fk=isSolo()?"__me":(n.client||"");if(!n.stw&&FMT3.some(([x])=>x===cf))FMT3.filter(([x])=>x!==cf&&(x==="carosello"?fmtOkCar(fk):fmtOk(fk).includes(x))).forEach(([x,l])=>chip("Fallo "+l.toLowerCase(),()=>{if(confirm("Riscrivo questa idea come "+l+"? La versione di adesso resta da parte e ci torni con un tocco."))askFmt(n,x,l)}))}
+  const cf=curFmt(n),fk=isSolo()?"__me":(n.client||"");if(!n.stw&&!/^storie/.test(baseK(k))&&FMT3.some(([x])=>x===cf))FMT3.filter(([x])=>x!==cf&&(x==="carosello"?fmtOkCar(fk):fmtOk(fk).includes(x))).forEach(([x,l])=>chip("Fallo "+l.toLowerCase(),()=>{if(confirm("Riscrivo questa idea come "+l+"? La versione di adesso resta da parte e ci torni con un tocco."))askFmt(n,x,l)}))}
 function askLock(on,msg){askBusy=on;$("askTa").disabled=on;$("askGo").disabled=on;$("askMic").disabled=on;$("askSt").textContent=msg||"";$("askBar").classList.toggle("busy",on);renderAsk()}
 async function askRun(t){const n=cur;if(!n||askBusy)return;if(typeOf(n)==="nota")return noteAsk(t);const k=mainKey(n);if(!k)return;if(!t&&!(n.check&&n.check.k===k)){$("askTa").focus();return}
   n.undoV={k,txt:n.out[k],check:n.check||null,shots:n.shots||null,at:Date.now()};askLock(true,t?"Sto cambiando il contenuto come mi hai chiesto…":"Lo miglioro con i consigli del voto…");const pb=document.createElement("button");
