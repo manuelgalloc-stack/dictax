@@ -1680,7 +1680,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · idee dettate tra le idee del brand</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · cambia in carosello sempre visibile</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3511,7 +3511,7 @@ function suggestFor(k,ds,skipDay,extra){const cl=packCli(k),mon=monOf(ds),d=new 
   return{ob,f:obFmtK(k,ob),why}}
 let calAddK="",calForceNew=false,calTopicNext="",calAddSet="";
 /* Cambia formato (21 dic): se non si può girare il reel, un tocco e diventa carosello o post */
-function fmtAlt(k,cur){return["reel","carosello","instagram"].filter(f=>(f==="carosello"?fmtOkCar(k):fmtOk(k).includes(f))&&f!==cur)}
+function fmtAlt(k,cur){return["reel","carosello","instagram"].filter(f=>f!==cur)}
 function fmtSwRow(k,cur,onPick,ini){const alt=fmtAlt(k,cur);if(!alt.length)return null;const w=document.createElement("div");w.className="fmtSw";const l=document.createElement("span");l.textContent=cur==="reel"?"Non puoi girare il reel?":"Cambia formato:";w.append(l);
   alt.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=(f==="reel"&&ini==="reel"?"↩︎ Torna a ":"Cambia in ")+fmtNice(f).toLowerCase();b.onclick=()=>onPick(f);w.append(b)});return w}
 let calFmtOv={};
