@@ -1305,6 +1305,18 @@ body.newOn .homeLeft .composer{order:0!important}
 .npSec[hidden],.npMore[hidden]{display:none!important}
 /* Promemoria visibile nella nota (21 dic) */
 .ntRemAdd{background:#fff!important;color:#8a5a12!important;border:1.5px dashed #e2b866!important;font-weight:700}
+/* Una scheda per storia (21 dic) */
+.stProg{margin:0 0 4px;font-weight:700;color:var(--accent-strong)}
+.stC{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:#fff}
+.stCH{display:flex;gap:10px;align-items:center;font-weight:800;font-size:16px}
+.stN{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-size:14px;flex:none}
+.stPh{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:#fdf6e7;margin:12px 0 4px;cursor:pointer}
+.stPh input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+.stPh b,.stL b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.stPh.on .stPhT{text-decoration:line-through;color:var(--muted)}
+.stL{margin:10px 0 0;position:relative}.stL.stTx>span{font-size:17px;font-weight:700}
+.stCp{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:13px;margin-left:8px;cursor:pointer;color:var(--muted)}
+.stTail{margin-top:14px}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1621,7 +1633,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · promemoria nei contenuti, storie più pulite</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · una scheda per storia</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3847,7 +3859,7 @@ function saveNote(n){n.up=Date.now();if(n.at&&n.up-n.at>60000)n.prog=n.up;
 /* Dettaglio */
 function outCard(k,text,n){const d=document.createElement("article");d.className="card";
   d.innerHTML='<div class="head"><span class="fmt"></span><span class="hBtns"><button class="btn ghost sm edB" hidden>✏️ Modifica</button><button class="btn ghost sm cpB">Copia</button></span></div><div class="txt"></div><div class="fid"></div>';
-  d.querySelector(".fmt").textContent=n?.plain&&k==="pulito"?"Il tuo testo":k==="nota"?"Testo":fmtName(k);if(k.endsWith(ML))d.classList.add("ml");const t=d.querySelector(".txt");t.textContent=text;if(n&&typeOf(n)==="contenuto"&&k!=="todo")docFmt(t,text);const b=d.querySelector(".cpB");
+  d.querySelector(".fmt").textContent=n?.plain&&k==="pulito"?"Il tuo testo":k==="nota"?"Testo":fmtName(k);if(k.endsWith(ML))d.classList.add("ml");const t=d.querySelector(".txt");t.textContent=text;if(n&&typeOf(n)==="contenuto"&&k!=="todo"&&!(/^storie/.test(baseK(k))&&storyCards(t,text,n)))docFmt(t,text);const b=d.querySelector(".cpB");
   b.onclick=()=>copyText(n&&n.out?.[k]!=null?n.out[k]:t.textContent,b,t);
   if(n&&/^storie/.test(baseK(k))){const cv=document.createElement("div");cv.className="cvRow";cv.innerHTML='<button type="button" class="btn ghost cvB">🖼 Crea le immagini</button>';d.querySelector(".fid").before(cv);cv.querySelector(".cvB").onclick=e=>openImgEd(n,k,e.currentTarget)}
   if(n&&/^(carosello|caso)/.test(baseK(k))){const cv=document.createElement("div");cv.className="cvRow cnvRow";cv.innerHTML='<button type="button" class="btn ghost cnvB">🎨 Bozza per Canva</button><p class="help cnvH" hidden></p>';d.querySelector(".fid").before(cv);cv.querySelector(".cnvB").onclick=e=>canvaDraft(n,k,e.currentTarget,cv.querySelector(".cnvH"))}
@@ -4056,6 +4068,21 @@ Rispondi solo con JSON {"durata":"es. 35 secondi","musica":"che tipo di musica e
       gs.textContent="✓ Video montato. Guardalo qui sopra: se ti va bene salvalo e caricalo."+(ext==="webm"?" Nota: questo telefono lo salva in formato WebM; se Instagram non lo accetta, aprilo in CapCut ed esportalo.":"")}
     catch(e){gs.textContent=errMsg(e)}finally{go.disabled=false;bar.hidden=true;try{wl&&wl.release()}catch{}}};
   renderSubs();renderEd();renderEdBtn();renderMain();return d}
+function storyCards(el,text,n){const L=String(text||"").replace(/\*\*/g,"").split("\n"),S=[],pre=[],post=[];let c=null,tail=false;
+  L.forEach(l=>{const x=l.trim(),m=x.match(/^\W*STORIA\s*(\d+)\s*(?:[·:\-–]\s*(.*))?$/i);if(m){c={n:m[1],tipo:(m[2]||"").split("·")[0].trim(),ls:[]};S.push(c);tail=false;return}
+    if(/^\W*(DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI)/i.test(x)){tail=true;c=null}
+    if(tail)post.push(l);else if(c){if(x)c.ls.push(x)}else pre.push(l)});
+  if(!S.length)return false;el.textContent="";el.classList.add("docTxt","stCards");const ok=n.fotoOk||(n.fotoOk={});let fi=0,tot=0;
+  const pr=document.createElement("p");pr.className="stProg";el.append(pr);const upd=()=>{const d=Object.keys(ok).filter(i=>ok[i]&&i<tot).length;pr.textContent=tot?(d===tot?"✓ Tutte le foto sono fatte":"📷 Foto fatte: "+d+" su "+tot):"";pr.hidden=!tot};
+  if(pre.join("").trim()){const P=document.createElement("div");docFmt(P,pre.join("\n"));el.append(P)}
+  S.forEach(s=>{const C=document.createElement("section");C.className="stC";const H=document.createElement("div");H.className="stCH";const N=document.createElement("span");N.className="stN";N.textContent=s.n;const T=document.createElement("span");T.textContent=s.tipo||"Storia "+s.n;H.append(N,T);C.append(H);
+    const rows=[];let ph=null;s.ls.forEach(x=>{const m=x.match(/^[^A-Za-zÀ-ÿ]*([A-Za-zÀ-ÿ' ]{2,28}?)\s*:\s*(.*)$/);if(m&&/^Cosa (mostrare|mettere|fotografare)$/i.test(m[1].trim())&&!ph)ph=m[2].trim();else if(m)rows.push([m[1].trim(),m[2].trim()]);else rows.push(["",x])});
+    if(ph){const i=fi++;tot++;const P=document.createElement("label");P.className="stPh"+(ok[i]?" on":"");P.innerHTML='<input type="checkbox"><span><b>Da fotografare</b><span class="stPhT"></span></span>';const cb=P.querySelector("input");cb.checked=!!ok[i];P.querySelector(".stPhT").textContent=ph;
+      cb.onchange=()=>{if(cb.checked)ok[i]=1;else delete ok[i];P.classList.toggle("on",cb.checked);saveNote(n);upd()};C.append(P)}
+    rows.forEach(([lb,v])=>{if(!v)return;const r=document.createElement("div");r.className="stL"+(/^testo/i.test(lb)?" stTx":"");if(lb){const b=document.createElement("b");b.textContent=lb;r.append(b)}const t=document.createElement("span");t.textContent=v;r.append(t);
+      if(/^testo/i.test(lb)){const cp=document.createElement("button");cp.type="button";cp.className="stCp";cp.textContent="Copia";cp.onclick=()=>copyText(v.replace(/^["«“]|["»”]$/g,""),cp);r.append(cp)}C.append(r)});
+    el.append(C)});
+  if(post.join("").trim()){const P=document.createElement("div");P.className="stTail";docFmt(P,post.join("\n"));el.append(P)}upd();return true}
 function fotoList(t){const R=[];let st="",nx=false;String(t||"").split("\n").forEach(l=>{const x=l.trim();let m=x.match(/^STORIA\s*(\d+)/i);if(m){st="Storia "+m[1];nx=false;return}if(/DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI/i.test(x)){nx=/DA GIRARE/i.test(x);st="";const r=x.split(":").slice(1).join(":").trim();if(nx&&r&&!/^niente/i.test(r))R.push({s:"Prossima volta",t:r,nx:1});return}if(nx){const r=x.replace(/^[-•·\d.)\s]+/,"").trim();if(r)R.push({s:"Prossima volta",t:r,nx:1});return}m=x.match(/^(?:📷\s*)?Cosa (?:mostrare|mettere|fotografare)\s*:\s*(.+)/i);if(m&&st)R.push({s:st,t:m[1].trim()})});return R}
 function fotoCard(n){const F=fotoList(n.out?.storie);if(!F.length)return null;const ok=n.fotoOk||{},now=F.filter(x=>!x.nx),nx=F.filter(x=>x.nx);const d=document.createElement("article");d.className="card shotCard fotoCard";const done=now.filter((x,i)=>ok[i]).length;
   d.innerHTML='<div class="shotHead"><b>📷 Cosa fotografare</b><span></span></div><p class="help" style="margin:0">Le foto e i video da fare col telefono, in verticale. Spunta man mano.</p><div class="shotBar"><i></i></div><div class="shotList"></div>';
@@ -4147,7 +4174,7 @@ function todoCard(n){const tasks=ensureTasks(n),done=tasks.filter(x=>x.done).len
   d.querySelector(".btn").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};
   return d}
 function openNote(n,keepScroll){cur=n;$("dSeg").querySelector("button").click();$("aStatus").textContent="";$("dStatus").textContent="";$("del").textContent="Elimina";$("dOrg").hidden=false;
-  document.body.classList.toggle("isLink",typeOf(n)==="link");renderHead();$("dOut").innerHTML="";if(typeOf(n)==="link"){try{renderDSide(n)}catch(e){}$("dOut").append(linkCard(n));if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail");return}if(n.idea&&!Object.keys(n.out||{}).length)$("dOut").append(ideaCard(n));else if(n.slot&&!Object.keys(n.out||{}).length)$("dOut").append(slotCard(n));if(n.thumbs?.some(Boolean)){const T=document.createElement("div");T.className="nThumbs";n.thumbs.forEach((u,i)=>{if(!u)return;const f=document.createElement("figure");f.innerHTML='<img alt=""><span></span><button type="button" aria-label="Togli la foto">✕</button>';f.querySelector("img").src=u;f.querySelector("span").textContent="Foto "+(i+1);f.querySelector("button").onclick=()=>rmThumb(n,i);T.append(f)});$("dOut").append(T)}if(n.out?.storie){const fc=fotoCard(n);if(fc)$("dOut").append(fc)}for(const k of orderedOut(n)){if(k==="todo"&&hasTodo(n))continue;const c=outCard(k,n.out[k],n);c.el.dataset.k=k;$("dOut").append(c.el)}if(hasTodo(n))$("dOut").append(todoCard(n));if(adsOk(n))$("dOut").append(adsCard(n));if(typeOf(n)==="contenuto"&&reelOf(n)){$("dOut").append(shotsCard(n))}else if(typeOf(n)!=="contenuto"){const b=document.createElement("button");b.className="btn ghost big todoMake";b.textContent="☑️ Crea la lista delle cose da fare";b.onclick=()=>makeTodo(n,b);$("dOut").append(b)}$("dOrig").textContent=n.tr;renderAudio(n);try{renderDSide(n)}catch(e){console.warn(e)}if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail")}
+  document.body.classList.toggle("isLink",typeOf(n)==="link");renderHead();$("dOut").innerHTML="";if(typeOf(n)==="link"){try{renderDSide(n)}catch(e){}$("dOut").append(linkCard(n));if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail");return}if(n.idea&&!Object.keys(n.out||{}).length)$("dOut").append(ideaCard(n));else if(n.slot&&!Object.keys(n.out||{}).length)$("dOut").append(slotCard(n));if(n.thumbs?.some(Boolean)){const T=document.createElement("div");T.className="nThumbs";n.thumbs.forEach((u,i)=>{if(!u)return;const f=document.createElement("figure");f.innerHTML='<img alt=""><span></span><button type="button" aria-label="Togli la foto">✕</button>';f.querySelector("img").src=u;f.querySelector("span").textContent="Foto "+(i+1);f.querySelector("button").onclick=()=>rmThumb(n,i);T.append(f)});$("dOut").append(T)}if(n.out?.storie&&!/^\s*\W*STORIA\s*\d/im.test(n.out.storie)){const fc=fotoCard(n);if(fc)$("dOut").append(fc)}for(const k of orderedOut(n)){if(k==="todo"&&hasTodo(n))continue;const c=outCard(k,n.out[k],n);c.el.dataset.k=k;$("dOut").append(c.el)}if(hasTodo(n))$("dOut").append(todoCard(n));if(adsOk(n))$("dOut").append(adsCard(n));if(typeOf(n)==="contenuto"&&reelOf(n)){$("dOut").append(shotsCard(n))}else if(typeOf(n)!=="contenuto"){const b=document.createElement("button");b.className="btn ghost big todoMake";b.textContent="☑️ Crea la lista delle cose da fare";b.onclick=()=>makeTodo(n,b);$("dOut").append(b)}$("dOrig").textContent=n.tr;renderAudio(n);try{renderDSide(n)}catch(e){console.warn(e)}if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail")}
 
 async function makeTodo(n,b){b.disabled=true;b.textContent="Sto preparando la lista…";try{const src=[Object.entries(n.out).filter(([k])=>k!=="todo").map(([,v])=>v)[0]||"",n.tr].join("\n\n");n.tasks=await extractTasks(src);syncTodo(n);saveNote(n);if(cur===n)openNote(n,true)}catch(e){b.disabled=false;b.textContent="☑️ Crea la lista delle cose da fare";$("dStatus").textContent=errMsg(e)}}
 /* Contenuti: risultati, pagella, gobbo, settimana */
