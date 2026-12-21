@@ -1328,6 +1328,8 @@ body.newOn .homeLeft .composer{order:0!important}
 .idDoc .idOpt{display:flex;flex-direction:column;gap:4px;background:var(--paper);border-radius:12px;padding:10px 12px}
 .idDoc .idGo{background:var(--accent,#1e9a55)!important;color:#fff;max-width:420px;margin-top:4px}
 @media(min-width:980px){.idDoc b.idHook{font-size:28px}}
+/* Contenuto aperto attaccato al menu (21 dic) */
+@media(min-width:980px){section#v-detail.app.dsl:not([hidden]){grid-template-columns:340px minmax(0,1fr);max-width:none!important;margin:0!important;padding-left:24px!important;padding-right:40px!important;column-gap:48px}#v-detail.dsl>*:not(.dSide){max-width:880px}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1644,7 +1646,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · scheda idea come documento</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · contenuto attaccato al menu</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
