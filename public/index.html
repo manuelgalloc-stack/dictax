@@ -1250,6 +1250,40 @@ body.dvm.dvNoList .filters{display:none!important}
 #v-detail.nt #comBox{order:0}
 #v-detail.nt .todoCard .todoProg{color:var(--muted)}#v-detail.nt .todoCard .row .btn{background:var(--accent)}
 @media(min-width:980px){section#v-detail.app.nt:not(.dsl){max-width:860px!important}}
+/* Cosa fotografare (21 dic) */
+.fotoCard .shotRow label b{font-weight:700;margin-right:2px}
+.fotoCard .fotoNx{margin:10px 0 2px;font-weight:600}
+/* Pagina del brand (21 dic) */
+#cliEdit.cHome>#cliBack,#cliEdit.cHome>.cliHead,#cTabs{display:none!important}
+#cliEdit:not(.cHome) #cHero{display:none}
+#cliEdit.cSub>#cliBack{font-weight:700;color:var(--accent-strong,#167f45)}
+.cHero{background:var(--hb,#1e9a55);color:#fff;padding:16px 20px 22px;border-radius:0 0 28px 28px;margin:-14px -16px 4px}
+.cHBack{all:unset;cursor:pointer;color:rgba(255,255,255,.85);font-size:14px;font-weight:700}
+.cHRow{display:flex;align-items:center;gap:14px;margin-top:14px}
+.cHIni{width:60px;height:60px;border-radius:18px;background:#fff;color:var(--hb);font:800 28px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.cHTx{min-width:0}.cHTx h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px;color:#fff;overflow-wrap:anywhere}
+.cHSub{font-size:14px;color:rgba(255,255,255,.85);margin-top:2px}
+.cHWk{margin-top:16px;display:flex;align-items:center;gap:10px}.cHWk b{font-size:14px}
+.cHBar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}.cHBar i{display:block;height:100%;background:#fff;border-radius:9px}
+#cTiles{display:flex!important;flex-direction:column;gap:10px}
+.cTGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cTGrid .cTile{background:#fff;border:0;border-radius:18px;padding:12px 4px;gap:6px;box-shadow:0 1px 2px rgba(17,23,20,.06),0 0 0 1px #e9ecea}
+.cTGrid .cTile b{font-size:13px}.cTGrid .cTile small{font-size:11.5px;color:var(--muted);margin-top:-4px}.cTGrid .cTile small:empty{display:none}
+.cTGrid .cTile.on{box-shadow:0 0 0 2px var(--accent,#1e9a55)}
+.cIc{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cQuick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cQuick .cTile{flex-direction:row;justify-content:center;padding:11px 8px;border-radius:99px;background:#fff;border:1px solid var(--line)}.cQuick .cTile b{font-size:14px}
+#cCal{display:none!important}
+#cRecent{gap:0}.cSecH{display:block;font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin:8px 0}
+.cList{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #e9ecea;overflow:hidden}
+.cLi{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:15px}
+.cLi+.cLi{border-top:1px solid #eef1ef}.cLi>span{flex:1;min-width:0}.cLi>span b{font-weight:600;display:block}
+.cLi>span small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.cLi:hover{background:#f6f8f7}.cMetX{color:var(--muted);font-size:13px}
+.cBadge{background:var(--accent,#1e9a55)!important;color:#fff!important}
+#cPaneCrea:not(.inbOn) #cInbox{display:none!important}
+.cLi>.ogTag{flex:none}
+@media(min-width:980px){.cHero{margin:0 0 4px;border-radius:24px}#cliEdit{max-width:920px}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1559,7 +1593,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · nota come documento</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · pagina del brand</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1625,15 +1659,16 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       </div>
       <div id="cliEdit" class="cliPage" hidden>
         <button class="back agencyOnly" id="cliBack" type="button">← Tutti i brand</button>
-        <div class="cliHead"><h1 id="cTitle">Nuovo cliente</h1><div id="cWkLine" class="cliCard" style="all:unset"></div></div>
+        <div id="cHero" class="cHero" hidden></div><div class="cliHead"><h1 id="cTitle">Nuovo cliente</h1><div id="cWkLine" class="cliCard" style="all:unset"></div></div>
         <div class="seg cTabs" id="cTabs" role="tablist"><button type="button" data-p="crea" aria-pressed="true"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Crea</button><button type="button" data-p="metodo" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Metodo</button><button type="button" data-p="scheda" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Scheda</button><button type="button" data-p="chat" aria-pressed="false"><svg class="tIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Consulenza</button></div>
         <div id="cPaneCrea" class="cPane">
           <div id="cNoPos" class="cNoPos" hidden><p class="lead" style="margin:0">Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da cosa fa il cliente.</p><button class="btn big" id="cGoPos" type="button">✨ Crea il posizionamento</button></div>
-          <div id="cInbox" class="inboxBox" hidden></div>
-          <div class="cTiles" id="cTiles">
-            <button type="button" class="cTile" data-t="idee"><span>💡</span><b>Idee</b><small>temi, diario e link</small></button>
-            <button type="button" class="cTile" data-t="storie"><span>📱</span><b>Storie</b><small>dietro le quinte, prova, posizione</small></button>
-            <button type="button" class="cTile" data-t="girare"><span>🎥</span><b>Da girare</b><small id="cShotCount">riprese dei reel</small></button><button type="button" class="cTile" data-t="nuovo"><span>🎙</span><b>Nuovo contenuto</b><small>parla o scrivi</small></button>
+                    <div class="cTiles" id="cTiles"><div class="cTGrid">
+            <button type="button" class="cTile" data-t="idee"><span class="cIc" style="background:#fff6d9"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span><b>Idee</b></button>
+            <button type="button" class="cTile" data-t="girare"><span class="cIc" style="background:#fdf3e1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5a12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><b>Da girare</b><small id="cShotCount"></small></button>
+            <button type="button" class="cTile" data-t="cal"><span class="cIc" style="background:#e8f6ee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#167f45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Calendario</b></button>
+            <button type="button" class="cTile" data-t="chat"><span class="cIc" style="background:#eaf1fd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><b>Consulenza</b></button></div>
+            <div class="cQuick"><button type="button" class="cTile" data-t="nuovo"><b>+ Nuovo contenuto</b></button><button type="button" class="cTile" data-t="storie"><b>Storie di oggi</b></button></div>
           </div>
           <div id="cIdeasBox" class="cPanel" hidden style="display:flex;flex-direction:column;gap:10px">
           <div class="callBox diaryBox"><span class="lbl">🎙 Diario → idee</span>
@@ -1702,7 +1737,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
             <div class="shotSec"><span class="lbl">📦 Da avere sempre</span><p class="help" style="margin:0">Riprese di scorta da fare una volta e tenere da parte: servono in qualunque video.</p><div id="brollList"></div><button class="btn ghost sm" id="brollGen" type="button">✨ Preparala per questo cliente</button></div>
           </div>
           <button type="button" class="back cCal" id="cCal">📅 Calendario di questo brand</button>
-          <div id="cRecent" class="cRecent"></div>
+          <div id="cRecent" class="cRecent"></div><div id="cMet" class="cMet"></div><div id="cInbox" class="inboxBox" hidden></div>
         </div>
         <div id="cPaneScheda" class="cPane composer" hidden>
           <label class="lbl agencyOnly" for="cName">Nome del brand</label><input type="text" class="agencyOnly" id="cName" placeholder="Es. Ristorante sul Lago">
@@ -2951,21 +2986,39 @@ function renderClients(){const L=$("cliList");L.innerHTML="";L.classList.add("cl
     c.setAttribute("aria-label","Apri "+nm);c.onclick=()=>editClient(nm);L.append(c)});
   const add=document.createElement("button");add.type="button";add.className="cliTile cliAdd";add.innerHTML='<span class="ctPlus">+</span><b>Nuovo brand</b>';add.onclick=()=>$("cliNew").click();L.append(add)}
 function editClient(nm,pane){cliCur=nm||null;const p=(nm&&cliProfiles()[nm])||{};setTimeout(renderCliLinks,0);setTimeout(renderInbox,0);$("cliEdit").hidden=false;$("cliHome").hidden=true;$("cliEdit").classList.toggle("isNew",!nm);renderIdeas(p);$("cName").value=nm||"";$("cNiche").value=p.niche||"";$("cWk").value=p.wk||"";$("cReq").value=p.req||"";$("cCall").value=p.call||"";$("cCallStat").textContent="";$("cServ").value=p.serv||"";$("cFocus").value=p.focus||"";$("cDiary").value="";$("cDiaryStat").textContent="";cVid=new Set(p.vid||[]);renderVid();cComp=(p.comp||[]).map(c=>({...c}));renderComp();cTop=(p.top||[]).map(c=>({...c}));renderTop();stImgs=[];renderSt();$("stStat").textContent="";try{sgReset()}catch{}$("cTarget").value=p.target||"";$("cOffer").value=p.offer||"";$("cZone").value=p.zone||"";$("cAvoid").value=p.avoid||"";$("cPos").value=p.pos||"";$("cDr").value=p.dritte||(p.fissi||[]).map(f=>`${f.cosa} (${f.n} volte al mese)`).join("\n");$("cliMore").open=false;$("cReqWrap").style.display=p.req?"contents":"none";if(!p.serv&&p.offer)$("cServ").value=p.offer;cDays=new Set(p.days||[]);renderDays();cFmts=new Set(p.fmtOk||[]);renderFmts();$("cStat").textContent="";$("cDel").hidden=!nm;$("posMore").open=false;renderMetodo(p);setCPane(nm?(pane||"crea"):"scheda");refreshCrea();scrollTo(0,0);if(!nm)$("cName").focus()}
-function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cPaneChat").hidden=k!=="chat";if(k==="chat")renderCon();$("cTabs").hidden=!cliCur}
+function setCPane(k){$("cTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));$("cPaneCrea").hidden=k!=="crea";$("cPaneScheda").hidden=k!=="scheda";$("cPaneMetodo").hidden=k!=="metodo";$("cPaneChat").hidden=k!=="chat";if(k==="chat")renderCon();$("cTabs").hidden=true;const ex=!!cliCur,home=ex&&k==="crea";$("cliEdit").classList.toggle("cHome",home);$("cliEdit").classList.toggle("cSub",ex&&!home);$("cliEdit").dataset.p=k;
+  const bk=$("cliBack");bk.classList.toggle("agencyOnly",!(ex&&!home));bk.textContent=ex&&!home?"‹ "+(cliCur==="__me"?"Il mio brand":cliCur):"← Tutti i brand";if(ex&&!home){$("cTitle").textContent={scheda:"Posizionamento e scheda",metodo:"Il metodo",chat:"Consulenza"}[k]||"";$("cWkLine").innerHTML=""}else if(home)try{refreshCrea()}catch(e){}}
 $("cTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.p==="crea")refreshCrea();setCPane(b.dataset.p)});
-function refreshCrea(){const nm=cliCur,p=(nm&&cliProfiles()[nm])||{};$("cTitle").textContent=nm==="__me"?"Il mio brand":nm||"Nuovo cliente";
-  const L=$("cWkLine");L.innerHTML="";if(nm)L.append(wkEl(nm==="__me"?"":nm,p));
-  $("cNoPos").hidden=!!p.pos||!nm;{const me=nm==="__me";$("cNoPos").querySelector("p").textContent="Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da "+(me?"cosa fai tu.":"cosa fa il cliente.");$("cTiles").querySelector("[data-t=storie] small").textContent="dietro le quinte, prova, posizione"}$("cTiles").querySelector('[data-t=idee]').disabled=!p.pos;
-  if(nm){const G=$("shotBox");if(!G.hidden)renderShotPanel();else{const cl=nm==="__me"?"":nm,tot=contents().filter(n=>(n.client||"")===cl&&!isPub(n)).reduce((s,n)=>s+(n.shots||[]).filter(x=>!x.done).length,0);$("cShotCount").textContent=tot?tot+(tot===1?" ripresa":" riprese")+" da fare":"riprese dei reel"}}
-  const R=$("cRecent");R.innerHTML="";if(!nm)return;const cl=nm==="__me"?"":nm;const list=contents().filter(n=>(n.client||"")===cl).sort((a,b)=>(b.up||b.at)-(a.up||a.at)).slice(0,5);
-  if(!list.length)return;const h=document.createElement("span");h.className="lbl";h.textContent="Ultimi contenuti";R.append(h);
-  list.forEach(n=>{const r=document.createElement("button");r.type="button";r.className="cRow"+(isPub(n)?" done":"");const st=ST[stOf(n)]||"";r.innerHTML='<b></b><small></small>';r.querySelector("b").textContent=n.title||"Contenuto";r.querySelector("small").textContent=[kindOf(n),st].filter(Boolean).join(" · ");r.onclick=()=>openNote(n);R.append(r)})}
+function refreshCrea(){const nm=cliCur,p=(nm&&cliProfiles()[nm])||{};if(!$("cliEdit").classList.contains("cSub")){$("cTitle").textContent=nm==="__me"?"Il mio brand":nm||"Nuovo cliente";
+  const L=$("cWkLine");L.innerHTML="";if(nm)L.append(wkEl(nm==="__me"?"":nm,p))}
+  $("cNoPos").hidden=!!p.pos||!nm;{const me=nm==="__me";$("cNoPos").querySelector("p").textContent="Per iniziare serve il posizionamento: Dictax lo crea da solo partendo da "+(me?"cosa fai tu.":"cosa fa il cliente.")}$("cTiles").querySelector('[data-t=idee]').disabled=!p.pos;
+  if(nm){const G=$("shotBox");if(!G.hidden)renderShotPanel();else{const cl=nm==="__me"?"":nm,tot=contents().filter(n=>(n.client||"")===cl&&!isPub(n)).reduce((s,n)=>s+(n.shots||[]).filter(x=>!x.done).length,0);$("cShotCount").textContent=tot?tot+" da fare":""}}
+  try{renderHero();renderMet()}catch(e){console.warn(e)}
+  const R=$("cRecent");R.innerHTML="";if(!nm)return;const cl=nm==="__me"?"":nm,td=today();const list=contents().filter(n=>(n.client||"")===cl&&!isPub(n)&&!n.stw&&!n.memo).sort((a,b)=>(a.pub||"9999").localeCompare(b.pub||"9999")||(b.at-a.at)).slice(0,4);
+  const h=document.createElement("span");h.className="cSecH";h.textContent="Prossimi contenuti";R.append(h);const W=document.createElement("div");W.className="cList";R.append(W);
+  if(!list.length){const e=document.createElement("p");e.className="help";e.style.margin="12px 14px";e.textContent="Niente in programma: tocca Calendario per prepararli.";W.append(e);return}
+  list.forEach(n=>{const r=document.createElement("button");r.type="button";r.className="cLi";const late=n.pub&&n.pub<td&&!isFatto(n);r.innerHTML='<span><b></b><small></small></span>';r.querySelector("b").textContent=String(n.title||"Contenuto").replace(/^[^\p{L}\p{N}]+/u,"");let d="Senza giorno";if(n.pub){const x=new Date(n.pub+"T12:00");d=x.toLocaleDateString("it-IT",{weekday:"long",day:"numeric"});d=d.charAt(0).toUpperCase()+d.slice(1)}r.querySelector("small").textContent=[d,fmtOfN(n)].filter(Boolean).join(" · ");r.append(ogTag(n,late));r.onclick=()=>openNote(n);W.append(r)})}
+var CHEV='<svg class="cChev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa49f" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+function renderHero(){const H=$("cHero"),nm=cliCur;if(!H)return;H.hidden=!nm;H.innerHTML="";if(!nm)return;const me=nm==="__me",p=cliProfiles()[nm]||{},cl=me?"":nm,col=me?"#1e9a55":ogCol(nm),name=me?"Il mio brand":nm;H.style.setProperty("--hb",col);
+  const DN=["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"],days=(p.days||[]).slice().sort((a,b)=>a-b).map(i=>DN[i]).filter(Boolean);
+  let sub=String(p.niche||"").split(/[.\n]/)[0].trim();if(sub.length>42)sub=sub.slice(0,40).trim()+"…";const dl=days.length?(days.length>1?days.slice(0,-1).join(", ")+" e "+days[days.length-1]:days[0]):"";
+  H.innerHTML='<button type="button" class="cHBack">‹ Tutti i brand</button><div class="cHRow"><span class="cHIni"></span><div class="cHTx"><h1></h1><div class="cHSub"></div></div></div><div class="cHWk"><span class="cHBar"><i></i></span><b></b></div>';
+  const bk=H.querySelector(".cHBack");bk.hidden=isSolo()||me;bk.onclick=()=>$("cliBack").click();H.querySelector(".cHIni").textContent=(name.trim()[0]||"?").toUpperCase();H.querySelector("h1").textContent=name;
+  const sb=[sub,dl].filter(Boolean).join(" · ");H.querySelector(".cHSub").textContent=sb;H.querySelector(".cHSub").hidden=!sb;
+  const w=weekCount(cl),t=wkOf(p),tot=Math.max(t,w.done+w.todo);H.querySelector(".cHWk b").textContent=t?w.done+" di "+t+" questa settimana":w.done+" fatti · "+w.todo+" da fare questa settimana";H.querySelector(".cHBar i").style.width=(tot?Math.min(100,w.done/tot*100):0)+"%"}
+function mtdGo(txt){const cs=[...$("cPaneMetodo").querySelectorAll(".card.mtd")];const i=cs.findIndex(c=>(c.querySelector(":scope>.lbl")?.textContent||"").includes(txt));if(i>=0){mtdOpen.add(i);try{mtdFold()}catch(e){}}setCPane("metodo");scrollTo(0,0);if(i>=0)setTimeout(()=>cs[i].scrollIntoView({behavior:"smooth",block:"start"}),60)}
+function renderMet(){const M=$("cMet"),nm=cliCur;if(!M)return;M.innerHTML="";if(!nm)return;const me=nm==="__me",p=cliProfiles()[nm]||{},name=me?"il tuo brand":nm;
+  const h=document.createElement("span");h.className="cSecH";h.textContent="Il metodo di "+name;M.append(h);const W=document.createElement("div");W.className="cList";M.append(W);
+  const ser=(p.rubriche||[]).filter(r=>r.on!==false).length,nw=me||isSolo()?0:(()=>{try{return newOf(nm)}catch(e){return 0}})();
+  const rows=[["Posizionamento e scheda",p.pos?"":"da creare",()=>{setCPane("scheda");scrollTo(0,0)}],["Le serie",ser?ser+(ser===1?" attiva":" attive"):"",()=>mtdGo("Le serie")],["Risultati e come scrivi tu","",()=>mtdGo("Instagram")]];
+  if(!me&&!isSolo())rows.push(["Area cliente",nw?{b:nw+(nw===1?" nuovo":" nuovi")}:"",()=>{const P=$("cPaneCrea");P.classList.toggle("inbOn");if(P.classList.contains("inbOn")){const d=$("cInbox").querySelector("details");if(d)d.open=true;setTimeout(()=>$("cInbox").scrollIntoView({behavior:"smooth",block:"start"}),40)}}]);
+  rows.forEach(([t,x,fn])=>{const r=document.createElement("button");r.type="button";r.className="cLi";r.innerHTML='<span><b></b></span>';r.querySelector("b").textContent=t;if(x){const e=document.createElement(x.b?"b":"small");e.className=x.b?"ogTag cBadge":"cMetX";e.textContent=x.b||x;r.append(e)}r.insertAdjacentHTML("beforeend",CHEV);r.onclick=fn;W.append(r)})}
 function cPanel(t){const I=$("cIdeasBox"),S=$("stBox"),G=$("shotBox");const showI=t==="idee"&&I.hidden,showS=t==="storie"&&S.hidden,showG=t==="girare"&&G.hidden;I.hidden=!showI;S.hidden=!showS;G.hidden=!showG;if(showG)renderShotPanel();
   $("cTiles").querySelectorAll(".cTile").forEach(b=>b.classList.toggle("on",(b.dataset.t==="idee"&&showI)||(b.dataset.t==="storie"&&showS)||(b.dataset.t==="girare"&&showG)));(showI?I:showS?S:showG?G:null)?.scrollIntoView({behavior:"smooth",block:"start"})}
 let preCli=null;
-$("cTiles").querySelectorAll(".cTile").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==="nuovo"){preCli=cliCur==="__me"?"":cliCur;show("home");newOpen();$("status").textContent=preCli?"Registra o scrivi: il contenuto sarà per "+preCli+".":"Registra o scrivi il tuo contenuto.";scrollTo(0,0);return}cPanel(t)});
+$("cTiles").querySelectorAll(".cTile").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==="cal"){$("cCal").click();return}if(t==="chat"){setCPane("chat");scrollTo(0,0);return}if(t==="nuovo"){preCli=cliCur==="__me"?"":cliCur;show("home");newOpen();$("status").textContent=preCli?"Registra o scrivi: il contenuto sarà per "+preCli+".":"Registra o scrivi il tuo contenuto.";scrollTo(0,0);return}cPanel(t)});
 $("cCal").onclick=()=>{calCli=cliCur&&cliCur!=="__me"?cliCur:"";raw.set("calCli",calCli);calDay="";show("cal")};
-$("cliBack").onclick=()=>{cliCur=null;$("cliEdit").hidden=true;$("cliHome").hidden=false;$("cIdeasBox").hidden=true;$("stBox").hidden=true;$("shotBox").hidden=true;renderClients();scrollTo(0,0)};
+$("cliBack").onclick=()=>{if($("cliEdit").classList.contains("cSub")){setCPane("crea");scrollTo(0,0);return}cliCur=null;$("cPaneCrea").classList.remove("inbOn");$("cliEdit").hidden=true;$("cliHome").hidden=false;$("cIdeasBox").hidden=true;$("stBox").hidden=true;$("shotBox").hidden=true;renderClients();scrollTo(0,0)};
 $("cGoPos").onclick=()=>{setCPane("scheda");$("posMore").open=true;$("cGen").click()};
 $("cCreate").onclick=()=>{const nm=$("cName").value.trim(),ni=$("cNiche").value.trim();if(!nm){$("cStat").textContent="Scrivi il nome del brand.";$("cName").focus();return}if(!ni){$("cStat").textContent="Scrivi di cosa si occupa.";$("cNiche").focus();return}
   if(cliProfiles()[nm]){$("cStat").textContent="Hai già un brand con questo nome.";return}if(!saveClient())return;editClient(nm,"crea");$("cGen").click()};
@@ -3974,6 +4027,14 @@ Rispondi solo con JSON {"durata":"es. 35 secondi","musica":"che tipo di musica e
       gs.textContent="✓ Video montato. Guardalo qui sopra: se ti va bene salvalo e caricalo."+(ext==="webm"?" Nota: questo telefono lo salva in formato WebM; se Instagram non lo accetta, aprilo in CapCut ed esportalo.":"")}
     catch(e){gs.textContent=errMsg(e)}finally{go.disabled=false;bar.hidden=true;try{wl&&wl.release()}catch{}}};
   renderSubs();renderEd();renderEdBtn();renderMain();return d}
+function fotoList(t){const R=[];let st="",nx=false;String(t||"").split("\n").forEach(l=>{const x=l.trim();let m=x.match(/^STORIA\s*(\d+)/i);if(m){st="Storia "+m[1];nx=false;return}if(/DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI/i.test(x)){nx=/DA GIRARE/i.test(x);st="";const r=x.split(":").slice(1).join(":").trim();if(nx&&r&&!/^niente/i.test(r))R.push({s:"Prossima volta",t:r,nx:1});return}if(nx){const r=x.replace(/^[-•·\d.)\s]+/,"").trim();if(r)R.push({s:"Prossima volta",t:r,nx:1});return}m=x.match(/^(?:📷\s*)?Cosa (?:mostrare|mettere|fotografare)\s*:\s*(.+)/i);if(m&&st)R.push({s:st,t:m[1].trim()})});return R}
+function fotoCard(n){const F=fotoList(n.out?.storie);if(!F.length)return null;const ok=n.fotoOk||{},now=F.filter(x=>!x.nx),nx=F.filter(x=>x.nx);const d=document.createElement("article");d.className="card shotCard fotoCard";const done=now.filter((x,i)=>ok[i]).length;
+  d.innerHTML='<div class="shotHead"><b>📷 Cosa fotografare</b><span></span></div><p class="help" style="margin:0">Le foto e i video da fare col telefono, in verticale. Spunta man mano.</p><div class="shotBar"><i></i></div><div class="shotList"></div>';
+  d.querySelector(".shotHead span").textContent=now.length&&done===now.length?"✓ Tutto fatto":done+" su "+now.length;d.querySelector(".shotBar i").style.width=(now.length?done/now.length*100:0)+"%";
+  const L=d.querySelector(".shotList");const row=(x,key,on)=>{const r=document.createElement("div");r.className="shotRow"+(on?" done":"");const id="ft"+n.id+"_"+key;r.innerHTML='<input type="checkbox"><label><b></b> </label>';const cb=r.querySelector("input"),lb=r.querySelector("label");cb.id=id;lb.htmlFor=id;cb.checked=on;lb.querySelector("b").textContent=x.s+":";lb.append(x.t);cb.onchange=()=>{n.fotoOk=Object.assign({},n.fotoOk||{},{[key]:cb.checked});saveNote(n);openNote(n,true)};return r};
+  now.forEach((x,i)=>L.append(row(x,i,!!ok[i])));
+  if(nx.length){const h=document.createElement("p");h.className="help fotoNx";h.textContent="Da fare al prossimo shooting, per altre storie:";L.append(h);nx.forEach((x,i)=>L.append(row({s:"Extra",t:x.t},"x"+i,!!ok["x"+i])))}
+  return d}
 function shotsCard(n){const d=document.createElement("article");d.className="card shotCard";const S=n.shots||[];
   if(!S.length){d.innerHTML='<div class="shotHead"><b>🎬 Riprese da fare</b></div><p class="help" style="margin:0">La lista di cosa girare per questo reel, da spuntare mentre registri.</p><button class="btn ghost" type="button">🎬 Prepara la lista delle riprese</button>';const b=d.querySelector("button");b.onclick=()=>makeShots(n,b);return d}
   const done=S.filter(x=>x.done).length;d.innerHTML='<div class="shotHead"><b>🎬 Riprese da fare</b><span></span></div><div class="shotBar"><i></i></div><div class="shotList"></div><div class="shotAddBox"><div class="shotOpts"><select class="shType" aria-label="Tipo di ripresa"></select><select class="shPos" aria-label="Dove la metto"></select></div><div class="shotAdd"><input type="text" placeholder="Aggiungi una ripresa tua"><button class="btn sm" type="button">+ Aggiungi</button></div></div><div class="shotMeta"><button type="button" class="redo">↻ Rifai la lista dallo script</button></div>';
@@ -4057,7 +4118,7 @@ function todoCard(n){const tasks=ensureTasks(n),done=tasks.filter(x=>x.done).len
   d.querySelector(".btn").onclick=add;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};
   return d}
 function openNote(n,keepScroll){cur=n;$("dSeg").querySelector("button").click();$("aStatus").textContent="";$("dStatus").textContent="";$("del").textContent="Elimina";$("dOrg").hidden=false;
-  document.body.classList.toggle("isLink",typeOf(n)==="link");renderHead();$("dOut").innerHTML="";if(typeOf(n)==="link"){try{renderDSide(n)}catch(e){}$("dOut").append(linkCard(n));if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail");return}if(n.idea&&!Object.keys(n.out||{}).length)$("dOut").append(ideaCard(n));else if(n.slot&&!Object.keys(n.out||{}).length)$("dOut").append(slotCard(n));if(n.thumbs?.some(Boolean)){const T=document.createElement("div");T.className="nThumbs";n.thumbs.forEach((u,i)=>{if(!u)return;const f=document.createElement("figure");f.innerHTML='<img alt=""><span></span><button type="button" aria-label="Togli la foto">✕</button>';f.querySelector("img").src=u;f.querySelector("span").textContent="Foto "+(i+1);f.querySelector("button").onclick=()=>rmThumb(n,i);T.append(f)});$("dOut").append(T)}for(const k of orderedOut(n)){if(k==="todo"&&hasTodo(n))continue;const c=outCard(k,n.out[k],n);c.el.dataset.k=k;$("dOut").append(c.el)}if(hasTodo(n))$("dOut").append(todoCard(n));if(adsOk(n))$("dOut").append(adsCard(n));if(typeOf(n)==="contenuto"&&reelOf(n)){$("dOut").append(shotsCard(n))}else if(typeOf(n)!=="contenuto"){const b=document.createElement("button");b.className="btn ghost big todoMake";b.textContent="☑️ Crea la lista delle cose da fare";b.onclick=()=>makeTodo(n,b);$("dOut").append(b)}$("dOrig").textContent=n.tr;renderAudio(n);try{renderDSide(n)}catch(e){console.warn(e)}if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail")}
+  document.body.classList.toggle("isLink",typeOf(n)==="link");renderHead();$("dOut").innerHTML="";if(typeOf(n)==="link"){try{renderDSide(n)}catch(e){}$("dOut").append(linkCard(n));if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail");return}if(n.idea&&!Object.keys(n.out||{}).length)$("dOut").append(ideaCard(n));else if(n.slot&&!Object.keys(n.out||{}).length)$("dOut").append(slotCard(n));if(n.thumbs?.some(Boolean)){const T=document.createElement("div");T.className="nThumbs";n.thumbs.forEach((u,i)=>{if(!u)return;const f=document.createElement("figure");f.innerHTML='<img alt=""><span></span><button type="button" aria-label="Togli la foto">✕</button>';f.querySelector("img").src=u;f.querySelector("span").textContent="Foto "+(i+1);f.querySelector("button").onclick=()=>rmThumb(n,i);T.append(f)});$("dOut").append(T)}if(n.out?.storie){const fc=fotoCard(n);if(fc)$("dOut").append(fc)}for(const k of orderedOut(n)){if(k==="todo"&&hasTodo(n))continue;const c=outCard(k,n.out[k],n);c.el.dataset.k=k;$("dOut").append(c.el)}if(hasTodo(n))$("dOut").append(todoCard(n));if(adsOk(n))$("dOut").append(adsCard(n));if(typeOf(n)==="contenuto"&&reelOf(n)){$("dOut").append(shotsCard(n))}else if(typeOf(n)!=="contenuto"){const b=document.createElement("button");b.className="btn ghost big todoMake";b.textContent="☑️ Crea la lista delle cose da fare";b.onclick=()=>makeTodo(n,b);$("dOut").append(b)}$("dOrig").textContent=n.tr;renderAudio(n);try{renderDSide(n)}catch(e){console.warn(e)}if(keepScroll){const y=scrollY;show("detail");scrollTo(0,y)}else show("detail")}
 
 async function makeTodo(n,b){b.disabled=true;b.textContent="Sto preparando la lista…";try{const src=[Object.entries(n.out).filter(([k])=>k!=="todo").map(([,v])=>v)[0]||"",n.tr].join("\n\n");n.tasks=await extractTasks(src);syncTodo(n);saveNote(n);if(cur===n)openNote(n,true)}catch(e){b.disabled=false;b.textContent="☑️ Crea la lista delle cose da fare";$("dStatus").textContent=errMsg(e)}}
 /* Contenuti: risultati, pagella, gobbo, settimana */
@@ -4594,7 +4655,7 @@ const portalUrl=p=>location.origin+"/area?k="+p.token;
 function newTok(){const A="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint8Array(24);crypto.getRandomValues(a);return[...a].map(x=>A[x%A.length]).join("")}
 async function inboxRename(a,b){if(!user||!PORTALS)return;try{await sb.from("portals").update({client:b}).eq("client",a);await sb.from("inbox").update({client:b}).eq("client",a);PORTALS.forEach(p=>{if(p.client===a)p.client=b});(INBOX||[]).forEach(x=>{if(x.client===a)x.client=b})}catch(e){console.warn(e)}}
 const inbDate=t=>{const d=new Date(t);return d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" alle "+d.toTimeString().slice(0,5)};
-async function renderInbox(){const B=$("cInbox"),cl=cliCur;if(!B)return;if(isSolo()||!cl||cl==="__me"){B.hidden=true;return}B.hidden=false;
+async function renderInbox(){try{renderMet()}catch(e){}const B=$("cInbox"),cl=cliCur;if(!B)return;if(isSolo()||!cl||cl==="__me"){B.hidden=true;return}B.hidden=false;
   if(!user){B.innerHTML='<p class="help" style="margin:0">📥 Entra con la tua email per ricevere il materiale dai clienti.</p>';return}
   if(!INBOX){B.innerHTML='<p class="help" style="margin:0">📥 Carico il materiale del cliente…</p>';if(!await loadInbox()){B.innerHTML='<p class="help" style="margin:0">📥 Non riesco a caricare il materiale del cliente. Riprova più tardi.</p>';return}if(cliCur!==cl)return}
   const items=inboxOf(cl),nw=items.filter(x=>!x.seen).length,P=portalOf(cl);
