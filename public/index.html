@@ -1224,6 +1224,32 @@ body.dvm.dvNoList .filters{display:none!important}
   #v-cal[data-v=ag]>#wkNav b{font-size:16px;font-weight:700}
   #v-cal[data-v=ag] #calSide>*{order:5}#v-cal[data-v=ag]>#calAgV{order:3}#v-cal[data-v=ag] #calSide>#calSideLeg{display:none}
 }
+/* Nota aperta come documento (21 dic) */
+#v-detail.nt :is(#dSeg,#dActs,.todoMake,#remLine){display:none!important}
+#v-detail.nt:not(.ntAlt) :is(#dMore,#moreSlot){display:none!important}
+#v-detail.nt #dHead.ntHead{gap:10px}
+.ntMeta{margin:4px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}.ntTy{display:inline-flex;align-items:center;gap:6px;color:#2f6fdb;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px}.ntTy::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f6fdb}
+.ntTitle{display:flex;align-items:flex-start;gap:12px}.ntTitle h3{flex:1;min-width:0;font-size:27px!important;font-weight:800;letter-spacing:-.4px;line-height:1.2!important}
+.ntTick{flex:none;width:28px;height:28px;margin-top:3px;border-radius:50%;border:2px solid #b9c2bd;background:#fff;cursor:pointer;padding:0;display:grid;place-items:center}.ntTick:hover{border-color:var(--accent)}
+.ntTick.on{background:var(--accent);border-color:var(--accent)}.ntTick.on::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+#dHead.ntHead .pills{gap:6px}#dHead.ntHead .pills .pill{font-size:13px;font-weight:700;padding:5px 11px;min-height:0}
+#dHead.ntHead .tagBtn{background:var(--accent-soft);color:var(--accent-strong);border-color:transparent}
+.ntCli{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line)}.ntCli i{width:9px;height:9px;border-radius:50%}
+.ntRem{background:#fdf3e1!important;color:#8a5a12!important;border-color:transparent!important}.ntRem.late{background:#fdecec!important;color:#b42323!important}
+#v-detail.nt #dOut{gap:22px}
+#v-detail.nt #dOut>article.card{border:0;background:none;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:8px}
+#v-detail.nt #dOut>article.card:not(:first-child){border-top:1px solid var(--line);border-radius:0;padding-top:18px}
+#v-detail.nt #dOut>article.card .head .fmt{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+#v-detail.nt #dOut>article.card:first-child:not(.todoCard)>.head{order:3;justify-content:flex-end}#v-detail.nt #dOut>article.card:first-child:not(.todoCard)>.head .fmt{display:none}
+#v-detail.nt #dOut>article.card .hBtns .btn{border:0;background:none;box-shadow:none;color:var(--muted);font-weight:600;padding:4px 8px;min-height:32px}#v-detail.nt #dOut>article.card .hBtns .btn:hover{color:var(--accent-strong)}
+#v-detail.nt #dOut .txt{font-size:16.5px;line-height:1.6}
+#v-detail.nt .todoCard .fmt{color:var(--muted)!important}
+#v-detail.nt .todoCard .todo input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border-radius:50%;border:2px solid #b9c2bd;margin:0;cursor:pointer;display:grid;place-items:center;background:#fff}
+#v-detail.nt .todoCard .todo input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}#v-detail.nt .todoCard .todo input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.ntLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0}.ntLinks button{border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#cfd6d2}.ntLinks button:hover{color:var(--accent-strong)}
+#v-detail.nt #comBox{order:0}
+#v-detail.nt .todoCard .todoProg{color:var(--muted)}#v-detail.nt .todoCard .row .btn{background:var(--accent)}
+@media(min-width:980px){section#v-detail.app.nt:not(.dsl){max-width:860px!important}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1336,7 +1362,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 
   <!-- DETTAGLIO -->
   <section id="v-detail" class="app" style="gap:14px" hidden>
-    <div class="dTop"><button class="back dBack" id="dBack" type="button">‹ Home</button><span class="dTopSp"></span><button type="button" class="dTopB" id="dGob" hidden aria-label="Apri il gobbo" title="Gobbo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button><button type="button" class="dTopB" id="dDots" hidden aria-label="Stato, opzioni e altro" title="Stato, opzioni e altro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><nav class="dSide" id="dSide" hidden aria-label="Contenuti"></nav>
+    <div class="dTop"><button class="back dBack" id="dBack" type="button">‹ Home</button><span class="dTopSp"></span><button type="button" class="dTopB" id="dGob" hidden aria-label="Apri il gobbo" title="Gobbo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button><button type="button" class="dTopB" id="dShr" hidden aria-label="Condividi" title="Condividi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg></button><button type="button" class="dTopB" id="dBell" hidden aria-label="Promemoria" title="Promemoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg></button><button type="button" class="dTopB" id="dDots" hidden aria-label="Stato, opzioni e altro" title="Stato, opzioni e altro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><nav class="dSide" id="dSide" hidden aria-label="Contenuti"></nav>
     <button class="homeBtn" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Tutte le note</button>
     <div class="note" style="cursor:default" id="dHead"></div>
     <div class="altHead" id="altHead"><button type="button" class="btn ghost sm" id="altBack">‹ Torna al testo</button><b>Stato, opzioni e altro</b></div>
@@ -1533,7 +1559,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · nuovo calendario</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · nota come documento</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3690,7 +3716,7 @@ function noteCard(n,el){
   (n.tags||[]).forEach(t=>{const s=document.createElement("span");s.className="pill tagLink";s.textContent="#"+faseLbl(t);s.title="Mostra le note con #"+t;s.onclick=e=>{if(el.id==="dHead")return;e.stopPropagation();e.preventDefault();setTag(t);$("tagChip").scrollIntoView({block:"center",behavior:"smooth"})};el.querySelector(".pills").append(s)});
 }
 const haystack=n=>[n.title,n.tr,...Object.values(n.out),...(n.tags||[]),n.client||""].join(" ").toLowerCase();
-function opCliSet(){try{const O=$("opCli"),N=$("opCliNow"),has=!!(cur&&cur.client);O.classList.toggle("has",has);N.hidden=!has;if(has)N.querySelector("b").textContent=cur.client;$("opCliCh").onclick=()=>{O.classList.remove("has");N.hidden=true}}catch(e){console.warn(e)}}
+function opCliSet(){try{const O=$("opCli"),N=$("opCliNow"),has=!!(cur&&cur.client);O.classList.toggle("has",has);N.hidden=!has;if(has){N.querySelector("b").textContent=cur.client;N.querySelector("span").firstChild.textContent=typeOf(cur)==="contenuto"?"Questo contenuto è di ":"Questa nota è di "}$("opCliCh").onclick=()=>{O.classList.remove("has");N.hidden=true}}catch(e){console.warn(e)}}
 function apOk(n){const t=typeOf(n);return(t==="nota"||t==="link")&&(!apSub||t===apSub)}
 function renderList(){const cOnly=tfilter==="contenuto";try{let X=$("ntCli");if(X)X.remove();document.body.classList.remove("ntF");if(tfilter==="nota"||tfilter==="link"){apSub=tfilter;tfilter="appunti"}if(tfilter==="appunti"&&!showArch){X=document.createElement("div");X.id="ntCli";X.className="ntFlt";{const G=document.createElement("div");G.className="apSeg";G.setAttribute("role","group");G.setAttribute("aria-label","Quali appunti");[["","Tutti"],["nota","Note"],["link","Link"]].forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",apSub===v);if(v)b.append(snIc(v));b.append(t);b.onclick=()=>{apSub=v;gfilter="";try{renderTagFilter()}catch{}renderList()};G.append(b)});X.append(G)}
     if(clientsOn()&&clients().length)X.append(cliPickRow(cfilter,v=>{cfilter=v;const F=$("clientFilter");if(F)F.value=v;renderList()}));
@@ -3781,13 +3807,30 @@ function renderHead(){noteCard(cur,$("dHead"));$("dHead").querySelector("p").rem
     b.onclick=e=>{if(held){e.preventDefault();held=false;return}stop();setTag(t);show("home");$("tagChip").scrollIntoView({block:"center"})};P.append(b)});
   {const n=cur,k=typeOf(n)==="contenuto"&&mainKey(n);if(k&&n.check&&n.check.k===k){const v=n.check.voto|0,pl=document.createElement("span");pl.className="pill votePill"+(v>=8?" ok":"");pl.textContent="⭐ Voto "+v+"/10";pl.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(pl)}if(n.rev&&REV_P[n.rev.status]){const rp=document.createElement("span");rp.className="pill revPill rv-"+n.rev.status;rp.textContent=REV_P[n.rev.status];rp.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(rp)}}
   {const H=$("dHead"),n=cur,isC=typeOf(n)==="contenuto";H.classList.toggle("docHead",isC);if(isC){const st=stOf(n),late=!!n.pub&&n.pub<today()&&!isPub(n)&&!n.memo,sp=document.createElement("span");sp.className="pill st-"+st+(late?" late":"");sp.textContent=late?"In ritardo":ST[st];sp.onclick=()=>setCTab("stato");P.prepend(sp);
-    const m=document.createElement("p");m.className="dMeta";m.textContent=[n.client,fmtOfN(n),obOfN(n),n.pub?"esce "+new Date(n.pub+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"short"}):"senza giorno"].filter(Boolean).join(" · ");H.querySelector("h3").after(m)}}
+    const m=document.createElement("p");m.className="dMeta";m.textContent=[n.client,fmtOfN(n),obOfN(n),n.pub?"esce "+new Date(n.pub+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"short"}):"senza giorno"].filter(Boolean).join(" · ");H.querySelector("h3").after(m)}
+    else if(typeOf(n)==="nota")ntHead(H,n,P)}
   const T=$("dType");T.innerHTML="";Object.entries(TYPES).forEach(([k,t])=>{if(k==="contenuto"&&mode!=="creator"&&typeOf(cur)!=="contenuto")return;if((k==="link")!==(typeOf(cur)==="link"))return;const o=document.createElement("option");o.value=k;o.textContent=t.n;T.append(o)});T.value=typeOf(cur);const TC=$("dTypeChips");TC.innerHTML="";[...T.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip typeChip";b.textContent=o.textContent;b.style.setProperty("--c",TYPES[o.value].color);b.setAttribute("aria-pressed",o.value===T.value);b.onclick=()=>{if(T.value===o.value)return;T.value=o.value;T.dispatchEvent(new Event("change"))};TC.append(b)});$("dTypeRow").hidden=T.options.length<2;
   $("archBtnD").textContent=cur.arch?"✓ Fatta · riapri":"◯ Segna come fatta";$("archBtnD").hidden=typeOf(cur)==="contenuto"&&!cur.arch;$("dClient").value=cur.client||"";cliChips($("dClient"),c=>{cur.client=c;saveNote(cur);renderHead();opCliSet()});opCliSet();const isC=typeOf(cur)==="contenuto";$("dStBox").hidden=!isC;if(isC){document.querySelectorAll(".stBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===(cur.st||"idea")));$("dPub").value=cur.pub||""}renderMore();if(isC)renderCTools()}
 document.querySelectorAll(".stBtns button").forEach(b=>b.onclick=()=>{cur.st=b.dataset.s;if(isFatto(cur)&&!cur.pub)cur.pub=today();saveNote(cur);renderHead()});
 $("dPub").onchange=e=>{cur.pub=e.target.value||"";saveNote(cur);renderHead()};
 $("dType").onchange=e=>{cur.type=e.target.value;saveNote(cur);openNote(cur,true)};
 $("dClient").onchange=e=>{cur.client=e.target.value.trim();e.target.dataset.new="";saveNote(cur);renderHead()};
+/* Nota aperta come documento (21 dic) */
+function ntHead(H,n,P){H.classList.add("docHead","ntHead");const m=document.createElement("p");m.className="ntMeta";const ty=document.createElement("span");ty.className="ntTy";ty.textContent="Nota";{const d=new Date(n.at);m.append(ty," · "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+", "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}))}
+  const h3=H.querySelector("h3"),T=document.createElement("div");T.className="ntTitle";const t=document.createElement("button");t.type="button";t.className="ntTick"+(n.arch?" on":"");t.setAttribute("aria-label",n.arch?"Fatta: tocca per riaprirla":"Segna come fatta");t.title=t.getAttribute("aria-label");
+  t.onclick=()=>{setArch(n,!n.arch);renderHead();$("dStatus").textContent=n.arch?"✓ Segnata come fatta. Tocca di nuovo il cerchio per riaprirla.":""};h3.before(T);T.append(t,h3);T.before(m);
+  if(n.rem&&!n.rem.done){const r=document.createElement("button");r.type="button";r.className="pill ntRem"+(remDue(n)?" late":"");r.textContent=remLbl(n.rem.at).replace(/^./,c=>c.toUpperCase());r.onclick=()=>openRem(n);P.prepend(r)}
+  if(n.client&&clientsOn()){const c=document.createElement("button");c.type="button";c.className="pill ntCli";const d=document.createElement("i");d.style.background=ogCol(n.client);c.append(d,n.client);c.title="Cambia brand";c.onclick=()=>ntAlt(true);P.prepend(c)}}
+function ntAlt(on){const V=$("v-detail");V.classList.toggle("ntAlt",on);if(on){$("dMore").open=true;setTimeout(()=>$("moreSlot").scrollIntoView({behavior:"smooth",block:"start"}),40)}}
+function ntLinks(n){let L=$("ntLinks");if(!L){L=document.createElement("p");L.id="ntLinks";L.className="ntLinks"}$("dOut").after(L);L.innerHTML="";const nc=(n.com||[]).length,orig=!$("dOrigBox").hidden;
+  if(n.tr&&n.tr.trim()){const a=document.createElement("button");a.type="button";a.textContent=orig?"‹ Torna alla nota":"Vedi cosa avevi detto";a.onclick=()=>{$("dSeg").querySelectorAll("button")[orig?0:1].click();ntLinks(n)};L.append(a)}
+  const c=document.createElement("button");c.type="button";c.textContent=nc?nc+(nc===1?" commento":" commenti"):"Aggiungi un commento";c.onclick=()=>{$("comBox").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>$("comText").focus(),300)};L.append(c)}
+async function noteAsk(t){const n=cur;if(!n||askBusy)return;const k=mainKey(n);if(!k){$("askTa").focus();return}if(!t){$("askTa").focus();$("askSt").textContent="Scrivi o detta cosa cambiare o aggiungere.";return}
+  n.undoV={k,txt:n.out[k],at:Date.now()};askLock(true,"Sto cambiando la nota…");let ok=false;
+  try{const{text}=await sampleFn(`${M().writer} Riscrivi questa nota seguendo la richiesta dell'autore. Se la richiesta aggiunge informazioni, mettile nel punto giusto. Non inventare fatti, nomi o numeri. Tieni lo stesso tono e la stessa lunghezza, a meno che la richiesta non dica altro.${langRule()} Rispondi solo con il testo finale in italiano, senza preamboli né markdown.\n\nRICHIESTA:\n${t}\n\nNOTA:\n${n.out[k]}`);
+    if(text.trim()){n.out[k]=text.trim();n.fid={};saveNote(n);ok=true}}
+  catch(e){$("dStatus").textContent=errMsg(e)}
+  finally{if(!ok)delete n.undoV;askLock(false);if(ok&&cur===n){$("askTa").value="";fitAsk();openNote(n,true);$("dStatus").textContent="✓ Nota cambiata. Se non ti piace: Torna alla versione di prima."}}}
 function renderMore(){$("moreLbl").textContent=typeOf(cur)==="contenuto"?"Da questo contenuto crea anche":"Crea anche da questa nota";const M2=$("moreChips");M2.innerHTML="";const list0=fmts().filter(k=>!(k in cur.out)&&k!=="todo"),list=typeOf(cur)==="contenuto"?[...list0.filter(k=>SOCIAL.includes(k)),...list0.filter(k=>!SOCIAL.includes(k))]:list0.filter(k=>!SOCIAL.includes(k));$("moreFmt").hidden=!list.length;
   const PRIO=typeOf(cur)==="contenuto"?["ganci","reel","carosello","newsletter"]:["email","riassunto","verbale","todo"],sorted=[...PRIO.filter(k=>list.includes(k)),...list.filter(k=>!PRIO.includes(k))];
   const mk=k=>{const b=document.createElement("button");b.className="chip";b.textContent="+ "+FORMATS[k].n;b.onclick=()=>addFormat(k,b);return b};
@@ -4096,13 +4139,19 @@ function verBack(n){const v=(n.vers||[]).at(-1);if(!v)return;const curV={out:n.o
 function undoDo(n,u){if(u.t==="ver"){if(confirm("Torno alla versione di prima ("+fmtNice((n.vers||[]).at(-1)?.f)+")? Quella di adesso resta da parte."))verBack(n);return}
   const x=n.undoV;if(!x)return;n.out[x.k]=x.txt;if(x.check)n.check=x.check;else delete n.check;if(x.shots)n.shots=x.shots;delete n.undoV;saveNote(n);openNote(n,true);$("dStatus").textContent="Ho rimesso la versione di prima."}
 function fitAsk(){const t=$("askTa");t.style.height="auto";t.style.height=Math.min(160,t.scrollHeight)+"px"}
-function renderAsk(){const A=$("askBar"),n=cur;if(!A)return;const ok=!!n&&typeOf(n)==="contenuto"&&$("v-detail").dataset.ct==="doc"&&!n.memo&&!unwritten(n)&&!!mainKey(n);A.hidden=!ok;if(!ok)return;$("askTa").placeholder=isDesk()?"Chiedi a Dictax di cambiare qualcosa… es. «parla dello sconto»":"Chiedi di cambiare qualcosa…";const C=$("askChips");C.innerHTML="";if(askBusy)return;
+function renderAsk(){const A=$("askBar"),n=cur;if(!A)return;if(n&&typeOf(n)==="nota"){const ok=!!mainKey(n);A.hidden=!ok;if(!ok)return;$("askTa").placeholder="Chiedi di cambiarla o aggiungi…";const C=$("askChips");C.innerHTML="";if(askBusy)return;
+    const chip=(t,f)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=f;C.append(b)},pb=()=>document.createElement("button");
+    if(n.undoV&&n.undoV.k===mainKey(n))chip("↩︎ Torna alla versione di prima",()=>undoDo(n,{t:"fix"}));
+    const add=(k,l)=>{if(!(k in n.out)&&FORMATS[k])chip(l,async()=>{askLock(true,"Sto scrivendo: "+l.toLowerCase()+"…");try{await addFormat(k,pb())}finally{askLock(false)}})};
+    add("email","Fanne un'email");add("riassunto","Riassunto");if(!hasTodo(n))chip("Lista delle cose da fare",async()=>{askLock(true,"Sto preparando la lista…");try{await makeTodo(n,pb())}finally{askLock(false)}});
+    chip("Rendila più chiara",()=>noteAsk("Rendila più chiara e ordinata: frasi corte, a capo dove serve, stessi fatti."));add("verbale","Verbale");return}
+  const ok=!!n&&typeOf(n)==="contenuto"&&$("v-detail").dataset.ct==="doc"&&!n.memo&&!unwritten(n)&&!!mainKey(n);A.hidden=!ok;if(!ok)return;$("askTa").placeholder=isDesk()?"Chiedi a Dictax di cambiare qualcosa… es. «parla dello sconto»":"Chiedi di cambiare qualcosa…";const C=$("askChips");C.innerHTML="";if(askBusy)return;
   const chip=(t,f)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=f;C.append(b)};const k=mainKey(n),c=n.check&&n.check.k===k?n.check:null;
   const u=undoOf(n);if(u)chip("↩︎ Torna alla versione di prima",()=>undoDo(n,u));if(c&&c.voto<8)chip("✨ Miglioralo",()=>askRun(""));
   chip("Più corto",()=>askRun("Fallo più corto: togli quello che non serve e tieni il senso."));if(!/^storie/.test(baseK(k)))chip("Cambia il gancio",()=>askRun("Cambia solo il gancio (l'apertura): uno diverso, semplice e più forte. Il resto lascialo uguale."));
   const cf=curFmt(n),fk=isSolo()?"__me":(n.client||"");if(!n.stw&&FMT3.some(([x])=>x===cf))FMT3.filter(([x])=>x!==cf&&(x==="carosello"?fmtOkCar(fk):fmtOk(fk).includes(x))).forEach(([x,l])=>chip("Fallo "+l.toLowerCase(),()=>{if(confirm("Riscrivo questa idea come "+l+"? La versione di adesso resta da parte e ci torni con un tocco."))askFmt(n,x,l)}))}
 function askLock(on,msg){askBusy=on;$("askTa").disabled=on;$("askGo").disabled=on;$("askMic").disabled=on;$("askSt").textContent=msg||"";$("askBar").classList.toggle("busy",on);renderAsk()}
-async function askRun(t){const n=cur;if(!n||askBusy)return;const k=mainKey(n);if(!k)return;if(!t&&!(n.check&&n.check.k===k)){$("askTa").focus();return}
+async function askRun(t){const n=cur;if(!n||askBusy)return;if(typeOf(n)==="nota")return noteAsk(t);const k=mainKey(n);if(!k)return;if(!t&&!(n.check&&n.check.k===k)){$("askTa").focus();return}
   n.undoV={k,txt:n.out[k],check:n.check||null,shots:n.shots||null,at:Date.now()};askLock(true,t?"Sto cambiando il contenuto come mi hai chiesto…":"Lo miglioro con i consigli del voto…");const pb=document.createElement("button");
   try{await fixContent(n,pb,t)}finally{if(n.undoV&&n.out[k]===n.undoV.txt){delete n.undoV;saveNote(n)}askLock(false);if(pb.disabled&&cur===n){$("askTa").value="";fitAsk()}}}
 async function askFmt(n,x,l){if(askBusy)return;askLock(true,"Lo riscrivo come "+l+"…");const pb=document.createElement("button");try{await switchFmt(n,x,pb)}finally{askLock(false)}}
@@ -4117,9 +4166,10 @@ let askMr=null;$("askMic").onclick=async()=>{const b=$("askMic"),St=$("askSt");i
   askMr.start(1000);b.classList.add("recOn");St.textContent="Ti ascolto… tocca di nuovo il microfono quando hai finito."};
 /* 📄 Contenuto come documento (20 dic): due modi, "doc" (il testo pulito) e "altro" (stato, opzioni, ads, commenti dietro ⋯) */
 function setCTab(t){const V=$("v-detail");if(t==="gobbo"){$("gobboBtn").click();t="doc"}t=t==="stato"||t==="ads"||t==="altro"?"altro":"doc";const ch=V.dataset.ct!==t;ctab=t;V.dataset.ct=t;if(t==="altro"){$("dMore").open=true;if(ch)scrollTo(0,0)}if($("dOrigBox").hidden===false&&t!=="doc")$("dSeg").querySelector("button").click();try{renderAsk()}catch(e){console.warn(e)}}
-$("dDots").onclick=()=>setCTab(ctab==="altro"?"doc":"altro");$("altBack").onclick=()=>{setCTab("doc");scrollTo(0,0)};$("dGob").onclick=()=>$("gobboBtn").click();
+$("dDots").onclick=()=>{if($("v-detail").classList.contains("nt")){ntAlt(!$("v-detail").classList.contains("ntAlt"));return}setCTab(ctab==="altro"?"doc":"altro")};$("dShr").onclick=()=>$("share").click();$("dBell").onclick=()=>cur&&openRem(cur);$("altBack").onclick=()=>{setCTab("doc");scrollTo(0,0)};$("dGob").onclick=()=>$("gobboBtn").click();
 $("origBtn").onclick=()=>{setCTab("doc");$("dSeg").querySelectorAll("button")[1].click();scrollTo(0,0)};
-function applyCTabs(n){const V=$("v-detail"),isC=typeOf(n)==="contenuto",hasR=!!reelOf(n);V.classList.toggle("ct",isC);$("origBtn").hidden=!isC;$("dGob").hidden=!isC||!hasR;$("dDots").hidden=!isC;$("backIdea").hidden=!isC||isPub(n)||!!n.stw;try{renderFmtBox(n)}catch(e){console.warn(e)}
+var ntCur=null;
+function applyCTabs(n){const V=$("v-detail"),isC=typeOf(n)==="contenuto",isN=typeOf(n)==="nota",hasR=!!reelOf(n);V.classList.toggle("ct",isC);if(!V.classList.contains("nt")||cur!==ntCur)V.classList.remove("ntAlt");ntCur=cur;V.classList.toggle("nt",isN);$("dShr").hidden=$("dBell").hidden=!isN;$("origBtn").hidden=!isC;$("dGob").hidden=!isC||!hasR;$("dDots").hidden=!isC&&!isN;if(isN){delete V.dataset.ct;try{ntLinks(n)}catch(e){console.warn(e)}renderAsk();return}$("ntLinks")?.remove();$("backIdea").hidden=!isC||isPub(n)||!!n.stw;try{renderFmtBox(n)}catch(e){console.warn(e)}
   if(!isC){delete V.dataset.ct;$("askBar").hidden=true;return}if(n.id!==ctabId){ctabId=n.id;ctab="doc"}setCTab(ctab)}
 /* Girato: il video è registrato ma non ancora montato/pubblicato */
 function isShot(n){return !!reelOf(n)&&(!!n.gir||((n.shots||[]).length>0&&n.shots.every(x=>x.done)))}
