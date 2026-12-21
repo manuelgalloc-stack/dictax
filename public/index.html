@@ -1117,7 +1117,7 @@ body.newOn:not(.recOn) .newMicH{display:block;text-align:center;margin:4px 0 0;c
 body.newOn #dkMic{display:none!important}
 body.newOn #v-home>.homeLeft .composer{border:0!important;box-shadow:none!important;padding:0!important;background:none!important}
 body.newOn #transcript{min-height:96px;background:#f5f7f6!important;border-radius:16px!important;padding:14px!important}
-body.newOn #go{display:block!important}
+
 body.newOn #v-home>.homeLeft .sideBox{display:none!important}
 #tabs{display:none!important}
 body.dvm.dvNoList .filters{display:none!important}
@@ -1284,6 +1284,25 @@ body.dvm.dvNoList .filters{display:none!important}
 #cPaneCrea:not(.inbOn) #cInbox{display:none!important}
 .cLi>.ogTag{flex:none}
 @media(min-width:980px){.cHero{margin:0 0 4px;border-radius:24px}#cliEdit{max-width:920px}}
+/* Foglio + completo (21 dic) */
+.npBox{display:none}
+body.newOn .npBox{display:flex;flex-direction:column;gap:16px;margin-top:4px}
+body.newOn .newMic{flex-shrink:0}
+body.newOn #go,body.newOn #composer>#go,body.newOn.dnav #composer.has>#go{display:none!important}
+body.newOn .homeLeft .composer{order:0!important}
+.npGuess{margin:0;background:#e8f6ee;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;color:#0f4f2b}
+.npL{display:block;font-size:12.5px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.npSeg{display:flex;gap:4px;background:#f0f3f1;border-radius:14px;padding:4px}
+.npSeg button{flex:1;border:0;background:none;border-radius:11px;padding:10px 4px;font:700 15px Figtree,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.npSeg button[aria-pressed=true]{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.npChips{display:flex;gap:8px;flex-wrap:wrap}
+.npC{display:inline-flex;align-items:center;gap:7px;border:1px solid #e3e7e4;background:#fff;border-radius:99px;padding:8px 14px;font:700 14.5px Figtree,system-ui,sans-serif;color:var(--fg);cursor:pointer}
+.npC[aria-pressed=true]{color:#fff}
+.npF[aria-pressed=true]{background:#111714;border-color:#111714}
+.npI{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.npGo{border:0;border-radius:18px;background:#1e9a55;color:#fff;font:800 17px Figtree,system-ui,sans-serif;padding:16px;cursor:pointer}
+.npMore{all:unset;cursor:pointer;align-self:center;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:-6px}
+.npSec[hidden],.npMore[hidden]{display:none!important}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1370,10 +1389,17 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="planBanner" id="planBanner" hidden><span></span><button id="planX" aria-label="Annulla la data">✕</button></div>
       <div class="lblRow"><label class="lbl" for="transcript">Scrivi, incolla o detta</label><button type="button" class="photoBtn" data-for="transcript">📷 Da una foto</button><button type="button" class="photoBtn fixPill" id="fixPill" aria-pressed="true"></button></div>
       <textarea id="transcript" rows="3"></textarea>
+      
       <button class="btn big" id="go">Crea nota</button>
       <div class="deskRec"><button type="button" class="btn ghost" id="dkMic">🎙 Detta</button><button type="button" class="btn ghost" id="dkUp">📁 Carica audio</button></div>
       <div class="status" id="status" aria-live="polite"></div>
     </div>
+    <div class="npBox" id="npBox"><p class="npGuess" id="npGuess" hidden></p>
+        <div class="npSec"><span class="npL">Che cos'è</span><div class="npSeg" id="npSeg"><button type="button" data-t="contenuto">Contenuto</button><button type="button" data-t="nota">Nota</button><button type="button" data-t="link">Link</button></div></div>
+        <div class="npSec" id="npBrandS"><span class="npL">Per quale brand</span><div class="npChips" id="npBrand"></div></div>
+        <div class="npSec" id="npFmtS"><div class="npChips" id="npFmt"></div></div>
+        <button type="button" class="npGo" id="npGo">Crea il contenuto</button>
+        <button type="button" class="npMore" id="npMore">Più opzioni: piattaforma, slide, tipo di video, manuale</button></div>
     <div class="sideBox" id="sideBox" hidden></div>
 
     </div>
@@ -1593,7 +1619,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · pagina del brand</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · nuovo foglio +</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3657,7 +3683,7 @@ async function transcribe(blob,key){
     const t=String(r.text||"").trim();done=true;
     if(!t){$("status").textContent="Non ho sentito parole: riprova più vicino al microfono.";return}
     lastAudio=key;const prev=$("transcript").value.trim();$("transcript").value=(prev?prev+"\n\n":"")+t;
-    $("status").textContent="";openSheet();
+    $("status").textContent="";if(document.body.classList.contains("newOn")||curV==="home"){newOpen();npRender()}else openSheet();
   }catch(e){$("status").textContent=key?"Non sono riuscito a trascrivere ("+errMsg(e)+"). La registrazione è salvata: la trovi qui sotto e la trascrivo appena torna la connessione.":errMsg(e)}
   finally{$("state").textContent="pronto";$("mic").disabled=false;$("uploadBtn").disabled=false;if(key&&done)delPend(key);if(key&&done&&lastAudio!==key)audDel(key);renderPend()}}
 $("reset").onclick=()=>{if(recOn){mr.onstop=null;mr.stop();mr.stream?.getTracks().forEach(t=>t.stop());stopMeter();setRec(false)}$("timer").textContent="00:00";$("transcript").value="";$("status").textContent="";lastAudio=null};
@@ -4910,7 +4936,7 @@ function renderOggiNew(H,X,dl){const td=today();H.innerHTML="";H.className="dvHe
       B.append(row)}
     const go=document.createElement("button");go.type="button";go.className="ogMore";go.textContent="Apri il calendario →";go.onclick=()=>show("cal");Sd.append(go);W.append(Sd)}}
 /* Nuova Dictax: il bottone + apre il foglio "Nuova idea" */
-function newOpen(){if(curV!=="home")show("home");document.body.classList.add("newOn");if(isDesk())setTimeout(()=>{try{$("transcript").focus()}catch(e){}},60)}
+function newOpen(){if(curV!=="home")show("home");if(!document.body.classList.contains("newOn"))npU={};document.body.classList.add("newOn");try{npRender()}catch(e){console.warn(e)}if(isDesk())setTimeout(()=>{try{$("transcript").focus()}catch(e){}},60)}
 function newClose(){document.body.classList.remove("newOn")}
 function navKey(){const v=["home","detail","merge","ask","voice","conti","account","cal"].find(x=>{const e=$("v-"+x);return e&&!e.hidden});
   if(v==="home"){if(dview!=="list")return dview;if(cfilter&&!noCli(cfilter))return"cli:"+cfilter;return{contenuto:"cont",appunti:"app"}[tfilter]||"cerca"}
@@ -5264,7 +5290,32 @@ $("contentGo").onclick=()=>{genFun=funOn();const f=platFormats().filter(k=>selec
 document.querySelectorAll(".levelBtn").forEach(b=>b.onclick=()=>{const t=pendingType;if(!t)return;let f=TYPES[t].f;
   if(t==="contenuto"){f=platFormats().filter(k=>selected.has(k));if(!f.length){$("channelsLbl").textContent="Scegli almeno una cosa qui sotto";return}}
   st.level=b.dataset.l;saveStyle();createNote(t,f)});
-$("go").onclick=openSheet;
+$("go").onclick=()=>{if(document.body.classList.contains("newOn"))$("npGo").click();else openSheet()};
+/* Foglio "+" completo (21 dic) */
+var npU={},npT="contenuto",npB="",npF="reel",npAll=false;
+const NP_F=[["reel","Reel"],["carosello","Carosello"],["instagram","Post"],["storie","Storie"]];
+function npRender(){const tr=$("transcript").value.trim(),g=guessFromTr(tr),solo=!clientsOn();
+  if(!npU.t)npT=isUrl(tr)||/^(https?:\/\/|www\.)\S+$/i.test(tr)?"link":"contenuto";
+  if(!npU.b)npB=solo?"":(planCli||preCli||(noCli(cfilter)?"":cfilter)||g.cl||"");
+  if(!npU.f){const m={reel:"reel",carosello:"carosello",caso:"carosello",post:"instagram",storie:"storie"};npF=planFmt&&m[planFmt]?m[planFmt]:(m[g.f]||"reel")}
+  $("npSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===npT));
+  const G=$("npGuess"),fl=(NP_F.find(x=>x[0]===npF)||[])[1];const show=npT==="contenuto"&&tr&&(g.f||g.cl);G.hidden=!show;
+  if(show){G.innerHTML="";const b=document.createElement("b");b.textContent="Ho capito: ";G.append(b,(npF==="storie"?"delle ":"un ")+fl+(npB?" per "+npB:"")+". Se non va bene, cambia qui sotto.")}
+  const BS=$("npBrandS");BS.hidden=solo||npT==="link";const B=$("npBrand");B.innerHTML="";
+  if(!BS.hidden){let L=clients();const use={};allNotes().forEach(n=>{if(n.client)use[n.client]=(use[n.client]||0)+1});L=L.slice().sort((a,b)=>(use[b]||0)-(use[a]||0));let vis=npAll?L:L.slice(0,4);if(npB&&!vis.includes(npB))vis=[npB,...vis.slice(0,3)];
+    const chip=(nm,lbl)=>{const c=document.createElement("button");c.type="button";c.className="npC";const on=nm===npB;c.setAttribute("aria-pressed",on);if(nm){const col=ogCol(nm);const i=document.createElement("span");i.className="npI";i.textContent=(nm.trim()[0]||"?").toUpperCase();i.style.background=on?"#fff":col;i.style.color=on?col:"#fff";c.append(i);if(on){c.style.background=col;c.style.borderColor=col}}c.append(lbl||nm);c.onclick=()=>{npU.b=1;npB=on?"":nm;npRender()};return c};
+    vis.forEach(nm=>B.append(chip(nm)));if(npAll||L.length<=4){if(npB)B.append(chip("","Nessun brand"))}else{const m=document.createElement("button");m.type="button";m.className="npC";m.textContent="Altri…";m.onclick=()=>{npAll=true;npRender()};B.append(m)}}
+  const FS=$("npFmtS");FS.hidden=npT!=="contenuto";const F=$("npFmt");F.innerHTML="";
+  if(!FS.hidden)NP_F.forEach(([k,l])=>{const c=document.createElement("button");c.type="button";c.className="npC npF";c.textContent=l;c.setAttribute("aria-pressed",k===npF);c.onclick=()=>{npU.f=1;npF=k;npRender()};F.append(c)});
+  $("npGo").textContent={contenuto:"Crea il contenuto",nota:"Crea la nota",link:"Salva il link"}[npT];$("npMore").hidden=npT!=="contenuto"}
+$("npSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{npU.t=1;npT=b.dataset.t;npRender()});
+$("transcript").addEventListener("input",()=>{if(document.body.classList.contains("newOn"))npRender()});
+$("npGo").onclick=()=>{const tr=$("transcript").value.trim();if(!tr){$("status").textContent="Prima tocca il microfono e parla, oppure scrivi qualcosa qui sopra.";$("transcript").focus();return}
+  $("sClient").value=npB;preCli=null;
+  if(npT==="link"){const m=tr.match(/(https?:\/\/|www\.)\S+/i);newClose();openLink(m?m[0]:"",m?tr.replace(m[0],"").replace(/\s+/g," ").trim().slice(0,120):tr.slice(0,120),npB);return}
+  if(npT==="nota"){if(!$("noteFix").checked){quickNote();return}createNote("nota",TYPES.nota.f);return}
+  const g=guessFromTr(tr);plat="instagram";store.set("cplat",plat);selected.clear();selected.add(npF);store.set("cformats",[...selected]);genFun=npF==="reel"&&!!g.fun;genVid=npF==="reel"&&g.vid?g.vid:"";createNote("contenuto",[npF])};
+$("npMore").onclick=()=>{const b=npB;openSheet();$("sClient").value=b;cliChips($("sClient"),()=>{});plat="instagram";selected.clear();selected.add(npF);$("tContenuto").click()};
 const fixH=()=>{$("noteFixH").textContent=$("noteFix").checked?"Sistemo errori e parole capite male (qualche secondo in più)":"Spenta: la salvo subito così com'è, senza correzioni"};
 const fixPill=()=>{const on=raw.get("noteFix",true);$("noteFix").checked=on;fixH();const b=$("fixPill");b.setAttribute("aria-pressed",on);b.textContent=on?"✍️ Correggi: sì":"⚡ Correggi: no";b.title=on?"La nota viene corretta (qualche secondo in più)":"La nota si salva subito così com'è"};
 fixPill();$("noteFix").onchange=e=>{raw.set("noteFix",e.target.checked);fixPill()};
