@@ -1303,6 +1303,8 @@ body.newOn .homeLeft .composer{order:0!important}
 .npGo{border:0;border-radius:18px;background:#1e9a55;color:#fff;font:800 17px Figtree,system-ui,sans-serif;padding:16px;cursor:pointer}
 .npMore{all:unset;cursor:pointer;align-self:center;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:-6px}
 .npSec[hidden],.npMore[hidden]{display:none!important}
+/* Promemoria visibile nella nota (21 dic) */
+.ntRemAdd{background:#fff!important;color:#8a5a12!important;border:1.5px dashed #e2b866!important;font-weight:700}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1619,7 +1621,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · nuovo foglio +</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · promemoria in vista</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3898,7 +3900,7 @@ $("dClient").onchange=e=>{cur.client=e.target.value.trim();e.target.dataset.new=
 function ntHead(H,n,P){H.classList.add("docHead","ntHead");const m=document.createElement("p");m.className="ntMeta";const ty=document.createElement("span");ty.className="ntTy";ty.textContent="Nota";{const d=new Date(n.at);m.append(ty," · "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+", "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}))}
   const h3=H.querySelector("h3"),T=document.createElement("div");T.className="ntTitle";const t=document.createElement("button");t.type="button";t.className="ntTick"+(n.arch?" on":"");t.setAttribute("aria-label",n.arch?"Fatta: tocca per riaprirla":"Segna come fatta");t.title=t.getAttribute("aria-label");
   t.onclick=()=>{setArch(n,!n.arch);renderHead();$("dStatus").textContent=n.arch?"✓ Segnata come fatta. Tocca di nuovo il cerchio per riaprirla.":""};h3.before(T);T.append(t,h3);T.before(m);
-  if(n.rem&&!n.rem.done){const r=document.createElement("button");r.type="button";r.className="pill ntRem"+(remDue(n)?" late":"");r.textContent=remLbl(n.rem.at).replace(/^./,c=>c.toUpperCase());r.onclick=()=>openRem(n);P.prepend(r)}
+  if(n.rem&&!n.rem.done){const r=document.createElement("button");r.type="button";r.className="pill ntRem"+(remDue(n)?" late":"");r.textContent=remLbl(n.rem.at).replace(/^./,c=>c.toUpperCase());r.onclick=()=>openRem(n);P.prepend(r)}else{const r=document.createElement("button");r.type="button";r.className="pill ntRemAdd";r.textContent="🔔 Aggiungi un promemoria";r.onclick=()=>openRem(n);P.prepend(r)}
   if(n.client&&clientsOn()){const c=document.createElement("button");c.type="button";c.className="pill ntCli";const d=document.createElement("i");d.style.background=ogCol(n.client);c.append(d,n.client);c.title="Cambia brand";c.onclick=()=>ntAlt(true);P.prepend(c)}}
 function ntAlt(on){const V=$("v-detail");V.classList.toggle("ntAlt",on);if(on){$("dMore").open=true;setTimeout(()=>$("moreSlot").scrollIntoView({behavior:"smooth",block:"start"}),40)}}
 function ntLinks(n){let L=$("ntLinks");if(!L){L=document.createElement("p");L.id="ntLinks";L.className="ntLinks"}$("dOut").after(L);L.innerHTML="";const nc=(n.com||[]).length,orig=!$("dOrigBox").hidden;
