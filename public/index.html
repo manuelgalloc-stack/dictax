@@ -1633,7 +1633,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · una scheda per storia</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · contenuti senza promemoria in alto</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3900,7 +3900,6 @@ function renderHead(){noteCard(cur,$("dHead"));$("dHead").querySelector("p").rem
     b.onclick=e=>{if(held){e.preventDefault();held=false;return}stop();setTag(t);show("home");$("tagChip").scrollIntoView({block:"center"})};P.append(b)});
   {const n=cur,k=typeOf(n)==="contenuto"&&mainKey(n);if(k&&n.check&&n.check.k===k){const v=n.check.voto|0,pl=document.createElement("span");pl.className="pill votePill"+(v>=8?" ok":"");pl.textContent="⭐ Voto "+v+"/10";pl.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(pl)}if(n.rev&&REV_P[n.rev.status]){const rp=document.createElement("span");rp.className="pill revPill rv-"+n.rev.status;rp.textContent=REV_P[n.rev.status];rp.onclick=()=>setCTab("stato");$("dHead").querySelector(".pills")?.prepend(rp)}}
   {const H=$("dHead"),n=cur,isC=typeOf(n)==="contenuto";H.classList.toggle("docHead",isC);if(isC){const st=stOf(n),late=!!n.pub&&n.pub<today()&&!isPub(n)&&!n.memo,sp=document.createElement("span");sp.className="pill st-"+st+(late?" late":"");sp.textContent=late?"In ritardo":ST[st];sp.onclick=()=>setCTab("stato");P.prepend(sp);
-    {const r=document.createElement("button");r.type="button";const on=n.rem&&!n.rem.done;r.className="pill "+(on?"ntRem"+(remDue(n)?" late":""):"ntRemAdd");r.textContent=on?"🔔 "+remLbl(n.rem.at):"🔔 Aggiungi un promemoria";r.onclick=()=>openRem(n);P.insertBefore(r,P.querySelector(".tagBtn"))}
     const m=document.createElement("p");m.className="dMeta";m.textContent=[n.client,fmtOfN(n),obOfN(n),n.pub?"esce "+new Date(n.pub+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"short"}):"senza giorno"].filter(Boolean).join(" · ");H.querySelector("h3").after(m)}
     else if(typeOf(n)==="nota")ntHead(H,n,P)}
   const T=$("dType");T.innerHTML="";Object.entries(TYPES).forEach(([k,t])=>{if(k==="contenuto"&&mode!=="creator"&&typeOf(cur)!=="contenuto")return;if((k==="link")!==(typeOf(cur)==="link"))return;const o=document.createElement("option");o.value=k;o.textContent=t.n;T.append(o)});T.value=typeOf(cur);const TC=$("dTypeChips");TC.innerHTML="";[...T.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip typeChip";b.textContent=o.textContent;b.style.setProperty("--c",TYPES[o.value].color);b.setAttribute("aria-pressed",o.value===T.value);b.onclick=()=>{if(T.value===o.value)return;T.value=o.value;T.dispatchEvent(new Event("change"))};TC.append(b)});$("dTypeRow").hidden=T.options.length<2;
