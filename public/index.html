@@ -1317,6 +1317,17 @@ body.newOn .homeLeft .composer{order:0!important}
 .stL{margin:10px 0 0;position:relative}.stL.stTx>span{font-size:17px;font-weight:700}
 .stCp{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:13px;margin-left:8px;cursor:pointer;color:var(--muted)}
 .stTail{margin-top:14px}
+/* Scheda idea come documento (21 dic) */
+.ideaCard.idDoc{border:0!important;background:none!important;box-shadow:none!important;padding:4px 0 8px!important;gap:12px}
+.idDoc .idLbl{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7c4dcc}
+.idDoc b.idHook{font-size:24px;line-height:1.3;font-weight:800;color:var(--fg);letter-spacing:-.01em}
+.idDoc .idMeta{font-size:14px;color:var(--muted);font-weight:600}
+.idDoc .idAbout{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.idDoc .idH{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.idDoc .idTxt{font-size:17px;line-height:1.55;color:var(--fg)}
+.idDoc .idOpt{display:flex;flex-direction:column;gap:4px;background:var(--paper);border-radius:12px;padding:10px 12px}
+.idDoc .idGo{background:var(--accent,#1e9a55)!important;color:#fff;max-width:420px;margin-top:4px}
+@media(min-width:980px){.idDoc b.idHook{font-size:28px}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1633,7 +1644,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · contenuti senza promemoria in alto</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · scheda idea come documento</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3597,7 +3608,7 @@ $("calOwnGo").onclick=async()=>{if(!calBrandOk())return;const t=$("calOwnT").val
   const x={titolo:t.split(/\n/)[0].replace(/^(idea|promo)\s*:\s*/i,"").slice(0,70),formato:fmtNice(ownF),obiettivo:ownO,gancio:"",angolo:t};
   const P=cliProfiles();if(P[k]){P[k].ideas=[...(P[k].ideas||[]),x];store.set("clients",P)}
   const n=planIdea(k,x,ds);n.tr=`Idea dell'autore${n.client?" per "+n.client:""} (obiettivo: ${ownO.toLowerCase()}): ${t}${ownF==="carosello"?`\nIl carosello deve avere esattamente ${ownSl} slide.`:""}${ownO==="Vendere"?"\nÈ un contenuto di vendita: offerta, prezzo e scadenza devono essere chiari, con un motivo per scrivere o prenotare adesso.":""}`;if(ownF==="carosello")n.carN=ownSl;saveNote(n);$("calOwnT").value="";$("calOwn").hidden=true;b.disabled=false;renderList();renderCal();
-  openNote(n);setTimeout(()=>{const w=document.querySelector("#dOut .ideaCard .btn");if(w)w.click()},60)};
+  openNote(n);setTimeout(()=>{const w=document.querySelector("#dOut .ideaCard .idGo");if(w)w.click()},60)};
 /* Giorno del calendario: 4 schede grandi (Consigliato · Idee pronte · Idea mia · Promemoria) */
 $("calOwnPlain").onclick=()=>{if(!calBrandOk())return;const t=$("calOwnT").value.trim();if(!t){$("calOwnT").focus();return}const k=calAddK,ds=calDay;if(!ds)return;const f=ownF||"instagram";
   const first=t.split(/\n/).find(l=>l.trim())||t,w=first.replace(/\s+/g," ").trim().split(" ");
@@ -4653,12 +4664,12 @@ let gHold=false,gMoved=false,gWT=null;{const V=$("gView");
   V.onclick=()=>{if(gMoved){gMoved=false;return}$("gPlay").click()}}
 $("gSlow").onclick=()=>{gSpeed=Math.max(15,gSpeed-10);raw.set("gSpeed",gSpeed)};$("gFast").onclick=()=>{gSpeed=Math.min(160,gSpeed+10);raw.set("gSpeed",gSpeed)};
 $("gX").onclick=()=>{gStop();$("gobbo").hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch{}try{gLock?.release();gLock=null}catch{}};
-function ideaCard(n){const d=document.createElement("article");d.className="card ideaCard";d.innerHTML='<span class="fmt" style="color:var(--t-contenuto)"></span><b></b><p class="status" style="margin:0"></p><button class="btn big">✨ Scrivilo</button>';
-  const x=n.idea;d.querySelector(".fmt").textContent="💡 Idea · "+(x.fisso?"⭐ "+x.fisso+" · ":"")+((x.tema||x.rubrica)?(x.tema||x.rubrica)+" · ":"")+(FORMATS[x.formato]?.n||x.formato)+(x.fase?" · "+x.fase:"");d.querySelector("b").textContent=x.gancio?"“"+x.gancio+"”":n.title;d.querySelector("p").textContent=x.angolo||"";
-  const b=d.querySelector("button");{const isR=/^(reel|tiktok)/.test(x.formato||""),isC=x.formato==="carosello";if(isR||isC){const w=document.createElement("div");w.className="lsRow";
+function ideaCard(n){const d=document.createElement("article");d.className="card ideaCard idDoc";d.innerHTML='<span class="idLbl">Idea da scrivere</span><b class="idHook"></b><span class="fmt idMeta"></span><div class="idAbout"><span class="idH">Di cosa parla</span><p class="status idTxt" style="margin:0"></p></div><div class="idOpt"></div><button class="btn big idGo">✨ Scrivilo</button>';
+  const x=n.idea;{const t=[x.fisso||"",x.tema||x.rubrica||""].filter(Boolean).join(" · ");const m=d.querySelector(".fmt");if(t)m.textContent="Tema: "+t;else m.hidden=true}d.querySelector("b").textContent=x.gancio?"“"+x.gancio+"”":n.title;d.querySelector(".idTxt").textContent=x.angolo||"";if(!x.angolo)d.querySelector(".idAbout").hidden=true;
+  const b=d.querySelector(".idGo"),opt=d.querySelector(".idOpt");{const isR=/^(reel|tiktok)/.test(x.formato||""),isC=x.formato==="carosello";if(isR||isC){const w=document.createElement("div");w.className="lsRow";
     const draw=()=>{w.innerHTML="";if(isR){const l=document.createElement("span");l.textContent="🔁 Loop aperto:";w.append(l);[["sì",true],["no",false]].forEach(([t,v])=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=t;c.setAttribute("aria-pressed",String(x.loop===v));c.onclick=()=>{x.loop=v;saveNote(n);draw()};w.append(c)})}
-      if(isC){const l=document.createElement("span");l.textContent="Slide:";w.append(l);[2,3,4,5,6,7,8].forEach(v=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=v;c.setAttribute("aria-pressed",String((n.carN||carN)===v));c.onclick=()=>{n.carN=v;saveNote(n);draw()};w.append(c)})}};draw();b.before(w)}}
-  if(!x.stag){const sc=seasonChip();if(sc){const w=document.createElement("div");w.className="seasonRow";w.append(sc);b.before(w)}}else{const t=document.createElement("p");t.className="help";t.style.margin="0";t.textContent="✨ A tema "+x.stag;b.before(t)}
+      if(isC){const l=document.createElement("span");l.textContent="Slide:";w.append(l);[2,3,4,5,6,7,8].forEach(v=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=v;c.setAttribute("aria-pressed",String((n.carN||carN)===v));c.onclick=()=>{n.carN=v;saveNote(n);draw()};w.append(c)})}};draw();opt.append(w)}}
+  if(!x.stag){const sc=seasonChip();if(sc){const w=document.createElement("div");w.className="seasonRow";w.append(sc);opt.append(w)}}else{const t=document.createElement("p");t.className="help";t.style.margin="0";t.textContent="✨ A tema "+x.stag;opt.append(t)}if(!opt.children.length)opt.hidden=true;
   b.onclick=async()=>{const k=FORMATS[x.formato]?x.formato:"instagram";if(!x.stag&&seasonOn()){x.stag=seasonName();saveNote(n)}b.disabled=true;b.textContent="Sto scrivendo…";const c=outCard(k,"Sto pensando…");d.after(c.el);
     try{await writeIdea(n,({text})=>{c.txt.textContent=text})}
     catch(e){c.el.remove();b.disabled=false;b.textContent="✨ Scrivilo";$("dStatus").textContent=errMsg(e)}};return d}
