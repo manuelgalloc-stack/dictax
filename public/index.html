@@ -1418,6 +1418,35 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .ipTip{margin:0;background:#24302a;border:1px solid #2f4a3a;border-radius:12px;padding:11px;font-size:13.5px;line-height:1.4;color:#cfe8d9}.ipTip b{color:#fff}
 .ipNote{margin:0;font-size:13px;color:#93a29a;line-height:1.4}
 .ipStat{position:absolute;right:20px;top:64px;margin:0;color:#cfe8d9;font-size:13.5px;max-width:420px;text-align:right}
+/* Oggi a colonne (22 dic) */
+.ocHead h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em}
+.ocSub{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:14px;color:#6b756f}
+.ocCols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:start;margin-top:26px}
+.ocCol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ocH{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid #ececec}
+.ocH b{font-size:15px}.ocH>span{font-size:13px;color:#8a938e}.ocH>i{flex:1}
+.ocMove{border:0;background:none;color:#d23f31;font:600 13.5px Figtree,sans-serif;padding:0;cursor:pointer}
+.ocCard{border:1px solid #e8eae9;border-radius:10px;padding:12px 14px;display:flex;gap:11px;background:#fff;transition:opacity .3s}
+.ocCard:hover{border-color:#cfd5d2}.ocCard.done{opacity:.35}.ocCard.done .ocT{text-decoration:line-through}
+.ocCard.ocTodo{border:1.5px dashed #c9cfcc;background:#fafbfa}.ocCard.ocTodo .ocT{color:#5a6560}.ocCard.ocTodo .ocIc{border-style:dashed}
+.ocIc{width:18px;height:18px;border-radius:5px;border:1.5px solid #b9c0bc;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#8a938e;box-sizing:border-box}
+.ocChk{width:18px;height:18px;border-radius:50%;border:1.5px solid #b9c0bc;background:#fff;flex-shrink:0;margin-top:1px;padding:0;cursor:pointer}
+.ocChk:hover{border-color:#1e9a55;background:#eaf6ef}.ocCard.done .ocChk{background:#1e9a55;border-color:#1e9a55}
+.ocB{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.ocT{border:0;background:none;padding:0;text-align:left;font:400 14.5px/1.35 Figtree,sans-serif;color:#111714;cursor:pointer;overflow-wrap:anywhere}
+.ocT:hover{color:#167f45}
+.ocM{font-size:12.5px;color:#6b756f;display:flex;flex-wrap:wrap;gap:4px 8px}
+.ocM .late{color:#d23f31}.ocM .cl{display:inline-flex;align-items:center;gap:4px}.ocM .cl i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ocGo{align-self:flex-start;margin-top:4px;border:1px solid #1e9a55;background:#fff;color:#167f45;border-radius:999px;font:600 13px Figtree,sans-serif;padding:5px 12px;cursor:pointer}
+.ocGo.fill{background:#1e9a55;color:#fff}
+.ocAdd{display:flex;align-items:center;gap:8px;border:0;background:none;color:#8a938e;font:400 14px Figtree,sans-serif;padding:6px 2px;cursor:pointer}
+.ocAdd span{color:#1e9a55;font-size:18px;line-height:1}.ocAdd:hover{color:#167f45}
+.ocEmpty{margin:4px 2px;font-size:13.5px;color:#9aa39e}
+.ocLeg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font-size:13px;color:#8a938e;margin-top:40px;padding-top:16px;border-top:1px solid #f0f1f0}
+.ocLeg>span{display:inline-flex;align-items:center;gap:6px}.ocLeg i{width:13px;height:13px;border:1.5px solid #b9c0bc;display:inline-block;box-sizing:border-box}
+.ocLeg i.q{border-radius:4px}.ocLeg i.c{border-radius:50%}.ocLeg i.d{border-style:dashed}.ocLeg .r{color:#d23f31}
+.ocLinks{margin-left:auto;display:flex;gap:18px}.ocLinks button{border:0;background:none;color:#167f45;font:600 13.5px Figtree,sans-serif;cursor:pointer;padding:0}
+@media(max-width:1180px){.ocCols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1737,7 +1766,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · Dictax sa che giorno è</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · Oggi a colonne</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -5193,7 +5222,7 @@ function ogThumb(n,big){const k=ftKind(n),s=document.createElement("span");s.cla
 function ogTag(n,late){const s=stOf(n),t=document.createElement("span");const m=late?["In ritardo","red"]:({plan:["Da creare","vio"],idea:["Da creare","vio"],gir:["Da girare","amb"],lavoro:["Da rifinire","amb"],fatto:["Pronto","grn"],pubblicato:["Pubblicato","blu"],memo:["Promemoria","gry"]}[s]||["Da fare","gry"]);t.className="ogTag "+m[1];t.textContent=m[0];return t}
 function ogDay(ds){const td=today(),tm=isoD(new Date(Date.now()+864e5));return ds===td?"oggi":ds===tm?"domani":new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"long"})}
 function ogWeek(){let done=0,tot=0;const ks=[];try{const P=cliProfiles();packKeys().forEach(k=>{const w=weekCount(isSolo()?"":k);done+=w.done;tot+=wkOf(P[k]);ks.push(k)})}catch(e){}return{done,tot,ks}}
-function renderOggiNew(H,X,dl){const td=today();H.innerHTML="";H.className="dvHead ogHead";
+function renderOggiNew(H,X,dl){if(isDesk())return renderOggiCols(H,X,dl);const td=today();H.innerHTML="";H.className="dvHead ogHead";
   const top=document.createElement("div");top.className="ogDate";top.textContent=dl.charAt(0).toUpperCase()+dl.slice(1);
   const sb=document.createElement("button");sb.type="button";sb.className="ogFind";sb.setAttribute("aria-label","Cerca");sb.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';sb.onclick=()=>{setDv("list","tutte","");document.body.classList.add("fltOn");setTimeout(()=>{try{$("search").focus()}catch(e){}},60)};
   const hr=new Date().getHours(),h1=document.createElement("h1");h1.textContent=hr<13?"Buongiorno":hr<18?"Buon pomeriggio":"Buonasera";
@@ -5237,6 +5266,41 @@ function renderOggiNew(H,X,dl){const td=today();H.innerHTML="";H.className="dvHe
       day.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="ogWkIt"+(stOf(n)==="plan"?" plan":"")+(isPub(n)?" pub":"");const d=document.createElement("i");d.style.background=n.client&&n.client!=="__me"?ogCol(n.client):"#1e9a55";b.append(d,document.createTextNode(n.title||"Senza titolo"));b.onclick=()=>openNote(n);I.append(b)});
       B.append(row)}
     const go=document.createElement("button");go.type="button";go.className="ogMore";go.textContent="Apri il calendario →";go.onclick=()=>show("cal");Sd.append(go);W.append(Sd)}}
+/* Oggi a colonne sul computer (22 dic, bozzetto approvato) */
+const OC_IC={reel:'<path d="M9 7v10l8-5z" fill="currentColor" stroke="none"/>',car:'<rect x="5" y="5" width="10" height="14" rx="1.5"/><path d="M19 7v10"/>',st:'<rect x="7" y="3" width="10" height="18" rx="2"/>',post:'<rect x="5" y="5" width="14" height="14" rx="2"/>'};
+function renderOggiCols(H,X,dl){const td=today(),tm=isoD(new Date(Date.now()+864e5));H.innerHTML="";H.className="dvHead ocHead";
+  const d7=new Date();d7.setDate(d7.getDate()+7);const G=dvItems(isoD(d7));const tomI=G.next.filter(i=>i.d.slice(0,10)===tm),nxtI=G.next.filter(i=>i.d.slice(0,10)!==tm);
+  const tot=G.late.length+G.tod.length+G.next.length;
+  const h1=document.createElement("h1");h1.textContent="Oggi";const p=document.createElement("p");p.className="ocSub";p.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>';p.append(dl.charAt(0).toUpperCase()+dl.slice(1)+" · "+(tot?tot+(tot===1?" cosa da fare":" cose da fare"):"niente da fare"));H.append(h1,p);
+  const day=ds=>new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric"}).replace(".","").replace(/^./,c=>c.toUpperCase());
+  const shortD=ds=>new Date(ds+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","");
+  const W=document.createElement("div");W.className="ocCols";X.append(W);
+  const card=(it,showD)=>{const n=it.n,ds=it.d.slice(0,10),late=ds<td,c=document.createElement("div");c.className="ocCard"+(it.k==="c"&&stOf(n)==="plan"?" ocTodo":"");
+    if(it.k==="c"){const i=document.createElement("span");i.className="ocIc";i.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'+(OC_IC[ftKind(n)]||OC_IC.post)+'</svg>';c.append(i)}
+    else{const ok=document.createElement("button");ok.type="button";ok.className="ocChk";ok.setAttribute("aria-label","Segna come fatto");ok.onclick=()=>{c.classList.add("done");setTimeout(()=>{if(it.k==="r")n.rem.done=true;else it.x.done=true;saveNote(n);renderList()},350)};c.append(ok)}
+    const B=document.createElement("div");B.className="ocB";const t=document.createElement("button");t.type="button";t.className="ocT";t.textContent=it.k==="t"?it.x.t:(n.title||"Senza titolo");t.onclick=()=>openNote(n);B.append(t);
+    const m=document.createElement("span");m.className="ocM";const add=(x,cl)=>{const e=document.createElement("span");if(cl)e.className=cl;e.append(x);m.append(e);return e};
+    if(late||showD)add(late?shortD(ds):day(ds),late?"late":"");else if(it.k==="r"&&it.d.length>10)add(it.d.slice(11,16));
+    if(n.client&&n.client!=="__me"){const e=add("","cl");const d=document.createElement("i");d.style.background=ogCol(n.client);e.append(d,n.client)}
+    if(it.k==="c")add([fmtOfN(n)||"Contenuto",ogTag(n,false).textContent].join(" · "));else if(it.k==="r")add("Promemoria");else add("Cosa da fare · da “"+(n.title||"nota")+"”");
+    B.append(m);
+    if(it.k==="c"&&stOf(n)==="plan"){const b=document.createElement("button");b.type="button";b.className="ocGo fill";b.textContent=n.slot&&!n.idea?"Scegli l'idea":"Scrivilo";b.onclick=()=>openNote(n);B.append(b)}
+    else if(it.k==="c"&&ds===td&&isFatto(n)&&!isPub(n)){const b=document.createElement("button");b.type="button";b.className="ocGo";b.textContent="L'ho pubblicato";b.onclick=()=>{n.st="pubblicato";n.up=Date.now();saveNote(n);renderList()};B.append(b)}
+    c.append(B);return c};
+  const col=(title,arr,o)=>{const S=document.createElement("section");S.className="ocCol"+(o.late?" late":"");const hd=document.createElement("div");hd.className="ocH";const b=document.createElement("b");b.textContent=title;const nn=document.createElement("span");nn.textContent=arr.length;hd.append(b,nn);
+    if(o.move&&arr.length){const sp=document.createElement("i");const mv=document.createElement("button");mv.type="button";mv.className="ocMove";mv.textContent="Spostali tutti";mv.title="Contenuti nel prossimo giorno libero del brand, promemoria e cose da fare a domani";
+      mv.onclick=()=>{if(!confirm("Sposto "+arr.length+(arr.length===1?" cosa in ritardo":" cose in ritardo")+": i contenuti nel prossimo giorno libero del brand, promemoria e cose da fare a domani. Va bene?"))return;const used={};
+        arr.forEach(it=>{const n=it.n;if(it.k==="c"){const k=n.client||"";used[k]=used[k]||new Set();const d=nextUseful(k,used[k]);if(d){n.pub=d;used[k].add(d);n.up=Date.now();saveNote(n)}}else if(it.k==="r")remTom9(n);else{it.x.due=tm;saveNote(n)}});renderList()};hd.append(sp,mv)}
+    S.append(hd);arr.forEach(it=>S.append(card(it,o.showD)));
+    if(!arr.length){const e=document.createElement("p");e.className="ocEmpty";e.textContent=o.late?"Niente in ritardo.":"Niente in programma.";S.append(e)}
+    if(o.add){const a=document.createElement("button");a.type="button";a.className="ocAdd";a.innerHTML="<span>+</span>Aggiungi";a.onclick=()=>{setPlan(o.add,cfilter&&!noCli(cfilter)?cfilter:null);newOpen()};S.append(a)}
+    W.append(S)};
+  col("In ritardo",G.late,{late:true,move:true,showD:true});
+  col(shortD(td)+" · Oggi",G.tod,{add:td});
+  col(shortD(tm)+" · Domani",tomI,{add:tm});
+  col("Prossimi giorni",nxtI,{showD:true});
+  const L=document.createElement("div");L.className="ocLeg";L.innerHTML='<span><i class="q"></i>Contenuto</span><span><i class="c"></i>Promemoria e cose da fare: si spuntano</span><span><i class="q d"></i>Da creare</span><span class="r">Rosso solo se è in ritardo</span>';
+  const ln=document.createElement("span");ln.className="ocLinks";[["Apri il calendario",()=>show("cal")],["Tutti i contenuti",()=>setDv("list","contenuto","")]].forEach(([t,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=t+" →";b.onclick=fn;ln.append(b)});L.append(ln);X.append(L)}
 /* Nuova Dictax: il bottone + apre il foglio "Nuova idea" */
 function newOpen(){if(curV!=="home")show("home");if(!document.body.classList.contains("newOn"))npU={};$("npBox").classList.remove("done");document.body.classList.add("newOn");try{npRender()}catch(e){console.warn(e)}if(isDesk())setTimeout(()=>{try{$("transcript").focus()}catch(e){}},60)}
 function newClose(){document.body.classList.remove("newOn")}
