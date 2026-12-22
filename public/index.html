@@ -1374,6 +1374,11 @@ details.adsCard:not([open])>:not(summary){display:none}
 .adsCard .adsSum{cursor:pointer;font-weight:700;font-size:15px;list-style:none}.adsCard .adsSum::-webkit-details-marker{display:none}.adsCard .adsSum small{font-weight:500;color:var(--muted);margin-left:6px}
 details.adsCard[open] .adsSum{margin-bottom:10px}
 .racBox{flex-basis:100%;display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}.racBox label{font-weight:700;font-size:14px}.racBox label small{font-weight:500;color:var(--muted)}.racIn{display:flex;gap:8px;align-items:flex-end}.racIn textarea{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}.racSt{font-size:13px;color:var(--muted)}
+/* Editor immagini: pagine in fila come Canva (22 dic) */
+.imgEd .iePages{flex-direction:row;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:0 -16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;flex-shrink:0;overflow-y:visible}
+.imgEd .iePage{flex:0 0 min(72vw,260px);max-width:none;align-self:flex-start;scroll-snap-align:center}
+.imgEd .iePage .ieRow{flex-wrap:wrap}.imgEd .iePage textarea{width:100%;box-sizing:border-box}
+.ieHint{margin:-6px 0 0;font-size:13px;color:var(--muted)}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1693,7 +1698,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 21 dic · la tua storia nel carosello</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · editor storie in fila</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -4424,7 +4429,7 @@ async function openImgEd(n,k,b){const old=b.textContent;b.disabled=true;b.textCo
   const st=/^storie/.test(baseK(k)),W=1080,H=st?1920:1350;let L=lookOf(n),files=null;
   const E=document.createElement("div");E.id="imgEd";E.className="imgEd";E.innerHTML=`<div class="ieTop"><b>🖼 Immagini pronte</b><button type="button" class="btn ghost sm ieX">✕ Chiudi</button></div>
    <div class="ieLook"><span class="lbl">Colore</span><div class="ieCols"></div><span class="lbl">Carattere</span><div class="chips ieFonts"></div><span class="lbl">Testo</span><div class="chips iePos"></div><span class="lbl">Riquadro</span><div class="chips ieBox"></div><span class="lbl">Foto</span><div class="chips"><button type="button" class="chip ieEn">✨ Foto più brillanti</button></div><p class="help" style="margin:0">Lo stile resta salvato${lookKey(n)&&lookKey(n)!=="__me"?" per "+n.client:""}: la prossima volta è già pronto.</p></div>
-   <div class="iePages"></div><div class="ieBot"><button type="button" class="btn big ieGo"></button><p class="status ieStat" aria-live="polite"></p></div>`;
+   <p class="ieHint">Scorri di lato per vedere tutte le pagine →</p><div class="iePages"></div><div class="ieBot"><button type="button" class="btn big ieGo"></button><p class="status ieStat" aria-live="polite"></p></div>`;
   document.body.append(E);document.body.style.overflow="hidden";const close=()=>{E.remove();document.body.style.overflow=""};E.querySelector(".ieX").onclick=close;
   const go=E.querySelector(".ieGo"),stat=E.querySelector(".ieStat");const dirty=()=>{files=null;go.textContent="💾 Prepara le immagini ("+rows.length+")";stat.textContent=""};
   const imgFor=async pg=>{if(!pg.ph)return null;const im=await loadImg(await audGet(pg.ph));return L.en===false?im:enhImg(im,pg.ph)};
