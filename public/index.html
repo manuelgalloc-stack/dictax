@@ -1429,7 +1429,9 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .ocCard{border:1px solid #e8eae9;border-radius:10px;padding:12px 14px;display:flex;gap:11px;background:#fff;transition:opacity .3s}
 .ocCard:hover{border-color:#cfd5d2}.ocCard.done{opacity:.35}.ocCard.done .ocT{text-decoration:line-through}
 .ocCard.ocTodo{border:1.5px dashed #c9cfcc;background:#fafbfa}.ocCard.ocTodo .ocT{color:#5a6560}.ocCard.ocTodo .ocIc{border-style:dashed}
-.ocIc{width:18px;height:18px;border-radius:5px;border:1.5px solid #b9c0bc;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#8a938e;box-sizing:border-box}
+.ocIc{width:20px;height:20px;border-radius:6px;border:1.5px solid #b9c0bc;flex-shrink:0;margin-top:0;display:flex;align-items:center;justify-content:center;color:#8a938e;box-sizing:border-box}
+.ocIc.k-reel{border-color:#e0592a;background:#fdece4;color:#c2461b}.ocIc.k-car{border-color:#2f6fdb;background:#e8f0fc;color:#2459b8}.ocIc.k-post{border-color:#c2408a;background:#f9e8f2;color:#a3306f}.ocIc.k-st{border-color:#0f7f76;background:#e2f3f1;color:#0c6a62}
+.ocLeg i.k-reel{border-color:#e0592a;background:#fdece4}.ocLeg i.k-car{border-color:#2f6fdb;background:#e8f0fc}.ocLeg i.k-post{border-color:#c2408a;background:#f9e8f2}.ocLeg i.k-st{border-color:#0f7f76;background:#e2f3f1}
 .ocChk{width:18px;height:18px;border-radius:50%;border:1.5px solid #b9c0bc;background:#fff;flex-shrink:0;margin-top:1px;padding:0;cursor:pointer}
 .ocChk:hover{border-color:#1e9a55;background:#eaf6ef}.ocCard.done .ocChk{background:#1e9a55;border-color:#1e9a55}
 .ocB{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
@@ -1766,7 +1768,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · rubriche dei caroselli</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · icone colorate per formato</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -5311,7 +5313,7 @@ function renderOggiCols(H,X,dl){const td=today(),tm=isoD(new Date(Date.now()+864
   const shortD=ds=>new Date(ds+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","");
   const W=document.createElement("div");W.className="ocCols";X.append(W);
   const card=(it,showD)=>{const n=it.n,ds=it.d.slice(0,10),late=ds<td,c=document.createElement("div");c.className="ocCard"+(it.k==="c"&&stOf(n)==="plan"?" ocTodo":"");
-    if(it.k==="c"){const i=document.createElement("span");i.className="ocIc";i.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'+(OC_IC[ftKind(n)]||OC_IC.post)+'</svg>';c.append(i)}
+    if(it.k==="c"){const i=document.createElement("span");i.className="ocIc k-"+(OC_IC[ftKind(n)]?ftKind(n):"post");i.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'+(OC_IC[ftKind(n)]||OC_IC.post)+'</svg>';c.append(i)}
     else{const ok=document.createElement("button");ok.type="button";ok.className="ocChk";ok.setAttribute("aria-label","Segna come fatto");ok.onclick=()=>{c.classList.add("done");setTimeout(()=>{if(it.k==="r")n.rem.done=true;else it.x.done=true;saveNote(n);renderList()},350)};c.append(ok)}
     const B=document.createElement("div");B.className="ocB";const t=document.createElement("button");t.type="button";t.className="ocT";t.textContent=it.k==="t"?it.x.t:(n.title||"Senza titolo");t.onclick=()=>openNote(n);B.append(t);
     const m=document.createElement("span");m.className="ocM";const add=(x,cl)=>{const e=document.createElement("span");if(cl)e.className=cl;e.append(x);m.append(e);return e};
@@ -5334,7 +5336,7 @@ function renderOggiCols(H,X,dl){const td=today(),tm=isoD(new Date(Date.now()+864
   col(shortD(td)+" · Oggi",G.tod,{add:td});
   col(shortD(tm)+" · Domani",tomI,{add:tm});
   col("Prossimi giorni",nxtI,{showD:true});
-  const L=document.createElement("div");L.className="ocLeg";L.innerHTML='<span><i class="q"></i>Contenuto</span><span><i class="c"></i>Promemoria e cose da fare: si spuntano</span><span><i class="q d"></i>Da creare</span><span class="r">Rosso solo se è in ritardo</span>';
+  const L=document.createElement("div");L.className="ocLeg";L.innerHTML='<span><i class="q k-reel"></i>Reel</span><span><i class="q k-car"></i>Carosello</span><span><i class="q k-post"></i>Post</span><span><i class="q k-st"></i>Storie</span><span><i class="c"></i>Promemoria e cose da fare: si spuntano</span><span><i class="q d"></i>Da creare</span><span class="r">Rosso solo se è in ritardo</span>';
   const ln=document.createElement("span");ln.className="ocLinks";[["Apri il calendario",()=>show("cal")],["Tutti i contenuti",()=>setDv("list","contenuto","")]].forEach(([t,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=t+" →";b.onclick=fn;ln.append(b)});L.append(ln);X.append(L)}
 /* Nuova Dictax: il bottone + apre il foglio "Nuova idea" */
 function newOpen(){if(curV!=="home")show("home");if(!document.body.classList.contains("newOn"))npU={};$("npBox").classList.remove("done");document.body.classList.add("newOn");try{npRender()}catch(e){console.warn(e)}if(isDesk())setTimeout(()=>{try{$("transcript").focus()}catch(e){}},60)}
