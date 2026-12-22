@@ -1768,7 +1768,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · rubrica nel calendario</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · rubriche nella pagina del brand</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -3196,8 +3196,8 @@ function renderHero(){const H=$("cHero"),nm=cliCur;if(!H)return;H.hidden=!nm;H.i
 function mtdGo(txt){const cs=[...$("cPaneMetodo").querySelectorAll(".card.mtd")];const i=cs.findIndex(c=>(c.querySelector(":scope>.lbl")?.textContent||"").includes(txt));if(i>=0){mtdOpen.add(i);try{mtdFold()}catch(e){}}setCPane("metodo");scrollTo(0,0);if(i>=0)setTimeout(()=>cs[i].scrollIntoView({behavior:"smooth",block:"start"}),60)}
 function renderMet(){const M=$("cMet"),nm=cliCur;if(!M)return;M.innerHTML="";if(!nm)return;const me=nm==="__me",p=cliProfiles()[nm]||{},name=me?"il tuo brand":nm;
   const h=document.createElement("span");h.className="cSecH";h.textContent="Il metodo di "+name;M.append(h);const W=document.createElement("div");W.className="cList";M.append(W);
-  const ser=(p.rubriche||[]).filter(r=>r.on!==false).length,nw=me||isSolo()?0:(()=>{try{return newOf(nm)}catch(e){return 0}})();
-  const rows=[["Posizionamento e scheda",p.pos?"":"da creare",()=>{setCPane("scheda");scrollTo(0,0)}],["Le serie",ser?ser+(ser===1?" attiva":" attive"):"",()=>mtdGo("Le serie")],["Risultati e come scrivi tu","",()=>mtdGo("Instagram")]];
+  const ser=(p.rubriche||[]).filter(r=>r.on!==false&&!isCarR(r)).length,crb=(p.rubriche||[]).filter(r=>r.on!==false&&isCarR(r)).length,nw=me||isSolo()?0:(()=>{try{return newOf(nm)}catch(e){return 0}})();
+  const rows=[["Posizionamento e scheda",p.pos?"":"da creare",()=>{setCPane("scheda");scrollTo(0,0)}],["Le serie dei reel",ser?ser+(ser===1?" attiva":" attive"):"",()=>mtdGo("Le serie")],["Le rubriche dei caroselli",crb?crb+(crb===1?" attiva":" attive"):"",()=>mtdGo("rubriche dei caroselli")],["Risultati e come scrivi tu","",()=>mtdGo("Instagram")]];
   if(!me&&!isSolo())rows.push(["Area cliente",nw?{b:nw+(nw===1?" nuovo":" nuovi")}:"",()=>{const P=$("cPaneCrea");P.classList.toggle("inbOn");if(P.classList.contains("inbOn")){const d=$("cInbox").querySelector("details");if(d)d.open=true;setTimeout(()=>$("cInbox").scrollIntoView({behavior:"smooth",block:"start"}),40)}}]);
   rows.forEach(([t,x,fn])=>{const r=document.createElement("button");r.type="button";r.className="cLi";r.innerHTML='<span><b></b></span>';r.querySelector("b").textContent=t;if(x){const e=document.createElement(x.b?"b":"small");e.className=x.b?"ogTag cBadge":"cMetX";e.textContent=x.b||x;r.append(e)}r.insertAdjacentHTML("beforeend",CHEV);r.onclick=fn;W.append(r)})}
 function cPanel(t){const I=$("cIdeasBox"),S=$("stBox"),G=$("shotBox");const showI=t==="idee"&&I.hidden,showS=t==="storie"&&S.hidden,showG=t==="girare"&&G.hidden;I.hidden=!showI;S.hidden=!showS;G.hidden=!showG;if(showG)renderShotPanel();
