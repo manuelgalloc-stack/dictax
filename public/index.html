@@ -1374,11 +1374,13 @@ details.adsCard:not([open])>:not(summary){display:none}
 .adsCard .adsSum{cursor:pointer;font-weight:700;font-size:15px;list-style:none}.adsCard .adsSum::-webkit-details-marker{display:none}.adsCard .adsSum small{font-weight:500;color:var(--muted);margin-left:6px}
 details.adsCard[open] .adsSum{margin-bottom:10px}
 .racBox{flex-basis:100%;display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}.racBox label{font-weight:700;font-size:14px}.racBox label small{font-weight:500;color:var(--muted)}.racIn{display:flex;gap:8px;align-items:flex-end}.racIn textarea{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}.racSt{font-size:13px;color:var(--muted)}
-/* Editor immagini: pagine in fila come Canva (22 dic) */
+/* Editor immagini: pagine in fila come Canva (22 dic), solo computer */
+@media(min-width:980px){
 .imgEd .iePages{flex-direction:row;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:0 -16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;flex-shrink:0;overflow-y:visible}
 .imgEd .iePage{flex:0 0 min(72vw,260px);max-width:none;align-self:flex-start;scroll-snap-align:center}
 .imgEd .iePage .ieRow{flex-wrap:wrap}.imgEd .iePage textarea{width:100%;box-sizing:border-box}
-.ieHint{margin:-6px 0 0;font-size:13px;color:var(--muted)}
+}
+.ieHint{margin:-6px 0 0;font-size:13px;color:var(--muted)}@media(max-width:979px){.ieHint{display:none}}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1698,7 +1700,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · editor storie in fila</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · storie una sotto l\'altra sul telefono</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
