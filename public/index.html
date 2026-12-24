@@ -1460,6 +1460,12 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .agCard.free.rubA{background:#fffaf2;box-shadow:inset 4px 0 0 #e08a1e,0 0 0 1px #f0c27a}
 .agCard.free.rubA .agPlus{background:#fff1dc}.agCard.free.rubA .agPlus svg{stroke:#9a4f00}
 .agCard.free.rubA .agGo{background:#e08a1e;color:#fff}
+/* Da fare sul telefono: contenuti e promemoria separati (24 dic) */
+.ogTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border-radius:12px;padding:4px;margin:2px 0 4px}
+.ogTabs button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;border-radius:9px;padding:10px 8px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.ogTabs button[aria-selected=true]{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(17,23,20,.1)}
+.ogTabs i{font-style:normal;font-size:12.5px;font-weight:800;min-width:22px;padding:1px 7px;border-radius:999px;background:#e3e7e4;color:var(--fg)}
+.ogTabs button[aria-selected=true] i{background:var(--accent);color:#fff}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1779,7 +1785,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 22 dic · serie riconoscibili nel calendario</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 24 dic · Da fare diviso in contenuti e promemoria</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -5300,9 +5306,12 @@ function renderOggiNew(H,X,dl){if(isDesk())return renderOggiCols(H,X,dl);const t
     if(isFatto(n)){const b=document.createElement("button");b.type="button";b.className="ogGo";b.textContent="L'ho pubblicato";b.onclick=()=>{n.st="pubblicato";n.up=Date.now();saveNote(n);renderList()};c.append(b)}else c.append(ogTag(n,false));
     S.append(c)})}
   const d7=new Date();d7.setDate(d7.getDate()+7);const G=dvItems(isoD(d7));
-  const its=[...G.late,...G.tod.filter(i=>!(i.k==="c"&&outIds.has(i.n.id))),...G.next];
-  const S=sec("Da fare");const L=document.createElement("div");L.className="ogList";S.append(L);
-  if(!its.length){L.innerHTML='<div class="ogEmpty"><b>Niente da fare nei prossimi 7 giorni.</b><span>Apri il calendario per preparare i prossimi contenuti.</span></div>';const b=document.createElement("button");b.type="button";b.className="btn ghost sm";b.textContent="Apri il calendario";b.onclick=()=>show("cal");L.querySelector(".ogEmpty").append(b)}
+  const all=[...G.late,...G.tod.filter(i=>!(i.k==="c"&&outIds.has(i.n.id))),...G.next],nC=all.filter(i=>i.k==="c").length,nR=all.length-nC;
+  let ogT=raw.get("ogTab")||"c";if(ogT==="c"&&!nC&&nR)ogT="r";else if(ogT==="r"&&!nR&&nC)ogT="c";
+  const its=all.filter(i=>ogT==="c"?i.k==="c":i.k!=="c");
+  const S=sec("Da fare");const T=document.createElement("div");T.className="ogTabs";T.setAttribute("role","tablist");[["c","Contenuti",nC],["r","Promemoria",nR]].forEach(([k,t,c])=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(ogT===k));b.innerHTML="<span></span><i></i>";b.querySelector("span").textContent=t;b.querySelector("i").textContent=c;b.onclick=()=>{raw.set("ogTab",k);renderList()};T.append(b)});S.append(T);
+  const L=document.createElement("div");L.className="ogList";S.append(L);
+  if(!its.length){L.innerHTML=ogT==="c"?'<div class="ogEmpty"><b>Nessun contenuto nei prossimi 7 giorni.</b><span>Apri il calendario per preparare i prossimi contenuti.</span></div>':'<div class="ogEmpty"><b>Nessun promemoria nei prossimi 7 giorni.</b><span>Li aggiungi da una nota con la campanella.</span></div>';if(ogT==="c"){const b=document.createElement("button");b.type="button";b.className="btn ghost sm";b.textContent="Apri il calendario";b.onclick=()=>show("cal");L.querySelector(".ogEmpty").append(b)}}
   its.slice(0,10).forEach(it=>{const n=it.n,ds=it.d.slice(0,10),late=ds<td,r=document.createElement("div");r.className="ogRow"+(late?" late":"");
     if(it.k==="c")r.append(ogThumb(n));else{const ok=document.createElement("button");ok.type="button";ok.className="ogChk";ok.setAttribute("aria-label","Segna come fatto");ok.onclick=()=>{r.classList.add("done");setTimeout(()=>{if(it.k==="r")n.rem.done=true;else it.x.done=true;saveNote(n);renderList()},350)};r.append(ok)}
     const tx=document.createElement("button");tx.type="button";tx.className="ogRowT";tx.innerHTML="<b></b><small></small>";tx.querySelector("b").textContent=it.k==="t"?it.x.t:(n.title||"Senza titolo");
