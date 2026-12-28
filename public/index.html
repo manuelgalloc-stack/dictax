@@ -1503,6 +1503,10 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .serAdd{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:0 14px}.serAdd>summary{font-weight:700;font-size:15px;padding:13px 0;cursor:pointer;color:var(--accent-strong)}
 .serAdd[open]{padding-bottom:14px}.serForm{display:flex;flex-direction:column;gap:8px;margin-top:12px}.serForm>b{font-size:15px}
 .epMine{display:flex;gap:8px;margin-top:8px}.epMine input{flex:1;min-width:0}
+/* Corpo e riprese delle puntate (28 dic) */
+.epDet{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}.epDet>summary{cursor:pointer;color:var(--accent-strong);font-weight:700;font-size:13.5px;list-style:none}.epDet>summary::before{content:"▸ "}.epDet[open]>summary::before{content:"▾ "}
+.epDH{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:8px 0 2px}.epDG{margin:0;font-size:14.5px;font-weight:600}.epDL{margin:0;padding-left:20px;font-size:14px;line-height:1.45}.epDL li{margin:2px 0}
+.epPickR{background:#fff;border-radius:12px;display:flex;flex-direction:column}.epPickR>.rbRow{width:100%}.epPickR>.epDet{padding:6px 12px 10px;margin-top:-4px}
 /* Obiettivo delle serie (28 dic) */
 .serOb{display:inline-block;align-self:flex-start;font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px;line-height:1.3}.so-c{background:#e8f0fd;color:#2f6fdb}.so-f{background:#eaf6ef;color:#167f45}.so-v{background:#fdf0e6;color:#c25a12}.so-x{background:#f1f3f2;color:var(--muted)}
 /* Scegli la puntata (28 dic) */
@@ -1826,7 +1830,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 28 dic · obiettivo delle serie</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 28 dic · corpo e riprese delle puntate</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -4832,9 +4836,9 @@ function slotCard(n){const d=document.createElement("article");d.className="card
   if(s.rub){const pp=cliProfiles()[k]||{},SR=[rubOf(k,s.rub),...(pp.soloSerie?serOn(k).filter(r=>r.nome!==s.rub&&!!isCarR(r)===!!isCarR(rubOf(k,s.rub))):[])].filter(r=>r&&r.nome&&epQ(k,r.nome).length);
     if(SR.length){const box=document.createElement("div");box.className="epPick";const h=document.createElement("p");h.className="epPickH";h.innerHTML="<b>Scegli la puntata per questo giorno</b><br><small>Sono le puntate che hai tenuto in fila. Tocca quella che vuoi fare.</small>";box.append(h);
       SR.forEach(r=>{const last=rubEpN(k,r);{const t=document.createElement("small");t.className="epPickS";t.textContent="«"+r.nome+"» · quella che scegli diventa la puntata "+last;t.prepend(serObTag(r.ob)," ");box.append(t)}
-        epQ(k,r.nome).forEach((q,j)=>{const e=document.createElement("button");e.type="button";e.className="rbRow match epNext";e.innerHTML='<span><b></b><small class="ideaTags"></small></span><i>+</i>';e.querySelector("b").textContent=q.t;e.querySelector("small").textContent=q.g||q.a||"";
+        epQ(k,r.nome).forEach((q,j)=>{const e=document.createElement("button");e.type="button";e.className="rbRow match epNext";e.innerHTML='<span><b></b><small class="ideaTags"></small></span><i>+</i>';e.querySelector("b").textContent=q.t;e.querySelector("small").textContent=q.a||"";
           e.onclick=()=>{const P2=cliProfiles(),z=((P2[k]||{}).rubriche||[]).find(y=>y.nome===r.nome);if(!z)return;const i2=(z.lista||[]).findIndex(y=>y.id===q.id&&y.t===q.t);if(i2<0)return;const it=z.lista.splice(i2,1)[0];P2[k].up=Date.now();store.set("clients",P2);
-            if(r.nome!==s.rub){s.rub=r.nome;s.f=r.f||s.f;n.rub=r.nome;n.title=(isCarR(r)?"🎠 ":"📌 ")+r.nome}fill(epIdea(r,it))};box.append(e)})});
+            if(r.nome!==s.rub){s.rub=r.nome;s.f=r.f||s.f;n.rub=r.nome;n.title=(isCarR(r)?"🎠 ":"📌 ")+r.nome}fill(epIdea(r,it))};const wr=document.createElement("div");wr.className="epPickR";wr.append(e,epDet(k,r,q,false));box.append(wr)})});
       L.before(box)}
     {const lb=d.querySelector(":scope>.lbl");if(!SR.length){const e=document.createElement("div");e.className="epPick";e.innerHTML='<p class="epPickH"><b>Nessuna puntata in fila per questa serie</b><br><small>Tocca «Proponimi una puntata» qui sotto, oppure aggiungi le puntate in Metodo › Serie.</small></p>';L.before(e)}
       const D=document.createElement("details");D.className="slOther";const sm=document.createElement("summary");sm.textContent="Oppure usa un'idea normale ("+all.length+") · non è una puntata della serie";D.append(sm);L.before(D);D.append(L);if(lb)lb.hidden=true;
@@ -4886,26 +4890,45 @@ function rubTxt(k,nome,ep){const r=rubOf(k,nome);return `\nSERIE FISSA «${nome}
 function rubMark(k,m,nome,min){const ep=Math.max(min||0,(rubEps(m.client,nome).reduce((a,x)=>Math.max(a,x.ep),0))+1);m.rub=nome;m.ep=ep;m.title=("Ep. "+ep+" · "+m.title).slice(0,90);m.tags=[...new Set([...(m.tags||[]),nome])];m.tr+=rubTxt(k,nome,ep);try{const r=rubOf(k,nome)||{};if(r.mod==="scenetta")m.fun=true;if(isCarR(r)){m.idea=m.idea||{};m.idea.formato="carosello";if(r.mini){m.idea.mini=true;delete m.idea.rac;delete m.carAuto;if(m.carN!==3)m.carN=2;m.tags=[...new Set([...m.tags,"Mini carosello"])]}else if((serieMod(r.mod)||{}).rac)m.idea.rac=true}}catch{}return m}
 /* 🎬 Puntate in fila (21 dic): 10 proposte, l'autore spunta quelle che tiene, il calendario le usa in ordine */
 function epQ(k,nome){return(rubOf(k,nome).lista||[]).filter(x=>x&&x.t)}
-function epIdea(r,x){return{titolo:x.t,gancio:x.g||"",angolo:x.a||"",video:x.v||"",formato:fmtNice(r.f||"reel"),obiettivo:faseLbl(r.ob)||r.ob||"",tema:r.nome}}
+function epIdea(r,x){return{titolo:x.t,gancio:x.g||"",angolo:(x.a||"")+(x.c&&x.c.length?"\nCose da dire, in ordine (seguile): "+x.c.map((t,i)=>(i+1)+") "+t).join(" "):"")+(x.r&&x.r.length?"\n"+(isCarR(r)?"Slide previste":"Riprese previste")+": "+x.r.join("; "):""),video:x.v||"",formato:fmtNice(r.f||"reel"),obiettivo:faseLbl(r.ob)||r.ob||"",tema:r.nome}}
 function epTake(k,nome){const P=cliProfiles(),p=P[k];if(!p||!p.rubriche)return null;const r=p.rubriche.find(z=>z.nome===nome);if(!r||!(r.lista||[]).length)return null;const x=r.lista.shift();p.up=Date.now();store.set("clients",P);return epIdea(r,x)}
 async function epPropose(k,nome){const r=rubOf(k,nome),cl=packCli(k),keep=epQ(k,nome).map(x=>x.t),no=(r.scart||[]).slice(-40);
   const j=await sampleFn.json(`Sei lo stratega di contenuti di ManuLab. Proponi 3 PUNTATE della serie fissa «${nome}» per ${k==="__me"?"il brand personale del creator":packName(k)}. Formato: ${fmtNice(r.f||"reel")}. Obiettivo: ${faseLbl(r.ob)||r.ob}.${rubBrief(k,nome)}
 Regole: 3 puntate tutte diverse tra loro (argomento, richiesta o situazione), ognuna girabile in una sessione con quello che il brand ha davvero, la forma della serie sempre uguale. Solo cose vere o plausibili per questo brand, niente prezzi o fatti inventati.${keep.length?" Puntate già scelte dall'autore (non ripeterle, ma puoi seguirne lo spirito): "+keep.join("; ")+".":""}${no.length?" Puntate SCARTATE dall'autore (non riproporle e cambia direzione rispetto a queste): "+no.join("; ")+".":""}${(r.f||"reel")==="reel"?` Per ogni puntata indica "video", il tipo di video, tra: ${vstyFor(k).map(v=>v[1].replace(/^\S+ /,"")).join(", ")}.`:""}${matTxt(k)}${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}
-Rispondi solo con JSON {"puntate":[{"titolo":"titolo breve della puntata","gancio":"prima frase, semplice come detta a un amico","angolo":"cosa succede o di cosa parla, in una frase","video":"solo per i Reel"}]} con esattamente 3 puntate.`);
-  const L=(j?.puntate||[]).filter(x=>x&&x.titolo).slice(0,3).map((x,i)=>({id:Date.now().toString(36)+i,t:String(x.titolo).slice(0,140),g:String(x.gancio||"").slice(0,300),a:String(x.angolo||"").slice(0,300),v:String(x.video||"").slice(0,60)}));
+Rispondi solo con JSON {"puntate":[{"titolo":"titolo breve della puntata","gancio":"prima frase, semplice come detta a un amico","angolo":"cosa succede o di cosa parla, in una frase","corpo":["3-5 cose da dire dopo il gancio, in ordine, una frase semplice ciascuna, l'ultima è l'invito finale"],"riprese":["3-5 riprese in ordine, ognuna 'Tipo: cosa si vede' (per i caroselli: cosa c'è in ogni slide)"],"video":"solo per i Reel"}]} con esattamente 3 puntate.`);
+  const L=(j?.puntate||[]).filter(x=>x&&x.titolo).slice(0,3).map((x,i)=>({id:Date.now().toString(36)+i,t:String(x.titolo).slice(0,140),g:String(x.gancio||"").slice(0,300),a:String(x.angolo||"").slice(0,300),c:epArr(x.corpo),r:epArr(x.riprese),v:String(x.video||"").slice(0,60)}));
   if(!L.length)throw new Error("non sono arrivate le puntate, riprova");return L}
 const EP_BUSY={};
+function epArr(v){return(Array.isArray(v)?v:[]).map(t=>String(t||"").trim().slice(0,220)).filter(Boolean).slice(0,6)}
+async function epFlesh(k,nome,x){const r=rubOf(k,nome),cl=packCli(k),car=isCarR(r);
+  const j=await sampleFn.json(`Sei lo stratega di contenuti di ManuLab. Prepara il corpo di UNA puntata della serie fissa «${nome}» per ${k==="__me"?"il brand personale del creator":packName(k)}. Formato: ${fmtNice(r.f||"reel")}. Obiettivo: ${faseLbl(r.ob)||r.ob}.${rubBrief(k,nome)}
+PUNTATA: ${x.t}${x.g?"\nGancio: "+x.g:""}${x.a?"\nDi cosa parla: "+x.a:""}
+Regole: segui la forma della serie, parole semplici, solo cose vere o plausibili per questo brand, niente prezzi o fatti inventati (se manca un dato scrivi [da chiedere]).${matTxt(k)}${ctxFor(cl)}${dritteCtx()}
+Rispondi solo con JSON {"gancio":"prima frase, semplice come detta a un amico","corpo":["3-5 cose da dire dopo il gancio, in ordine, una frase ciascuna, l'ultima è l'invito finale"],"riprese":["3-5 ${car?"slide in ordine, cosa c'è in ognuna":"riprese in ordine, ognuna 'Tipo: cosa si vede'"}"]}`);
+  const c=epArr(j?.corpo),rr=epArr(j?.riprese);if(!c.length)throw new Error("non è arrivato il testo, riprova");
+  const P=cliProfiles(),z=((P[k]||{}).rubriche||[]).find(y=>y.nome===nome),it=z&&(z.lista||[]).find(y=>y.id===x.id&&y.t===x.t);
+  if(it){it.c=c;it.r=rr;if(!it.g&&j.gancio)it.g=String(j.gancio).slice(0,300);P[k].up=Date.now();store.set("clients",P)}return it||Object.assign(x,{c,r:rr})}
+/* corpo e riprese di una puntata: si apre sotto il titolo */
+function epDet(k,r,x,open,onDone){const d=document.createElement("details");d.className="epDet";if(open)d.open=true;const car=isCarR(r);
+  const sm=document.createElement("summary");sm.textContent=(x.c&&x.c.length)?"Vedi cosa dici e cosa "+(car?"metti nelle slide":"giri"):"Cosa dici e cosa "+(car?"metti nelle slide":"giri");d.append(sm);
+  const sec=(t,L,num)=>{const h=document.createElement("b");h.className="epDH";h.textContent=t;const l=document.createElement(num?"ol":"ul");l.className="epDL";L.forEach(v=>{const li=document.createElement("li");li.textContent=v;l.append(li)});d.append(h,l)};
+  if(x.g){const h=document.createElement("b");h.className="epDH";h.textContent="Gancio";const p=document.createElement("p");p.className="epDG";p.textContent="«"+x.g+"»";d.append(h,p)}
+  if(x.c&&x.c.length){sec("Cosa dici, in ordine",x.c,1);if(x.r&&x.r.length)sec(car?"Cosa c'è nelle slide":"Le riprese",x.r,1)}
+  else{const p=document.createElement("p");p.className="help";p.style.margin="4px 0";p.textContent="Per questa puntata c'è solo il titolo. Te la sviluppo: frasi da dire in ordine e "+(car?"slide":"riprese")+".";
+    const b=document.createElement("button");b.type="button";b.className="btn sm";b.textContent="✨ Preparami cosa dire e cosa "+(car?"mettere":"girare");const st=document.createElement("small");st.className="help";
+    b.onclick=async ev=>{ev.preventDefault();ev.stopPropagation();b.disabled=true;b.textContent="⏳ Ci penso… (circa 15 secondi)";try{const it=await epFlesh(k,r.nome,x);Object.assign(x,{c:it.c,r:it.r,g:it.g||x.g});const nd=epDet(k,r,x,true,onDone);d.replaceWith(nd);onDone&&onDone()}catch(e){b.disabled=false;b.textContent="✨ Riprova";st.textContent="Non ci sono riuscito: "+errMsg(e)}};d.append(p,b,st)}
+  d.addEventListener("click",e=>e.stopPropagation());return d}
 var SER_OPEN=new Set();
 function epBox(k,r,i){const b=document.createElement("div");b.className="epBox";const Q=r.lista||[],PR=r.prop||[],last=rubEps(packCli(k),r.nome).reduce((a,x)=>Math.max(a,x.ep),0),busy=EP_BUSY[k+"|"+r.nome],re=()=>renderRub(cliProfiles()[cliCur]);
   const h=document.createElement("b");h.className="epH";h.textContent=Q.length?"🎬 Le prossime puntate ("+Q.length+" in fila)":"🎬 Le prossime puntate";b.append(h);
   if(!Q.length&&!PR.length){const e=document.createElement("p");e.className="help";e.textContent="Fatti proporre 3 puntate alla volta e spunta quelle che ti piacciono: il calendario le userà in ordine nei giorni di questa serie.";b.append(e)}
   Q.forEach((x,j)=>{const w=document.createElement("div");w.className="epQ";w.innerHTML='<span class="epT"><span class="epN"></span><b></b><small></small></span><span class="epMv"><button type="button" aria-label="Su">▲</button><button type="button" aria-label="Giù">▼</button><button type="button" aria-label="Togli">✕</button></span>';
-    w.querySelector(".epN").textContent="Ep. "+(last+j+1);w.querySelector("b").textContent=x.t;w.querySelector("small").textContent=x.g||x.a||"";const [u,dn,x2]=w.querySelectorAll(".epMv button");u.disabled=!j;dn.disabled=j===Q.length-1;
+    w.querySelector(".epN").textContent="Ep. "+(last+j+1);w.querySelector("b").textContent=x.t;w.querySelector("small").textContent=x.a||"";w.querySelector(".epT").append(epDet(k,r,x,false));const [u,dn,x2]=w.querySelectorAll(".epMv button");u.disabled=!j;dn.disabled=j===Q.length-1;
     const mv=d=>{cliUpd(q=>{const L=q.rubriche[i].lista,t=L[j];L.splice(j,1);L.splice(j+d,0,t)});re()};u.onclick=()=>mv(-1);dn.onclick=()=>mv(1);
     x2.onclick=()=>{if(!confirm("Togliere «"+x.t+"» dalla fila?"))return;cliUpd(q=>{const z=q.rubriche[i];z.lista.splice(j,1);z.scart=[...(z.scart||[]),x.t].slice(-40)});re()};b.append(w)});
   if(PR.length){const t=document.createElement("p");t.className="help epPh";t.innerHTML="<b>Spunta quelle che ti piacciono</b> e tocca «Tieni queste». Le altre le scarto e non te le ripropongo.";b.append(t);
     const sel=new Set();const go=document.createElement("button");go.type="button";go.className="btn epGo";const upd=()=>{go.textContent=sel.size?"✓ Tieni queste ("+sel.size+")":"Spunta almeno una puntata";go.disabled=!sel.size};
-    PR.forEach(x=>{const l=document.createElement("label");l.className="epP";l.innerHTML='<input type="checkbox"><span><b></b><small></small></span>';l.querySelector("b").textContent=x.t;l.querySelector("small").textContent=[x.g,x.a].filter(Boolean).join(" · ");
+    PR.forEach(x=>{const l=document.createElement("label");l.className="epP";l.innerHTML='<input type="checkbox"><span><b></b><small></small></span>';l.querySelector("b").textContent=x.t;l.querySelector("small").textContent=x.a||"";if(x.c&&x.c.length)l.querySelector("span").append(epDet(k,r,x,false));
       const c=l.querySelector("input");c.onchange=()=>{c.checked?sel.add(x.id):sel.delete(x.id);l.classList.toggle("on",c.checked);upd()};b.append(l)});
     upd();go.onclick=()=>{cliUpd(q=>{const z=q.rubriche[i];z.lista=[...(z.lista||[]),...z.prop.filter(x=>sel.has(x.id))];z.scart=[...(z.scart||[]),...z.prop.filter(x=>!sel.has(x.id)).map(x=>x.t)].slice(-40);delete z.prop});re()};
     const no=document.createElement("button");no.type="button";no.className="btn ghost sm";no.textContent="Non mi piace nessuna: scartale";no.onclick=()=>{if(!confirm("Scarto tutte e 3? Non te le ripropongo."))return;cliUpd(q=>{const z=q.rubriche[i];z.scart=[...(z.scart||[]),...z.prop.map(x=>x.t)].slice(-40);delete z.prop});re()};
