@@ -1466,6 +1466,9 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .ogTabs button[aria-selected=true]{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(17,23,20,.1)}
 .ogTabs i{font-style:normal;font-size:12.5px;font-weight:800;min-width:22px;padding:1px 7px;border-radius:999px;background:#e3e7e4;color:var(--fg)}
 .ogTabs button[aria-selected=true] i{background:var(--accent);color:#fff}
+/* Storie di più giorni (28 dic) */
+.stCards .stDay{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:22px 0 2px;padding-top:14px;border-top:2px solid var(--line);font-size:19px}
+.stCards .stDay:first-of-type{border-top:0;padding-top:0;margin-top:8px}.stCards .stDay span{font-weight:800}.stCards .stDay b{font-weight:600;color:var(--accent-strong)}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1785,7 +1788,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 24 dic · Da fare diviso in contenuti e promemoria</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 28 dic · storie per più giorni</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -1884,17 +1887,20 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
           <span class="lbl">📱 Storie</span>
           <div class="sgBox" id="sgBox">
             <p class="help" style="margin:0">Ogni giorno <b>un argomento</b>, sempre lo stesso schema: 🎬 dietro le quinte → ⭐ prova → 💬 presa di posizione con un invito. Dictax ti dice storia per storia cosa mostrare e cosa scrivere.</p>
-            <label class="lbl" for="sgArg">1 · Di cosa parli oggi?</label>
+            <span class="lbl">1 · Quante storie al giorno?</span>
+            <div class="chips" id="sgN"><button type="button" class="chip" data-n="3">3</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="5">5</button></div>
+            <ol class="sgSeq" id="sgSeq"></ol>
+            <span class="lbl">2 · Per quanti giorni?</span>
+            <div class="chips" id="sgD"><button type="button" class="chip" data-d="1">Solo oggi</button><button type="button" class="chip" data-d="3">3 giorni</button><button type="button" class="chip" data-d="5">5 giorni</button><button type="button" class="chip" data-d="7">7 giorni</button></div>
+            <p class="help" id="sgDHelp" style="margin:-4px 0 0" hidden></p>
+            <label class="lbl" for="sgArg" id="sgArgL">3 · Di cosa parli oggi?</label>
             <input type="text" id="sgArg" placeholder="Es. scegliere un regalo, l'oro di famiglia, la collana giusta per lo scollo" autocomplete="off">
             <button class="back" id="sgSug" type="button" style="align-self:flex-start">✨ Suggeriscimi l'argomento</button>
             <div class="chips" id="sgSugList"></div>
-            <span class="lbl">2 · Quante storie?</span>
-            <div class="chips" id="sgN"><button type="button" class="chip" data-n="3">3</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="5">5</button></div>
-            <ol class="sgSeq" id="sgSeq"></ol>
-            <span class="lbl">3 · Cosa hai a disposizione?</span>
+            <span class="lbl">4 · Cosa hai a disposizione?</span>
             <div class="chips" id="sgMat"><button type="button" class="chip" data-m="foto">📷 Foto dei prodotti</button><button type="button" class="chip" data-m="clip">🎬 Spezzoni dei reel o dello shooting</button><button type="button" class="chip" data-m="oggi">🤳 Posso girare oggi</button><button type="button" class="chip" data-m="rev">⭐ Una recensione vera</button></div>
             <textarea id="sgRev" rows="3" hidden placeholder="Incolla qui la recensione o il messaggio del cliente (vero)"></textarea>
-            <label class="lbl" for="sgInfo">4 · Informazioni confermate dal cliente (facoltativo)</label>
+            <label class="lbl" for="sgInfo">5 · Informazioni confermate dal cliente (facoltativo)</label>
             <input type="text" id="sgInfo" placeholder="Es. bracciale 89 €, aperti anche domenica, incisione gratis fino al 24" autocomplete="off">
             <p class="help" style="margin:-4px 0 0">Prezzi, offerte, orari. Se lo lasci vuoto, Dictax non ne scrive: niente di inventato.</p>
             <button class="btn big" id="sgGo" type="button">✨ Crea le 3 storie</button>
@@ -3292,7 +3298,9 @@ Rispondi solo con le storie, senza preamboli; alla fine aggiungi "CONSIGLI MANUL
   catch(e){$("stStat").textContent=errMsg(e)}finally{btns.forEach(b=>b.disabled=false)}}
 
 /* 📱 Storie: schema fisso (dietro le quinte → prova → presa di posizione), argomento che cambia */
-var sgN=+(localStorage.getItem("dx1_sgN")||3),sgMat=new Set(["foto","clip"]);
+var sgN=+(localStorage.getItem("dx1_sgN")||3),sgD=+(localStorage.getItem("dx1_sgD")||1),sgMat=new Set(["foto","clip"]);if(![1,3,5,7].includes(sgD))sgD=1;
+const SG_WD=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+function sgDays(D){const a=[],t=new Date(today()+"T12:00");for(let i=0;i<D;i++){const d=new Date(+t+(D>1?i+1:i)*864e5);a.push({ds:isoD(d),lbl:SG_WD[d.getDay()]+" "+d.getDate()+" "+d.toLocaleDateString("it-IT",{month:"short"}).replace(".","")})}return a}
 const SG_SEQ={3:["bts","prova","pos"],4:["gancio","bts","prova","pos"],5:["gancio","bts","prova","pos","invito"]};
 const SG_LBL={gancio:"❓ Domanda",bts:"🎬 Dietro le quinte",prova:"⭐ Prova",pos:"💬 Presa di posizione",invito:"👉 Invito"};
 const SG_HELP={gancio:"una domanda che ferma chi guarda, con un sondaggio",bts:"il lavoro vero dietro l'argomento",prova:"una recensione vera o il prodotto mostrato davvero",pos:"il tuo consiglio netto",invito:"una sola azione: scrivere, passare, prenotare"};
@@ -3304,9 +3312,51 @@ function sgDesc(k,N){return{
  invito:"INVITO: una sola azione concreta e facile (\"Scrivimi [PAROLA]\", passa in negozio, prenota). Se ci sono informazioni confermate (prezzo, offerta, orari) usale qui."}[k]}
 function renderSg(){document.querySelectorAll("#sgN .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===sgN));
  document.querySelectorAll("#sgMat .chip").forEach(b=>b.setAttribute("aria-pressed",sgMat.has(b.dataset.m)));$("sgRev").hidden=!sgMat.has("rev");
- $("sgSeq").innerHTML=SG_SEQ[sgN].map(k=>`<li><b>${SG_LBL[k]}</b> <small>· ${SG_HELP[k]}</small></li>`).join("");$("sgGo").textContent=`✨ Crea le ${sgN} storie`}
+ $("sgSeq").innerHTML=SG_SEQ[sgN].map(k=>`<li><b>${SG_LBL[k]}</b> <small>· ${SG_HELP[k]}</small></li>`).join("");
+ document.querySelectorAll("#sgD .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===sgD));const multi=sgD>1,tot=sgN*sgD;
+ $("sgArgL").textContent=multi?"3 · C'è un filo per questi giorni? (facoltativo)":"3 · Di cosa parli oggi?";$("sgArg").placeholder=multi?"Es. le feste di fine anno, i nuovi arrivi. Vuoto: Dictax sceglie un tema per ogni giorno":"Es. scegliere un regalo, l'oro di famiglia, la collana giusta per lo scollo";
+ $("sgSug").hidden=multi;if(multi)$("sgSugList").innerHTML="";const dd=sgDays(sgD);$("sgDHelp").hidden=!multi;$("sgDHelp").textContent=multi?`Da ${dd[0].lbl} a ${dd[dd.length-1].lbl}: un tema diverso ogni giorno, ${tot} storie in tutto, da preparare in una sola sessione.`:"";
+ $("sgGo").textContent=multi?`✨ Crea ${tot} storie per ${sgD} giorni`:`✨ Crea le ${sgN} storie`}
+$("sgD").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;sgD=+b.dataset.d;try{localStorage.setItem("dx1_sgD",sgD)}catch{}renderSg()};
 $("sgN").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;sgN=+b.dataset.n;try{localStorage.setItem("dx1_sgN",sgN)}catch{}renderSg()};
 $("sgMat").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const m=b.dataset.m;sgMat.has(m)?sgMat.delete(m):sgMat.add(m);renderSg();if(m==="rev"&&sgMat.has(m))$("sgRev").focus()};
+async function sgWeek(cl,arg){const rev=sgMat.has("rev")?$("sgRev").value.trim():"",info=$("sgInfo").value.trim(),N=sgN,D=sgD,seq=SG_SEQ[N],dd=sgDays(D),tot=N*D;
+ const MAT={foto:"foto dei prodotti già fatte",clip:"spezzoni dei reel o dello shooting già girati",oggi:"si può girare qualcosa di nuovo col telefono (in negozio o al lavoro)"};const mat=[...sgMat].filter(m=>MAT[m]).map(m=>MAT[m]);
+ const prev=store.get("notes",[]).filter(n=>n.client===cl&&n.sg).slice(0,10).map(n=>n.sg.arg).filter(Boolean);
+ const foto=Math.ceil(tot*1.3/5)*5,min=tot*7,max=tot*10,h=x=>{const o=Math.round(x/30)/2;return String(o).replace(".",",")};
+ const B=$("sgGo");B.disabled=true;$("sgStat").textContent=`Sto preparando ${tot} storie per ${D} giorni… ci vuole circa un minuto.`;
+ const prompt=`Prepara le STORIE Instagram di ${D} giorni per questo cliente: ${N} storie al giorno, ${tot} in tutto. Si preparano tutte in una sola sessione.
+GIORNI (in quest'ordine): ${dd.map(d=>d.lbl).join(", ")}.
+${arg?"FILO COMUNE DI QUESTI GIORNI (ogni giorno lo guarda da un lato diverso): "+arg:"Scegli tu un TEMA diverso per ogni giorno, preso dalla vita vera di questo cliente (prodotti o servizi reali, il lavoro, i clienti, il momento dell'anno vero)."}
+Ogni giorno ha UN tema con un nome breve (2-4 parole, es. "Arrivi e novità", "Dietro il banco"). Temi tutti diversi tra loro.${prev.length?" Argomenti già usati di recente, non ripeterli: "+prev.join("; ")+".":""}
+OGNI GIORNO segue lo stesso schema, in quest'ordine:
+${seq.map((k,i)=>(i+1)+". "+sgDesc(k,N)).join("\n")}
+Nell'arco dei ${D} giorni l'invito a comprare o a chiedere un preventivo compare in un solo giorno; negli altri l'azione finale è leggera (rispondere, votare, passare a trovarci).
+MATERIALE A DISPOSIZIONE (la riga "📷 Cosa mostrare" usa solo questo): ${mat.length?mat.join("; "):"nessun materiale pronto: proponi cose facilissime da fotografare col telefono"}.${rev?"\nRECENSIONE VERA (usala in una sola storia ⭐ Prova, senza cambiarne il senso): "+rev:"\nNon c'è una recensione vera: le storie ⭐ Prova sono dimostrazioni."}
+${info?"INFORMAZIONI CONFERMATE DAL CLIENTE (usale così, senza aggiungere altro): "+info:"Nessun prezzo, offerta, orario, disponibilità o scadenza confermati: non scriverne nessuno."}
+REGOLE: frasi brevi e parlate, come le direbbe il titolare a un cliente in negozio; ogni frase ha senso nella vita reale; niente hashtag; niente aggettivi vuoti (speciale, magico, unico, incredibile, perfetto): al loro posto una cosa concreta che si vede, si tocca o si assaggia; non inventare arrivi, clienti, recensioni, eventi, "ultimi pezzi" o numeri; ogni storia si fa con una foto o un video facile. Nessuna parte tra parentesi quadre tranne [PAROLA] (scegli tu la parola).
+Scrivi ESATTAMENTE così, senza asterischi né markdown, con una riga vuota tra una storia e l'altra:
+GIORNO 1 · <giorno e data come sopra> · <nome del tema>
+STORIA 1 · <tipo dallo schema>
+📷 Cosa mostrare: cosa fotografare o riprendere, massimo 10 parole
+📝 Testo: il testo da scrivere sopra, tra virgolette, massimo 15 parole
+🎯 Sticker: tipo e testo, oppure "nessuno"
+
+(la numerazione delle storie riparte da 1 ogni giorno)
+
+Dopo tutti i giorni aggiungi:
+🛠 COME FARLE IN UNA SOLA SESSIONE:
+- Foto da chiedere al cliente: circa ${foto}, miste (scrivi quali, in base ai temi: prodotti, banco, lavori fatti, dettagli…)
+- Template: 4-5 modelli Canva sempre uguali, stesso carattere e stessi colori del brand
+- Testi: sono già tutti qui sopra, si copiano e incollano
+- Tempo: circa ${h(min)}-${h(max)} ore per tutte le ${tot} storie
+📋 DA CHIEDERE AL CLIENTE: le cose da farsi confermare prima di pubblicare (una per riga), oppure "niente"
+Formato che stai scrivendo: Storie.${ctxFor(cl)}${perfCtx(cl)}${dritteCtx()}${langRule()}`;
+ try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,tier:"default"})});const t=String(d.text||"").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").trim();if(!/STORIA\s*1/i.test(t))throw new Error("Non sono riuscito a preparare le storie: riprova.");
+  const dl=x=>x.lbl.split(" ").slice(1).join(" ");
+  const n={id:"n"+Date.now(),at:Date.now(),tr:[arg&&"Filo: "+arg,"Giorni: "+dd.map(x=>x.lbl).join(", "),N+" storie al giorno, schema: "+seq.map(k=>SG_LBL[k]).join(" → "),mat.length&&"Materiale: "+mat.join(", "),rev&&"Recensione: "+rev,info&&"Confermato: "+info].filter(Boolean).join("\n"),out:{storie:t},type:"contenuto",client:cl,st:"lavoro",pub:dd[0].ds,title:"📱 Storie di "+D+" giorni · dal "+dl(dd[0])+" · "+tot+" storie",tags:["Storie",D+" giorni"],sg:{arg,n:N,d:D,mat:[...sgMat]},phN:0};
+  saveNote(n);$("sgArg").value="";$("sgRev").value="";$("sgStat").textContent="";renderList();autoVoted.add(n.id);openNote(n)}
+ catch(e){$("sgStat").textContent=errMsg(e)}finally{B.disabled=false}}
 function sgReset(){$("sgArg").value="";$("sgRev").value="";$("sgInfo").value="";$("sgSugList").innerHTML="";$("sgStat").textContent="";sgMat=new Set(["foto","clip"]);renderSg()}
 renderSg();
 const sgCli=()=>$("cName").value.trim();
@@ -3317,7 +3367,7 @@ Rispondi solo con JSON: {"argomenti":["…"]}${ctxFor(cl)}${dritteCtx()}`;
  try{const d=await api("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({input:prompt,tier:"quick"})});const j=parseJSON(String(d.text||""))||{};const a=(j.argomenti||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,5);if(!a.length)throw new Error("Non ho trovato argomenti: riprova.");
   const L=$("sgSugList");L.innerHTML="";a.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=()=>{$("sgArg").value=t;L.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b))};L.append(b)});$("sgStat").textContent="Tocca un argomento oppure scrivine uno tuo."}
  catch(e){$("sgStat").textContent=errMsg(e)}finally{B.disabled=false}};
-$("sgGo").onclick=async()=>{const cl=sgCli(),arg=$("sgArg").value.trim();if(!cl){$("sgStat").textContent="Salva prima il cliente.";return}if(!arg){$("sgStat").textContent="Scrivi di cosa parli oggi (o tocca \"Suggeriscimi l'argomento\").";$("sgArg").focus();return}
+$("sgGo").onclick=async()=>{const cl=sgCli(),arg=$("sgArg").value.trim();if(!cl){$("sgStat").textContent="Salva prima il cliente.";return}if(sgD>1)return sgWeek(cl,arg);if(!arg){$("sgStat").textContent="Scrivi di cosa parli oggi (o tocca \"Suggeriscimi l'argomento\").";$("sgArg").focus();return}
  const rev=sgMat.has("rev")?$("sgRev").value.trim():"",info=$("sgInfo").value.trim(),N=sgN,seq=SG_SEQ[N];
  const MAT={foto:"foto dei prodotti già fatte",clip:"spezzoni dei reel o dello shooting già girati",oggi:"si può girare qualcosa di nuovo oggi col telefono (in negozio o al lavoro)"};const mat=[...sgMat].filter(m=>MAT[m]).map(m=>MAT[m]);
  const B=$("sgGo");B.disabled=true;$("sgStat").textContent=`Sto creando le ${N} storie…`;
@@ -4238,21 +4288,21 @@ Rispondi solo con JSON {"durata":"es. 35 secondi","musica":"che tipo di musica e
     catch(e){gs.textContent=errMsg(e)}finally{go.disabled=false;bar.hidden=true;try{wl&&wl.release()}catch{}}};
   renderSubs();renderEd();renderEdBtn();renderMain();return d}
 function storyCards(el,text,n){const L=String(text||"").replace(/\*\*/g,"").split("\n"),S=[],pre=[],post=[];let c=null,tail=false;
-  L.forEach(l=>{const x=l.trim(),m=x.match(/^\W*STORIA\s*(\d+)\s*(?:[·:\-–]\s*(.*))?$/i);if(m){c={n:m[1],tipo:(m[2]||"").split("·")[0].trim(),ls:[]};S.push(c);tail=false;return}
-    if(/^\W*(DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI)/i.test(x)){tail=true;c=null}
+  L.forEach(l=>{const x=l.trim(),g=x.match(/^\W*GIORNO\s*\d+\s*[·:\-–]\s*(.+)$/i);if(g&&!tail){S.push({day:g[1].split(/\s*·\s*/)});c=null;return}const m=x.match(/^\W*STORIA\s*(\d+)\s*(?:[·:\-–]\s*(.*))?$/i);if(m){c={n:m[1],tipo:(m[2]||"").split("·")[0].trim(),ls:[]};S.push(c);tail=false;return}
+    if(/^\W*(DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI|COME FARLE)/i.test(x)){tail=true;c=null}
     if(tail)post.push(l);else if(c){if(x)c.ls.push(x)}else pre.push(l)});
-  if(!S.length)return false;el.textContent="";el.classList.add("docTxt","stCards");const ok=n.fotoOk||(n.fotoOk={});let fi=0,tot=0;
+  if(!S.some(s=>!s.day))return false;el.textContent="";el.classList.add("docTxt","stCards");const ok=n.fotoOk||(n.fotoOk={});let fi=0,tot=0;
   const pr=document.createElement("p");pr.className="stProg";el.append(pr);const upd=()=>{const d=Object.keys(ok).filter(i=>ok[i]&&i<tot).length;pr.textContent=tot?(d===tot?"✓ Tutte le foto sono fatte":"📷 Foto fatte: "+d+" su "+tot):"";pr.hidden=!tot};
   if(pre.join("").trim()){const P=document.createElement("div");docFmt(P,pre.join("\n"));el.append(P)}
-  S.forEach(s=>{const C=document.createElement("section");C.className="stC";const H=document.createElement("div");H.className="stCH";const N=document.createElement("span");N.className="stN";N.textContent=s.n;const T=document.createElement("span");T.textContent=s.tipo||"Storia "+s.n;H.append(N,T);C.append(H);
+  S.forEach(s=>{if(s.day){const H=document.createElement("h3");H.className="stDay";const a=document.createElement("span");a.textContent=s.day[0];H.append(a);if(s.day[1]){const b=document.createElement("b");b.textContent=s.day.slice(1).join(" · ");H.append(b)}el.append(H);return}const C=document.createElement("section");C.className="stC";const H=document.createElement("div");H.className="stCH";const N=document.createElement("span");N.className="stN";N.textContent=s.n;const T=document.createElement("span");T.textContent=s.tipo||"Storia "+s.n;H.append(N,T);C.append(H);
     const rows=[];let ph=null;s.ls.forEach(x=>{const m=x.match(/^[^A-Za-zÀ-ÿ]*([A-Za-zÀ-ÿ' ]{2,28}?)\s*:\s*(.*)$/);if(m&&/^Cosa (mostrare|mettere|fotografare)$/i.test(m[1].trim())&&!ph)ph=m[2].trim();else if(m)rows.push([m[1].trim(),m[2].trim()]);else rows.push(["",x])});
     if(ph){const i=fi++;tot++;const P=document.createElement("label");P.className="stPh"+(ok[i]?" on":"");P.innerHTML='<input type="checkbox"><span><b>Da fotografare</b><span class="stPhT"></span></span>';const cb=P.querySelector("input");cb.checked=!!ok[i];P.querySelector(".stPhT").textContent=ph;
       cb.onchange=()=>{if(cb.checked)ok[i]=1;else delete ok[i];P.classList.toggle("on",cb.checked);saveNote(n);upd()};C.append(P)}
-    rows.forEach(([lb,v])=>{if(!v)return;const r=document.createElement("div");r.className="stL"+(/^testo/i.test(lb)?" stTx":"");if(lb){const b=document.createElement("b");b.textContent=lb;r.append(b)}const t=document.createElement("span");t.textContent=v;r.append(t);
+    rows.forEach(([lb,v])=>{if(!v||/^["«“]?nessuno["»”]?\.?$/i.test(v))return;const r=document.createElement("div");r.className="stL"+(/^testo/i.test(lb)?" stTx":"");if(lb){const b=document.createElement("b");b.textContent=lb;r.append(b)}const t=document.createElement("span");t.textContent=v;r.append(t);
       if(/^testo/i.test(lb)){const cp=document.createElement("button");cp.type="button";cp.className="stCp";cp.textContent="Copia";cp.onclick=()=>copyText(v.replace(/^["«“]|["»”]$/g,""),cp);r.append(cp)}C.append(r)});
     el.append(C)});
   if(post.join("").trim()){const P=document.createElement("div");P.className="stTail";docFmt(P,post.join("\n"));el.append(P)}upd();return true}
-function fotoList(t){const R=[];let st="",nx=false;String(t||"").split("\n").forEach(l=>{const x=l.trim();let m=x.match(/^STORIA\s*(\d+)/i);if(m){st="Storia "+m[1];nx=false;return}if(/DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI/i.test(x)){nx=/DA GIRARE/i.test(x);st="";const r=x.split(":").slice(1).join(":").trim();if(nx&&r&&!/^niente/i.test(r))R.push({s:"Prossima volta",t:r,nx:1});return}if(nx){const r=x.replace(/^[-•·\d.)\s]+/,"").trim();if(r)R.push({s:"Prossima volta",t:r,nx:1});return}m=x.match(/^(?:📷\s*)?Cosa (?:mostrare|mettere|fotografare)\s*:\s*(.+)/i);if(m&&st)R.push({s:st,t:m[1].trim()})});return R}
+function fotoList(t){const R=[];let st="",nx=false,gd="";String(t||"").split("\n").forEach(l=>{const x=l.trim();let g=x.match(/^\W*GIORNO\s*\d+\s*[·:\-–]\s*([^·]+)/i);if(g){gd=g[1].trim().split(" ")[0]+" · ";st="";nx=false;return}let m=x.match(/^\W*STORIA\s*(\d+)/i);if(m){st=gd+"Storia "+m[1];nx=false;return}if(/DA GIRARE AL PROSSIMO|DA CHIEDERE AL CLIENTE|CONSIGLI|COME FARLE/i.test(x)){nx=/DA GIRARE/i.test(x);st="";const r=x.split(":").slice(1).join(":").trim();if(nx&&r&&!/^niente/i.test(r))R.push({s:"Prossima volta",t:r,nx:1});return}if(nx){const r=x.replace(/^[-•·\d.)\s]+/,"").trim();if(r)R.push({s:"Prossima volta",t:r,nx:1});return}m=x.match(/^(?:📷\s*)?Cosa (?:mostrare|mettere|fotografare)\s*:\s*(.+)/i);if(m&&st)R.push({s:st,t:m[1].trim()})});return R}
 function fotoCard(n){const F=fotoList(n.out?.storie);if(!F.length)return null;const ok=n.fotoOk||{},now=F.filter(x=>!x.nx),nx=F.filter(x=>x.nx);const d=document.createElement("article");d.className="card shotCard fotoCard";const done=now.filter((x,i)=>ok[i]).length;
   d.innerHTML='<div class="shotHead"><b>📷 Cosa fotografare</b><span></span></div><p class="help" style="margin:0">Le foto e i video da fare col telefono, in verticale. Spunta man mano.</p><div class="shotBar"><i></i></div><div class="shotList"></div>';
   d.querySelector(".shotHead span").textContent=now.length&&done===now.length?"✓ Tutto fatto":done+" su "+now.length;d.querySelector(".shotBar i").style.width=(now.length?done/now.length*100:0)+"%";
