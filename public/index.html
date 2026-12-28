@@ -1504,7 +1504,7 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .serAdd[open]{padding-bottom:14px}.serForm{display:flex;flex-direction:column;gap:8px;margin-top:12px}.serForm>b{font-size:15px}
 .epMine{display:flex;gap:8px;margin-top:8px}.epMine input{flex:1;min-width:0}
 /* Scegli la puntata (28 dic) */
-.epPick{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}.epPickH{margin:0;font-size:15px;line-height:1.4}.epPickH small{color:var(--muted);font-size:13.5px}.epPickS{font-weight:700;color:var(--accent-strong);font-size:13.5px;margin-top:4px}
+.epPick{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px;border:2px solid #e0592a;background:#fff7f2;border-radius:14px;padding:12px}.slOther{border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-top:6px}.slOther>summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--muted);padding:12px 0}.slOther[open]{padding-bottom:12px}.epPickH{margin:0;font-size:15px;line-height:1.4}.epPickH small{color:var(--muted);font-size:13.5px}.epPickS{font-weight:700;color:var(--accent-strong);font-size:13.5px;margin-top:4px}
 /* Filtri link e note (16 dic) */
 body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
 .ntFlt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.ntFlt .cfSel{margin:0}.ntFlt:has(>:only-child){grid-template-columns:1fr}@media(min-width:980px){.ntFlt{max-width:640px}}
@@ -1824,7 +1824,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 28 dic · scegli la puntata</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 28 dic · serie separate dalle idee</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -4833,7 +4833,10 @@ function slotCard(n){const d=document.createElement("article");d.className="card
         epQ(k,r.nome).forEach((q,j)=>{const e=document.createElement("button");e.type="button";e.className="rbRow match epNext";e.innerHTML='<span><b></b><small class="ideaTags"></small></span><i>+</i>';e.querySelector("b").textContent=q.t;e.querySelector("small").textContent=q.g||q.a||"";
           e.onclick=()=>{const P2=cliProfiles(),z=((P2[k]||{}).rubriche||[]).find(y=>y.nome===r.nome);if(!z)return;const i2=(z.lista||[]).findIndex(y=>y.id===q.id&&y.t===q.t);if(i2<0)return;const it=z.lista.splice(i2,1)[0];P2[k].up=Date.now();store.set("clients",P2);
             if(r.nome!==s.rub){s.rub=r.nome;s.f=r.f||s.f;n.rub=r.nome;n.title=(isCarR(r)?"🎠 ":"📌 ")+r.nome}fill(epIdea(r,it))};box.append(e)})});
-      L.prepend(box)}}
+      L.before(box)}
+    {const lb=d.querySelector(":scope>.lbl");if(!SR.length){const e=document.createElement("div");e.className="epPick";e.innerHTML='<p class="epPickH"><b>Nessuna puntata in fila per questa serie</b><br><small>Tocca «Proponimi una puntata» qui sotto, oppure aggiungi le puntate in Metodo › Serie.</small></p>';L.before(e)}
+      const D=document.createElement("details");D.className="slOther";const sm=document.createElement("summary");sm.textContent="Oppure usa un'idea normale ("+all.length+") · non è una puntata della serie";D.append(sm);L.before(D);D.append(L);if(lb)lb.hidden=true;
+      const ai0=d.querySelector(".slAi");if(ai0){ai0.textContent="✨ Proponimi una puntata nuova";D.before(ai0)}}}
   const ai=d.querySelector(".slAi"),st=d.querySelector(".slSt");if(!k||!P[k])ai.hidden=true;if(!s.periodo){const sc=seasonChip();if(sc){const w=document.createElement("div");w.className="seasonRow";w.append(sc);ai.before(w)}}
   ai.onclick=async()=>{ai.disabled=true;st.textContent="Sto pensando all'idea…";
     try{const cl=packCli(k),seen=[...(p.ideas||[]).map(x=>x.titolo),...contents().filter(c=>(c.client||"")===cl).slice(-30).map(c=>c.title)].filter(Boolean).join("; ");
