@@ -1503,6 +1503,19 @@ details.adsCard[open] .adsSum{margin-bottom:10px}
 .serAdd{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:0 14px}.serAdd>summary{font-weight:700;font-size:15px;padding:13px 0;cursor:pointer;color:var(--accent-strong)}
 .serAdd[open]{padding-bottom:14px}.serForm{display:flex;flex-direction:column;gap:8px;margin-top:12px}.serForm>b{font-size:15px}
 .epMine{display:flex;gap:8px;margin-top:8px}.epMine input{flex:1;min-width:0}
+/* Modalità registra (29 dic) */
+.recGo{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;margin:10px 0 14px;padding:12px 16px;border:0;border-radius:14px;background:#111714;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.recGo svg{width:22px;height:22px;flex:none;color:#e5484d}.recGo span{display:flex;flex-direction:column}.recGo b{font-size:16px}.recGo small{font-size:13px;opacity:.75}
+.recMode{position:fixed;inset:0;z-index:200;background:#0b0d0c;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.rmCam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.55;z-index:0}
+.rmTop,.rmMid,.rmBar{position:relative;z-index:1}
+.rmTop{display:flex;align-items:center;gap:10px;padding:14px 16px}.rmPos{flex:1;text-align:center;font-size:14px;opacity:.75}
+.rmTop button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}.rmX{width:40px;height:40px;padding:0!important;font-size:18px!important}
+.rmMid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 26px;cursor:pointer;max-width:900px;margin:0 auto;width:100%;box-sizing:border-box}
+.rmLab{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5fd38d;margin-bottom:12px;min-height:16px}
+.rmT{margin:0;font-size:clamp(30px,7.5vw,58px);line-height:1.22;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.6)}.rmMid.end .rmT{color:#5fd38d}
+.rmBar{display:flex;gap:12px;padding:16px}.rmBar button{flex:1;border:0;border-radius:16px;padding:18px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.rmPrev{background:rgba(255,255,255,.12);color:#fff;flex:0 0 34%!important}.rmPrev:disabled{opacity:.35}.rmNext{background:#1e9a55;color:#fff}
 /* Calendario: solo Settimana, Mese, Brand (29 dic) */
 #calViews button[data-v="stato"],#calViews button[data-v="nodate"]{display:none!important}
 /* Script reale: Gancio/Corpo/Invito (28 dic) */
@@ -1840,7 +1853,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 dic · calendario con 3 schede</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 dic · modalità registra</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -4588,13 +4601,30 @@ function sayItems(raw){const out=[];raw.forEach(l=>{if(l&&l.lab){out.push({t:SAY
 function sayList(n,raw,para){const W=document.createElement("div");W.className="sayList";const L=sayItems(raw),key=L.map(x=>x.t).join("|").length+":"+L.length;
   if(!n.sayOk||n.sayOk.k!==key)n.sayOk={k:key,i:[]};const ok=new Set(n.sayOk.i),tot=L.filter(x=>x.say).length;
   const H=document.createElement("div");H.className="sayH";const ht=document.createElement("span");ht.className="dH";ht.textContent="Cosa dici, frase per frase";const pr=document.createElement("small");pr.className="sayPr";H.append(ht,pr);W.append(H);
+  const rb=document.createElement("button");rb.type="button";rb.className="recGo";rb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg><span><b>Modalità registra</b><small>Una frase alla volta, grande, mentre giri</small></span>';W.append(rb);
   const upd=()=>{pr.textContent=[...ok].filter(i=>L[i]&&L[i].say).length+" su "+tot+" dette"};
   L.forEach((x,i)=>{if(x.lab){const b=document.createElement("div");b.className="sayLab";b.textContent=x.t;W.append(b);return}if(!x.say){const p=para(x.t,"sayCue");W.append(p);return}
-    const r=document.createElement("label");r.className="sayR"+(ok.has(i)?" on":"");const c=document.createElement("input");c.type="checkbox";c.checked=ok.has(i);
+    const r=document.createElement("label");r.className="sayR"+(ok.has(i)?" on":"");r.dataset.i=i;const c=document.createElement("input");c.type="checkbox";c.checked=ok.has(i);
     const nb=document.createElement("span");nb.className="sayN";nb.textContent=String(L.slice(0,i+1).filter(y=>y.say).length);
     const p=para(x.t);p.classList.add("sayT");r.append(c,nb,p);
     c.onchange=()=>{c.checked?ok.add(i):ok.delete(i);r.classList.toggle("on",c.checked);n.sayOk={k:key,i:[...ok]};const ss=allNotes().find(z=>z.id===n.id);if(ss){ss.sayOk=n.sayOk;saveNote(ss)}upd()};W.append(r)});
+  rb.onclick=()=>recMode(n,L,key,ok,()=>{upd();W.querySelectorAll(".sayR").forEach(r=>{const c=r.querySelector("input"),i=+r.dataset.i;c.checked=ok.has(i);r.classList.toggle("on",ok.has(i))})});
   upd();return W}
+/* ⏺ Modalità registra: solo la frase da dire adesso, grande; tocchi e passi alla prossima (come leggere mentre giri) */
+async function recMode(n,L,key,ok,done){const S=L.map((x,i)=>({x,i})).filter(o=>o.x.say);if(!S.length)return;const lab=i=>{for(let j=i;j>=0;j--)if(L[j].lab)return L[j].t;return""};
+  let p=S.findIndex(o=>!ok.has(o.i));if(p<0)p=0;const V=document.createElement("div");V.className="recMode";V.setAttribute("role","dialog");V.setAttribute("aria-label","Modalità registra");
+  V.innerHTML='<video class="rmCam" playsinline muted autoplay hidden></video><div class="rmTop"><button type="button" class="rmX" aria-label="Chiudi">✕</button><span class="rmPos"></span><button type="button" class="rmCamB">Vedi te stesso</button></div><div class="rmMid"><span class="rmLab"></span><p class="rmT"></p></div><div class="rmBar"><button type="button" class="rmPrev">‹ Indietro</button><button type="button" class="rmNext">Avanti ›</button></div>';
+  document.body.append(V);document.body.style.overflow="hidden";let lock=null;try{lock=await navigator.wakeLock?.request("screen")}catch{}let cam=null;
+  const save=()=>{n.sayOk={k:key,i:[...ok]};const ss=allNotes().find(z=>z.id===n.id);if(ss){ss.sayOk=n.sayOk;saveNote(ss)}};
+  const show=()=>{const V2=V.querySelector(".rmMid");if(p>=S.length){V.querySelector(".rmPos").textContent="Finito";V.querySelector(".rmLab").textContent="";V.querySelector(".rmT").textContent="Hai detto tutte le frasi. Bravo!";V.querySelector(".rmNext").textContent="Chiudi";V2.classList.add("end");return}
+    V2.classList.remove("end");const o=S[p];V.querySelector(".rmPos").textContent="Frase "+(p+1)+" di "+S.length;V.querySelector(".rmLab").textContent=lab(o.i);V.querySelector(".rmT").textContent=o.x.t.replace(/\[[^\]]*\]/g,"").replace(/\s{2,}/g," ").trim();V.querySelector(".rmNext").textContent=p===S.length-1?"Ultima ›":"Avanti ›";V.querySelector(".rmPrev").disabled=p===0};
+  const close=()=>{try{cam&&cam.getTracks().forEach(t=>t.stop())}catch{}try{lock&&lock.release()}catch{}document.removeEventListener("keydown",key2);V.remove();document.body.style.overflow="";done&&done()};
+  const next=()=>{if(p>=S.length){close();return}ok.add(S[p].i);save();p++;show()};const prev=()=>{if(p>0){p--;ok.delete(S[p].i);save();show()}};
+  const key2=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();next()}else if(e.key==="ArrowLeft")prev()};document.addEventListener("keydown",key2);
+  V.querySelector(".rmX").onclick=close;V.querySelector(".rmNext").onclick=next;V.querySelector(".rmPrev").onclick=prev;V.querySelector(".rmMid").onclick=next;
+  V.querySelector(".rmCamB").onclick=async e=>{const b=e.currentTarget,vid=V.querySelector(".rmCam");if(cam){cam.getTracks().forEach(t=>t.stop());cam=null;vid.hidden=true;V.classList.remove("cam");b.textContent="Vedi te stesso";return}
+    try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});vid.srcObject=cam;vid.hidden=false;V.classList.add("cam");b.textContent="Togli la fotocamera"}catch{b.textContent="Fotocamera non disponibile"}};
+  show()}
 /* ✨ Chiedi a Dictax di cambiare qualcosa: una barra sola al posto di Sistemalo, altro formato e Non mi piace */
 let askBusy=false;
 function undoOf(n){const k=mainKey(n),u=n.undoV&&n.undoV.k===k?{t:"fix",at:n.undoV.at||0}:null,v=(n.vers||[]).at(-1),w=v?{t:"ver",at:v.at||0}:null;return u&&w?(u.at>=w.at?u:w):u||w}
