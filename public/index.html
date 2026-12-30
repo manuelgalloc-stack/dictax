@@ -1853,7 +1853,7 @@ body.ntF .filters #clientFilter,body.ntF #tagChip{display:none!important}
       <div class="head"><span class="fmt">I tuoi dati</span></div>
       <button class="btn ghost" id="dataDl">⬇️ Scarica tutti i miei dati</button>
       <button class="btn ghost" id="guideAgain">👋 Rivedi la guida</button>
-      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 29 dic · modalità registra</p>
+      <p class="help" id="appVer" style="margin:0;text-align:center">Versione 30 dic · menu promemoria, appunti, calendario</p>
       <a class="btn ghost" href="/privacy.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🔒 Privacy e termini d'uso</a>
       <button class="btn danger" id="dataDel">🗑 Elimina tutti i miei dati</button>
     </div>
@@ -5523,7 +5523,7 @@ function setDv(v,tf,cf){dview=v;try{localStorage.setItem("dx1_dview",v)}catch{}
 function dvItems(lim,noC){const td=today(),out={late:[],tod:[],next:[],later:[]};
   const put=(day,it)=>{if(day<td)out.late.push(it);else if(day===td)out.tod.push(it);else if(!lim||day<=lim)out.next.push(it);else out.later.push(it)};
   if(!noC)contents().filter(n=>!n.stw&&!n.memo&&!n.ex&&!n.arch&&n.pub&&!isPub(n)).forEach(n=>{if(n.pub<td&&isFatto(n))return;if(n.pub>td&&isFatto(n))return;put(n.pub,{k:"c",n,d:n.pub})});
-  visNotes().forEach(n=>{if(n.rem&&!n.rem.done&&n.rem.at)put(n.rem.at.slice(0,10),{k:"r",n,d:n.rem.at});(Array.isArray(n.tasks)?n.tasks:[]).forEach(x=>{if(!x.done&&x.due)put(x.due,{k:"t",n,x,d:x.due})})});
+  visNotes().forEach(n=>{if(noC&&typeOf(n)==="contenuto")return;if(n.rem&&!n.rem.done&&n.rem.at)put(n.rem.at.slice(0,10),{k:"r",n,d:n.rem.at});(Array.isArray(n.tasks)?n.tasks:[]).forEach(x=>{if(!x.done&&x.due)put(x.due,{k:"t",n,x,d:x.due})})});
   Object.values(out).forEach(a=>a.sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0));return out}
 function dvRow(it){const n=it.n,td=today(),r=document.createElement("div");r.className="dvRow";
   const dl=ds=>ds===td?"oggi":new Date(ds+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}).replace(".","");
@@ -5542,13 +5542,14 @@ function dvGroups(X,G,names){let any=false;[["late","In ritardo"],["tod","Oggi"]
 function renderDv(){const H=$("dvHead"),X=$("dvBox");if(!H||!X)return;const desk=isDesk();document.body.classList.toggle("dnav",desk);document.body.classList.toggle("dvm",!desk);
   {const R=document.querySelector("#v-home>.homeRight"),L=document.querySelector("#v-home>.homeLeft");if(!desk){const sr=R&&R.querySelector(".searchRow");if(sr&&H.previousElementSibling!==sr){sr.after(H);H.after(X)}}else if(L&&H.nextElementSibling!==L){L.before(H);R.before(X)}}
   if(!["oggi","list","rem"].includes(dview))dview="oggi";
+  if(desk&&dview==="oggi")dview="rem";
   document.body.classList.toggle("dvNoList",dview!=="list");X.hidden=dview==="list";X.innerHTML="";H.innerHTML="";
   const h=document.createElement("h1"),p=document.createElement("p");H.append(h,p);const td=today(),dl=new Date(td+"T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
   if(dview==="oggi"&&mode==="creator"){renderOggiNew(H,X,dl)}
   else if(dview==="oggi"){const d7=new Date();d7.setDate(d7.getDate()+7);const G=dvItems(isoD(d7));G.later=[];h.textContent="Oggi";
     const nOut=G.tod.filter(i=>i.k==="c").length,nLate=G.late.length;p.textContent=[dl,nOut?nOut+(nOut===1?" contenuto in uscita":" contenuti in uscita"):"",nLate?nLate+" in ritardo":""].filter(Boolean).join(" · ");
     if(!dvGroups(X,G,{next:"Prossimi 7 giorni"})){X.innerHTML='<div class="dvEmpty"><b>Niente in programma per questa settimana.</b><span>Apri il calendario per preparare i prossimi contenuti.</span><button type="button" class="btn">📅 Apri il calendario</button></div>';X.querySelector("button").onclick=()=>show("cal")}}
-  else if(dview==="rem"){const G=dvItems(null,true);G.next=[...G.next,...G.later];G.later=[];h.textContent="Promemoria";p.textContent="Promemoria delle note e cose da fare con una data";
+  else if(dview==="rem"){const G=dvItems(null,true);G.next=[...G.next,...G.later];G.later=[];h.textContent="Promemoria";p.textContent="Promemoria e cose da fare con una data · i contenuti sono nel calendario";
     if(!dvGroups(X,G,{next:"Prossimi"}))X.innerHTML='<div class="dvEmpty"><b>Nessun promemoria.</b><span>Apri una nota e tocca 🔔 Promemoria, oppure crea la lista delle cose da fare con le date.</span></div>'}
   else{const cl=cfilter,nL=$("list").querySelectorAll(".note").length;
     if(showArch){h.textContent="✓ Fatte"}else if(cl&&!noCli(cl)){h.textContent="";h.append(cliIni(cl),cl);h.className="dvCliH"}else if(cl==="__pers")h.textContent="Personale";else if(cl==="__lav")h.textContent="Lavoro";else h.textContent={contenuto:"Contenuti",appunti:"Appunti"}[tfilter]||"Tutto";
@@ -5663,21 +5664,21 @@ function renderNav(){const M=$("snMain");if(!M||!isDesk())return;const k=navKey(
     if(typeof ic==="string"){const i=document.createElement("i");i.textContent=ic;b.append(i)}else b.append(ic);const s=document.createElement("span");s.className="t";s.textContent=t;b.append(s);
     const c=document.createElement("span");c.className="n";c.textContent=n||"";b.append(c);b.onclick=fn;par.append(b)};
   M.innerHTML="";
-  it(M,"oggi",lnIc("oggi"),"Da fare",G.late.length+G.tod.length,()=>setDv("oggi"),G.late.length>0);
-  it(M,"cal",lnIc("cal"),"Calendario","",()=>show("cal"));
-  if(isSolo())it(M,"brand",lnIc("brand"),"Il mio brand","",()=>show("voice"));
+  it(M,"rem",lnIc("rem"),"Promemoria",R.late.length+R.tod.length,()=>setDv("rem"),R.late.length>0);
   it(M,"app",snIc("nota"),"Appunti",vis.filter(n=>typeOf(n)==="nota"||typeOf(n)==="link").length,()=>setDv("list","appunti",""));
+  if(isSolo())it(M,"brand",lnIc("brand"),"Il mio brand","",()=>show("voice"));
+  it(M,"cal",lnIc("cal"),"Calendario","",()=>show("cal"));
   const C=$("snCli");C.innerHTML="";const on=clientsOn();$("snCliH").hidden=!on;C.hidden=!on;
   if(on){$("snCliAll").setAttribute("aria-current",act("cliAll"));const PP=cliProfiles();clients().forEach(c=>{const tg=wkOf(PP[c]);const d=document.createElement("i");d.className="snDot";d.style.background=ogCol(c);it(C,"cli:"+c,d,c,tg?weekCount(c).done+"/"+tg:"",()=>{show("voice");editClient(c)})});
     if(!clients().length)it(C,"cliNew","＋","Aggiungi il primo brand","",()=>{show("voice");$("cliNew").click()})}
-  const F=$("snFoot");F.innerHTML="";it(F,"conti",lnIc("conti"),"Conti","",()=>show("conti"));it(F,"account",lnIc("account"),"Impostazioni","",()=>show("account"));F.insertAdjacentHTML("beforeend",'<p class="snKeys">Tasti rapidi: <b>N</b> nuova idea · <b>/</b> cerca · <b>O</b> oggi · <b>C</b> calendario · <b>M</b> menu</p>');
+  const F=$("snFoot");F.innerHTML="";it(F,"conti",lnIc("conti"),"Conti","",()=>show("conti"));it(F,"account",lnIc("account"),"Impostazioni","",()=>show("account"));F.insertAdjacentHTML("beforeend",'<p class="snKeys">Tasti rapidi: <b>N</b> nuova idea · <b>/</b> cerca · <b>P</b> promemoria · <b>C</b> calendario · <b>M</b> menu</p>');
   $("snAcc").setAttribute("aria-current",act("account"));
-  try{const nm={oggi:"Da fare",rem:"Promemoria",cal:"Calendario",cont:"Contenuti",app:"Appunti",cerca:"Cerca",conti:"Conti",account:"Impostazioni",cliAll:"Brand",brand:"Il mio brand",detail:cur&&cur.title||"Nota"}[k]||(k.startsWith("cli:")?k.slice(4):""),nT=G.late.length+G.tod.length;document.title=(nT?"("+nT+") ":"")+(nm?nm+" · ":"")+"Dictax"}catch{}}
+  try{const nm={oggi:"Da fare",rem:"Promemoria",cal:"Calendario",cont:"Contenuti",app:"Appunti",cerca:"Cerca",conti:"Conti",account:"Impostazioni",cliAll:"Brand",brand:"Il mio brand",detail:cur&&cur.title||"Nota"}[k]||(k.startsWith("cli:")?k.slice(4):""),nT=R.late.length+R.tod.length;document.title=(nT?"("+nT+") ":"")+(nm?nm+" · ":"")+"Dictax"}catch{}}
 function snSet(off){document.body.classList.toggle("snOff",!!off);try{localStorage.setItem("dx1_snOff",off?"1":"")}catch{}}
 try{snSet(localStorage.getItem("dx1_snOff")==="1")}catch{}
 document.addEventListener("keydown",e=>{if(!isDesk()||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tag=(t&&t.tagName)||"";if(/INPUT|TEXTAREA|SELECT/.test(tag)||t.isContentEditable)return;
   if(document.querySelector(".sheetWrap:not([hidden]),#gobbo:not([hidden]),#imgEd:not([hidden]),#docView:not([hidden]),#authGate:not([hidden])"))return;
-  const k=e.key.toLowerCase(),go={n:()=>$("snNew").click(),"/":()=>{setDv("list","tutte","");setTimeout(()=>$("search").focus(),50)},o:()=>setDv("oggi"),c:()=>show("cal"),m:()=>snSet(!document.body.classList.contains("snOff"))}[k];
+  const k=e.key.toLowerCase(),go={n:()=>$("snNew").click(),"/":()=>{setDv("list","tutte","");setTimeout(()=>$("search").focus(),50)},o:()=>setDv("oggi"),p:()=>setDv("rem"),c:()=>show("cal"),m:()=>snSet(!document.body.classList.contains("snOff"))}[k];
   if(go){e.preventDefault();go()}});
 try{$("newFab").onclick=()=>newOpen();$("newX").onclick=newClose;$("newBack").onclick=newClose;$("newMic").onclick=()=>$("mic").click();$("accConti").onclick=()=>show("conti")}catch(e){console.warn(e)}
 try{$("snHide").onclick=()=>snSet(true);$("snShow").onclick=()=>snSet(false);$("snBrand").onclick=()=>setDv("oggi");$("snAcc").onclick=()=>show("account");
