@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { json, checkUser, claudeKey } from "../../lib/util.js";
+import { json, checkUser, claudeKey, takeQuota, withQuota } from "../../lib/util.js";
 
 // Rewriting, titles, fidelity check, super notes and "chat with notes" all go
 // through this one endpoint. The page sends the full prompt (or chat turns).
@@ -50,7 +50,13 @@ async function runWorkersAI(env, messages, quick, warning) {
   }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const res = await handle(ctx);
+  return withQuota(res, ctx.quota);
+}
+
+async function handle(ctx) {
+  const { request, env } = ctx;
   const denied = await checkUser(request, env);
   if (denied) return denied;
 
@@ -98,6 +104,11 @@ export async function onRequestPost({ request, env }) {
     last.content = [...blocks, { type: "text", text: last.content }];
   }
   const image = rawImgs.length > 0;
+
+  // Monthly allowance: a full request costs 4, a quick one 1, photos +1.
+  const { deny, q } = await takeQuota(request, env, "ai", (quick ? 1 : 4) + (image ? 1 : 0));
+  if (deny) return deny;
+  ctx.quota = q;
 
   // Without a Claude key, use an open model on Cloudflare Workers AI (no extra key needed).
   if (!claudeKey(env)) {

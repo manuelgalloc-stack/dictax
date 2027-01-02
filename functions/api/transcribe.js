@@ -1,4 +1,4 @@
-import { json, checkUser } from "../../lib/util.js";
+import { json, checkUser, takeQuota, withQuota } from "../../lib/util.js";
 
 // Speech-to-text with Whisper on Cloudflare Workers AI (AI binding in wrangler.toml).
 const MODEL = "@cf/openai/whisper-large-v3-turbo";
@@ -14,7 +14,13 @@ function toBase64(buffer) {
   return btoa(binary);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const res = await handle(ctx);
+  return withQuota(res, ctx.quota);
+}
+
+async function handle(ctx) {
+  const { request, env } = ctx;
   const denied = await checkUser(request, env);
   if (denied) return denied;
 
@@ -36,6 +42,11 @@ export async function onRequestPost({ request, env }) {
   }
 
   const lang = (new URL(request.url).searchParams.get("lang") || "it").slice(0, 5);
+
+  // Monthly allowance: one piece of audio (up to 8 minutes) = 1.
+  const { deny, q } = await takeQuota(request, env, "tr", 1);
+  if (deny) return deny;
+  ctx.quota = q;
 
   try {
     const result = await env.AI.run(MODEL, {
